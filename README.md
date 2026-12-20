@@ -54,15 +54,15 @@ This repository reproduces the **turbo + LoRA** recipe in a single Colab noteboo
 
 Measured on the 130-clip held-out validation split (spelling-normalized WER):
 
-| Checkpoint | Validation WER | Latin-script ratio |
-|---|---:|---:|
-| Step 100 | 14.90% | 99.85% |
-| Step 200 | **12.21%** | 99.84% |
-| Step 288 (final) | _running_ | _running_ |
+| Checkpoint | Validation WER | CER | Latin-script ratio |
+|---|---:|---:|---:|
+| Step 100 | 14.90% | — | 99.85% |
+| **Step 200 (best)** | **12.20%** | **6.69%** | **99.84%** |
+| Step 288 | 16.14% | — | 99.85% |
 
-> **Status:** training in progress. A 1-epoch adapter reaches **12.2% WER at step 200**,
-> matching the dataset authors' 12.0% validation reference. The adapter and merged model
-> will be released here after the final evaluation.
+> **Status:** released. The best adapter (step 200) scores **12.20% WER / 6.69% CER /
+> 99.84% Latin** on the 130-clip held-out validation split. Download it from the
+> [v0.1.0 release](https://github.com/AkhtarXx/roman-urdu-asr/releases/tag/v0.1.0).
 
 ---
 

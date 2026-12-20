@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the dataset and the models listed below."
+title: "Roman Urdu Speech-to-Text"
+abstract: >-
+  Fine-tuning Whisper large-v3-turbo with LoRA to transcribe Pakistani Urdu
+  speech into Roman Urdu (Latin script), including Urdu-English code-switching.
+authors:
+  - name: "Roman Urdu ASR contributors"
+repository-code: "https://github.com/AkhtarXx/roman-urdu-asr"
+url: "https://github.com/AkhtarXx/roman-urdu-asr"
+license: Apache-2.0
+keywords:
+  - speech-to-text
+  - automatic-speech-recognition
+  - whisper
+  - urdu
+  - roman-urdu
+  - code-switching
+  - lora
+  - pakistan
+references:
+  - type: dataset
+    title: "Roman-Urdu / English code-switched speech"
+    authors:
+      - name: "Azizkhan22"
+    url: "https://huggingface.co/datasets/Azizkhan22/roman-urdu-cs-asr"
+    license: CC-BY-4.0
+  - type: article
+    title: "UrduSpeech: A 156-Hour Urdu Speech Corpus with 12-Dimension Paralinguistic Annotations"
+    authors:
+      - name: "Haq, I."
+      - name: "Zhu, Y."
+      - name: "Hu, K."
+      - name: "He, L."
+      - name: "Xie, L."
+    journal: "arXiv preprint arXiv:2605.17846"
+    year: 2026
+  - type: conference
+    title: "Robust Speech Recognition via Large-Scale Weak Supervision"
+    authors:
+      - name: "Radford, Alec"
+      - name: "Kim, Jong Wook"
+      - name: "Xu, Tao"
+      - name: "Brockman, Greg"
+      - name: "McLeavey, Christine"
+      - name: "Sutskever, Ilya"
+    conference: "International Conference on Machine Learning"
+    year: 2022

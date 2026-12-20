@@ -1,0 +1,31 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install validation dependencies
+        run: pip install nbformat
+
+      - name: Validate notebook
+        run: |
+          python - <<'PY'
+          import nbformat
+          nb = nbformat.read("notebooks/Roman_Urdu_ASR_Finetune.ipynb", as_version=4)
+          nbformat.validate(nb)
+          print(f"notebook OK: {len(nb.cells)} cells")
+          PY
+
+      - name: Compile Python sources
+        run: python -m py_compile src/*.py

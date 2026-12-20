@@ -10,6 +10,7 @@ runs/
 models/
 data/
 *.log
+*_results.json
 
 # Private / local recordings
 my_voice/

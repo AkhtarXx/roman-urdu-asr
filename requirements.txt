@@ -1,0 +1,11 @@
+torch>=2.4
+transformers>=5.0
+datasets>=4.0
+peft>=0.14
+accelerate>=1.0
+evaluate>=0.4
+jiwer>=3.0
+librosa>=0.10
+soundfile>=0.12
+ctranslate2>=4.5
+faster-whisper>=1.1

@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Training outputs
+runs/
+models/
+data/
+*.log
+
+# Private / local recordings
+my_voice/
+test_audio/
+urdu-asr/
+
+# Internal workspace (not part of the public repo)
+colab/
+tools/
+RESEARCH.md
+PLAN.md
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

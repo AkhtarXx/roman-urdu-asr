@@ -50,8 +50,19 @@ from 6 unseen speakers:
 
 This repository reproduces the **turbo + LoRA** recipe in a single Colab notebook.
 
-> **Status:** reference implementation. The training notebook is complete and runnable;
-> the released adapter will be linked here after the final run.
+### This repository's run
+
+Measured on the 130-clip held-out validation split (spelling-normalized WER):
+
+| Checkpoint | Validation WER | Latin-script ratio |
+|---|---:|---:|
+| Step 100 | 14.90% | 99.85% |
+| Step 200 | **12.21%** | 99.84% |
+| Step 288 (final) | _running_ | _running_ |
+
+> **Status:** training in progress. A 1-epoch adapter reaches **12.2% WER at step 200**,
+> matching the dataset authors' 12.0% validation reference. The adapter and merged model
+> will be released here after the final evaluation.
 
 ---
 

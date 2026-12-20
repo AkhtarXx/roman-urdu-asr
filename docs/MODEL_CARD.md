@@ -10,7 +10,7 @@
 | Trainable parameters | 6,553,600 (0.80%) |
 | Languages | Urdu (Romanized), Urdu–English code-switching |
 | Adapter license | Apache-2.0 |
-| Base-model license | Apache-2.0 |
+| Base-model license | MIT |
 | Training data | [`Azizkhan22/roman-urdu-cs-asr`](https://huggingface.co/datasets/Azizkhan22/roman-urdu-cs-asr) (CC-BY-4.0) |
 | Training hardware | Google Colab, NVIDIA T4 16 GB |
 | Training recipe | 1 epoch, 288 optimizer steps, batch 4 × grad-accum 4, LR 1e-3, fp16 |
@@ -96,4 +96,4 @@ chunking.
 
 ## License
 
-Adapter weights: Apache-2.0. Base model: Apache-2.0. Training data: CC-BY-4.0.
+Adapter weights: Apache-2.0. Base model: MIT. Training data: CC-BY-4.0.

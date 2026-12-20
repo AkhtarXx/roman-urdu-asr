@@ -215,7 +215,7 @@ roman-urdu-asr/
 - **Long audio.** The model was trained on ≤30 s clips; use VAD-based chunking for
   meetings, lectures, or long voice notes.
 - **Not a translator.** The model transcribes; it does not translate Urdu to English.
-- **License.** Code: Apache-2.0. Dataset: CC-BY-4.0. Base model: Apache-2.0. Check the
+- **License.** Code: Apache-2.0. Dataset: CC-BY-4.0. Base model: MIT (Whisper large-v3-turbo). Check the
   dataset and base-model licenses before commercial deployment.
 
 ---
@@ -259,7 +259,7 @@ If you use this repository, please cite the dataset and the models:
 |---|---|
 | This repository's code | [Apache-2.0](LICENSE) |
 | `Azizkhan22/roman-urdu-cs-asr` | CC-BY-4.0 |
-| `openai/whisper-large-v3-turbo` | Apache-2.0 |
+| `openai/whisper-large-v3-turbo` | MIT |
 
 ---
 

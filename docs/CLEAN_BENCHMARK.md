@@ -23,7 +23,7 @@ Holm-corrected).
 - **Train (56.84 h):** Azizkhan22 `roman-urdu-cs-asr` 4,537 clips oversampled 2× (9,074 rows) +
   12,152 cleaned UrduSpeech US-CS rows (≤28 s; script/mixed-script/repetition/numeric-loop/length
   filters; apostrophe/contraction unification; exact and 13-gram test-overlap removal).
-  - Provenance note: the 12,152 US-CS rows were produced by `colab/build_clean_dataset.py` with
+  - Provenance note: the 12,152 US-CS rows were produced by `scripts/clean_eval/build_clean_dataset.py` with
     slightly looser thresholds (length ratio 0.4–1.8; word-run ≥8; phrase-run ≥5; no within-train
     exact dedup) than the newer WP-CS cleaner (11,493 rows). The 660 extra rows are redundant or
     near-duplicate within-train US-CS rows; they do not leak into the test set (0 exact, 0 13-gram

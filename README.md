@@ -146,9 +146,10 @@ GGUF (llama.cpp): start `llama-server -m qwen-clean-q8_0.gguf --mmproj mmproj-qw
 
 ### Colab notebook / local training code
 The original 33-cell Colab notebook (`notebooks/Roman_Urdu_ASR_Finetune.ipynb`) and `src/`
-reproduce the v0.1 Azizkhan-only recipe. The cleaned-data training, decoding-guard, repair,
-checkpoint-selection, scoring, and aggregation scripts are under `colab/` (internal workspace,
-excluded from the public repo) and summarized in [`docs/CLEAN_BENCHMARK.md`](docs/CLEAN_BENCHMARK.md).
+reproduce the v0.1 Azizkhan-only recipe. The cleaned-data data-build, benchmark, reference-free
+repair, scoring, significance, and aggregation scripts are published under
+[`scripts/clean_eval/`](scripts/clean_eval/) with a `smoke_test.py`; methodology and full results
+are in [`docs/CLEAN_BENCHMARK.md`](docs/CLEAN_BENCHMARK.md).
 
 ---
 

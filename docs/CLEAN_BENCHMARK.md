@@ -269,3 +269,21 @@ punctuation normalization; the source transcripts are themselves LLM-generated/v
 - Raw prediction JSONL files and per-model official summaries are stored on the Colab runtime at
   `/content/benchmark_clean/` (not committed to GitHub because they contain benchmark audio paths;
   aggregate tables are reproduced in this document).
+
+## 11. Qualitative check on the user's own voice recordings (not a benchmark)
+
+Five unscripted Pakistani Roman-Urdu voice recordings (32.6–62.6 s, 16 kHz mono, uploaded to Colab;
+no human reference transcript) were transcribed with:
+
+- **Whisper LoRA Q8_0 GGUF** (`whisper-roman-urdu-Q8_0.gguf`, transcribe.cpp CPU, `-l ur --task
+  transcribe --timestamps none`; long audio chunked internally).
+- **Qwen3-ASR-1.7B clean step 200** (`qwen_env`, GPU, `language="Roman urdu"`, `no_repeat_ngram_size=4`;
+  long audio chunked internally).
+
+Both produced coherent Roman Urdu across all five long recordings, e.g. on clip 2:
+`yaar dost aisa hai na ke mujhe koi na issue aa raha hai issue ye hai ke yaar wo kuch kal maine
+laptop mein updates ki thi to main chahta hoon ke tum wo updates ko dekho ...` (Whisper) and
+`... wo kuch ghalamene laptop mein updates ki thi ...` (Qwen; one lexical error). Observed
+differences were minor spelling/word errors (e.g., `mausam/musam`, `kis wajah se/so jaaye se`,
+`dene hain/jaane hain`). This is a qualitative sanity check for Hex-style dictation, not a
+quantitative evaluation; there are no human references for these recordings.

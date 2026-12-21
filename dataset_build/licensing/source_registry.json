@@ -1,0 +1,784 @@
+{
+  "schema_version": "1.0",
+  "work_package": "WP-LIC",
+  "project": "Pakistani Roman-Urdu ASR Dataset v1.0",
+  "generated_utc": "2026-12-20T17:44:11Z",
+  "accessed_utc": "2026-12-20T17:44:11Z",
+  "verification_method": [
+    "Live Hugging Face API metadata (https://huggingface.co/api/datasets/<id>, /api/models/<id>) and raw README/LICENSE fetches pinned to the recorded revision SHA.",
+    "Live Mozilla Data Collective (MDC) dataset pages, MDC Data Consumer Terms of Use, and MDC community FAQ pages fetched with plain HTTP GET.",
+    "Live arXiv abstract page for arXiv:2605.17846.",
+    "No Hugging Face token was read, printed, or stored by this work package; gated IndicVoices content was not accessed.",
+    "All fetched text is snapshotted under licensing/snapshots/ and licensing/licenses/ with SHA-256 in the manifests."
+  ],
+  "verdict_legend": {
+    "allowed": "License verified live and is permissive (CC-BY-4.0 / CC0-1.0 / Apache-2.0 / MIT) for the stated use, with attribution recorded. No known upstream conflict.",
+    "conditional": "Usable only under stated conditions (gate acceptance, non-commercial restriction, attribution/notice, or unresolved upstream permission). Do not treat as blanket-permissive.",
+    "blocked": "No license, or license/terms prohibit the planned v1.0 use (public redistribution of derived audio under CC-BY-4.0 and/or commercial use). Exclude until resolved in writing."
+  },
+  "critical_findings": [
+    {
+      "id": "CF-1",
+      "severity": "critical",
+      "finding": "ASLP-lab/UrduSpeech is declared CC-BY-4.0 in the Hugging Face README (no YAML license field), but the same authors' Mozilla Data Collective listing for the same 156-hour corpus (dataset cmvl58msc01v807o52scz27un, released 2026-10-23, steward 'Audio Speech Language Processing lab(ASLP NPU)', point of contact Lei Xie) declares CC-BY-NC-4.0 with explicit bans on commercial use, re-hosting/redistribution, and commercial use of derivative models. The MDC datasheet also states the audio is third-party YouTube/PTV broadcast material that the authors do not own and distribute only under a non-commercial fair-dealing rationale.",
+      "impact": "Blocks CC-BY-4.0 redistribution of US-CS, US-Std, US-EngPk, US-benchmark and of Azizkhan22/roman-urdu-cs-asr (whose audio and source transcripts are 100% UrduSpeech). This is the core (~135-150 h) of the planned v1.0 dataset.",
+      "see": "notes/urdu_speech_license_conflict.md"
+    },
+    {
+      "id": "CF-2",
+      "severity": "high",
+      "finding": "Mozilla Common Voice is now distributed only via Mozilla Data Collective (the HF mozilla-foundation/common_voice_17_0 repo is a 2-file stub). CV Scripted Speech 28.0 - Urdu is CC0-1.0, but the MDC datasheet forbids re-hosting/re-sharing the dataset and speaker re-identification, MDC Terms prohibit mirroring/hosting a Dataset or substantial part on other platforms, and MDC FAQ says license + datasheet terms are additive with the more restrictive prevailing.",
+      "impact": "Internal computational use is permitted under CC0, but public redistribution of a derived Roman-Urdu dataset that bundles CV Urdu audio is unresolved and must be cleared in writing with Mozilla before any release. v1.0 should not depend on CV.",
+      "see": "notes/common_voice_mdc_terms.md"
+    },
+    {
+      "id": "CF-3",
+      "severity": "high",
+      "finding": "urdu-asr/csalt-voice and shunyalabs/urdu-speech-dataset declare no license anywhere (no HF license tag, no card license, no LICENSE file, no license prose in README; the WER-We-Stand GitHub repo also has no LICENSE).",
+      "impact": "All rights reserved by default. Excluded from v1.0 and from any redistribution.",
+      "see": "notes/no_license_sources.md"
+    },
+    {
+      "id": "CF-4",
+      "severity": "medium",
+      "finding": "Qwen2.5-3B-Instruct is NOT Apache-2.0: it is under the Qwen Research License Agreement (non-commercial research/evaluation only; commercial use requires a separate license from Alibaba Cloud). Llama 3.2/3.1 are gated 'manual' and under the Llama Community License (attribution, naming, 700M MAU, acceptable-use conditions).",
+      "impact": "Do not use Qwen2.5-3B-Instruct in a permissive/commercial pipeline; use Qwen2.5-1.5B-Instruct or Qwen3-1.7B (both Apache-2.0). Llama use requires gate acceptance and compliance conditions.",
+      "see": "notes/model_licenses.md"
+    }
+  ],
+  "summary_table": [
+    { "id": "azizkhan22_roman_urdu_cs_asr", "type": "dataset", "license_declared": "CC-BY-4.0", "verdict": "conditional", "v1_action": "Hold for public release pending UrduSpeech clarification; internal research use only for now." },
+    { "id": "aslp_lab_urduspeech", "type": "dataset", "license_declared": "CC-BY-4.0 (HF README) vs CC-BY-NC-4.0 (MDC listing)", "verdict": "blocked", "v1_action": "Do not redistribute or use commercially; obtain written clarification/permission from ASLP authors." },
+    { "id": "google_fleurs_ur_pk", "type": "dataset", "license_declared": "CC-BY-4.0", "verdict": "allowed", "v1_action": "Include with attribution; keep official test split locked as external benchmark." },
+    { "id": "mozilla_common_voice_urdu", "type": "dataset", "license_declared": "CC0-1.0 + MDC platform/datasheet restrictions", "verdict": "conditional", "v1_action": "Phase 2 only; internal computational use allowed via MDC account; redistribution of audio/derived dataset needs written Mozilla permission." },
+    { "id": "ai4bharat_indicvoices", "type": "dataset", "license_declared": "CC-BY-4.0 (gated auto)", "verdict": "conditional", "v1_action": "Skip core (Indian Urdu, domain mismatch); optional OOD evaluation only after accepting gate." },
+    { "id": "urdu_asr_csalt_voice", "type": "dataset", "license_declared": "none", "verdict": "blocked", "v1_action": "Exclude." },
+    { "id": "shunyalabs_urdu_speech_dataset", "type": "dataset", "license_declared": "none", "verdict": "blocked", "v1_action": "Exclude." },
+    { "id": "zaltahir_qwen3_5_0_8b_urdu_romanizer", "type": "model", "license_declared": "Apache-2.0 (README YAML; no LICENSE file)", "verdict": "allowed", "v1_action": "Use as one romanization candidate/tool, not as training data; include Apache-2.0 attribution if redistributed." },
+    { "id": "qwen3_5_family", "type": "models", "license_declared": "Apache-2.0", "verdict": "allowed", "v1_action": "Use (0.8B/2B/4B/9B/27B/35B-A3B/122B-A10B/397B-A17B)." },
+    { "id": "qwen3_text_family", "type": "models", "license_declared": "Apache-2.0", "verdict": "allowed", "v1_action": "Use Qwen3-1.7B / Qwen3-4B." },
+    { "id": "qwen2_5_instruct_family", "type": "models", "license_declared": "Apache-2.0 (1.5B, 7B); Qwen Research License (3B)", "verdict": "conditional", "v1_action": "Use 1.5B/7B freely; do NOT use 3B unless non-commercial research only." },
+    { "id": "qwen3_asr_family", "type": "models", "license_declared": "Apache-2.0", "verdict": "allowed", "v1_action": "Use Qwen3-ASR-1.7B / 0.6B and Qwen3-ForcedAligner-0.6B." },
+    { "id": "llama_3_2_and_3_1", "type": "models", "license_declared": "Llama 3.2 / 3.1 Community License (gated manual)", "verdict": "conditional", "v1_action": "Optional only; requires Meta gate approval and attribution/naming compliance." },
+    { "id": "openai_whisper_family", "type": "models", "license_declared": "Apache-2.0 (large-v3, medium, small) / MIT (large-v3-turbo)", "verdict": "allowed", "v1_action": "Use; record per-model card license." }
+  ],
+  "sources": [
+    {
+      "id": "azizkhan22_roman_urdu_cs_asr",
+      "kind": "dataset",
+      "name": "Roman-Urdu / English code-switched speech (UrduSpeech, re-transcribed)",
+      "hf_repo": "Azizkhan22/roman-urdu-cs-asr",
+      "hf_revision": "bf56492c325c716a5d0adf4aedc7def1433a3c3a",
+      "hf_created_at": "2026-12-13T05:34:43.000Z",
+      "hf_last_modified": "2026-12-13T05:34:59.000Z",
+      "hf_url": "https://huggingface.co/datasets/Azizkhan22/roman-urdu-cs-asr",
+      "gated": false,
+      "gating_terms": "None. Public, not gated.",
+      "license": {
+        "declared_spdx": "CC-BY-4.0",
+        "declared_name": "Creative Commons Attribution 4.0 International",
+        "where_stated": "HF card YAML `license: cc-by-4.0`; README section 'License and credit': 'This dataset is licensed CC-BY-4.0, the same as UrduSpeech. The audio and the original Urdu-script transcripts belong to the UrduSpeech authors... The Roman-Urdu transcripts, the corrections and the selection are our work, released under the same license.'",
+        "hf_license_tag": "cc-by-4.0",
+        "license_file_in_repo": false,
+        "verified_live": true,
+        "conflicting_terms": [
+          "Upstream audio and source_text are from ASLP-lab/UrduSpeech, which the same upstream authors now list on Mozilla Data Collective under CC-BY-NC-4.0 with a no-redistribution clause and a non-commercial fair-dealing rationale for the broadcast audio (see aslp_lab_urduspeech). Azizkhan22 cannot grant broader rights to the audio than it received."
+        ]
+      },
+      "terms_summary": [
+        "CC-BY-4.0: attribution required, no non-commercial clause in the dataset's own card.",
+        "No additional restrictions or acceptable-use terms in the card.",
+        "Source data field `source_datasets: [ASLP-lab/UrduSpeech]` and README state the dataset is a re-transcription of UrduSpeech audio.",
+        "README acknowledges: clips not flagged or spot-checked can still contain transcript errors; round-2 automatic check used the authors' own round-1 models (not independent)."
+      ],
+      "content_facts": {
+        "rows": { "train": 4596, "validation": 130, "total": 4726 },
+        "hours": { "train": 10.21, "validation": 0.43, "total": 10.64 },
+        "speakers": { "train": 1649, "validation": 5 },
+        "subsets_in_dataset": {
+          "benchmark/US-benchmark-CS": "1,158 train + 130 validation (2.89 h + 0.43 h)",
+          "corpus US-CS": "2,454 clips (5.92 h)",
+          "corpus US-Std": "492 clips (0.85 h)",
+          "corpus US-EngPk": "492 clips (0.56 h)"
+        },
+        "audio_format": "16 kHz mono FLAC, all < 30 s (8 s average)",
+        "fields": ["audio", "clip_id", "text", "text_tagged", "source_text", "speaker", "category", "duration_s", "source", "human_corrected", "flagged"],
+        "files": ["README.md", ".gitattributes", "data/train-00000-of-00002.parquet", "data/train-00001-of-00002.parquet", "data/validation-00000-of-00001.parquet"]
+      },
+      "verdict": "conditional",
+      "verdict_reason": "Own card is clean CC-BY-4.0 and the Roman-Urdu annotations are the uploader's work, but 100% of the audio and source_text come from UrduSpeech, whose authors now publish CC-BY-NC-4.0 + no-redistribution terms on MDC and describe the audio as third-party broadcast content used under non-commercial fair dealing. Public redistribution/commercial use is on hold until the upstream conflict is resolved in writing.",
+      "allowed_for": [
+        "internal non-commercial research experiments (with attribution, at own legal risk)",
+        "internal diagnostics using the 130-clip validation slice"
+      ],
+      "not_allowed_for": [
+        "public release of audio under CC-BY-4.0 until UrduSpeech terms are clarified in writing",
+        "commercial use until UrduSpeech terms are clarified in writing"
+      ],
+      "commercial_use": "unresolved_upstream",
+      "redistribution_of_audio": "unresolved_upstream",
+      "benchmark_caution": "Contains 1,158 train + 130 validation clips from UrduSpeech benchmark/US-benchmark-CS. Do not also use US-benchmark as an external evaluation set if this data is in training.",
+      "attribution_text": "Audio and original Urdu-script transcripts: UrduSpeech (Haq, Zhu, Hu, He, Xie, 'UrduSpeech: A 156-Hour Urdu Speech Corpus with 12-Dimension Paralinguistic Annotations', arXiv:2605.17846, 2026). Roman-Urdu transcripts, corrections and selection: 'Roman-Urdu / English code-switched speech (UrduSpeech, re-transcribed)', Azizkhan22/roman-urdu-cs-asr, Hugging Face revision bf56492c325c716a5d0adf4aedc7def1433a3c3a, CC-BY-4.0. [Release blocked pending upstream UrduSpeech license clarification.]",
+      "evidence": [
+        "https://huggingface.co/api/datasets/Azizkhan22/roman-urdu-cs-asr",
+        "https://huggingface.co/datasets/Azizkhan22/roman-urdu-cs-asr/raw/bf56492c325c716a5d0adf4aedc7def1433a3c3a/README.md",
+        "https://huggingface.co/datasets/Azizkhan22/roman-urdu-cs-asr"
+      ],
+      "snapshots": ["snapshots/hf_readme_azizkhan22_roman-urdu-cs-asr.md", "snapshots/hf_api_metadata.json"],
+      "notes_file": "notes/azizkhan_derivative_chain.md"
+    },
+    {
+      "id": "aslp_lab_urduspeech",
+      "kind": "dataset",
+      "name": "UrduSpeech: A 156-Hour Urdu Speech Corpus with 12-Dimension Paralinguistic Annotations (subsets US-Std, US-CS, US-EngPk, US-benchmark)",
+      "hf_repo": "ASLP-lab/UrduSpeech",
+      "hf_revision": "16dd380cfd9049a3db7f06a98e878086916bf833",
+      "hf_created_at": "2026-05-25T14:49:56.000Z",
+      "hf_last_modified": "2026-06-04T12:43:17.000Z",
+      "hf_url": "https://huggingface.co/datasets/ASLP-lab/UrduSpeech",
+      "canonical_urls": [
+        "https://arxiv.org/abs/2605.17846",
+        "https://mozilladatacollective.com/datasets/cmvl58msc01v807o52scz27un"
+      ],
+      "gated": false,
+      "gating_terms": "HF: not gated. MDC listing: 'Request Access' / 'Download Sample' (gated on MDC).",
+      "license": {
+        "declared_spdx": "CONFLICT: CC-BY-4.0 (HF README) vs CC-BY-NC-4.0 (MDC listing)",
+        "declared_name_hf": "Creative Commons Attribution 4.0 International (CC-BY-4.0)",
+        "where_stated_hf": "HF README section '# Licensing': 'This dataset is released under the Creative Commons Attribution 4.0 International (CC-BY-4.0) license.' There is NO YAML front matter / `license:` tag and NO LICENSE file in the HF repo (top-level: benchmark/, corpus/, fig/, .gitattributes, README.md).",
+        "hf_license_tag": null,
+        "license_file_in_repo": false,
+        "declared_spdx_mdc": "CC-BY-NC-4.0",
+        "where_stated_mdc": "Mozilla Data Collective dataset page https://mozilladatacollective.com/datasets/cmvl58msc01v807o52scz27un (Dataset ID cmvl58msc01v807o52scz27un, release date 2026-10-23, steward 'Audio Speech Language Processing lab(ASLP NPU)', point of contact Lei Xie, 71.87 GB .wav/.jsonl): License: CC-BY-NC-4.0; datasheet: metadata/annotations CC BY-NC 4.0; audio files 'Restricted Research Access'.",
+        "verified_live": true,
+        "conflicting_terms": [
+          "HF README (revision 16dd380..., last modified 2026-06-04) says CC-BY-4.0 with no non-commercial or redistribution restriction.",
+          "MDC listing (released 2026-10-23, same steward and point of contact, same 156 h / 71,792 utterances / 12-dimension metadata) says CC-BY-NC-4.0 and adds: non-commercial research only; no re-hosting/republishing/redistribution of the raw dataset or subsets without explicit prior written permission; no derivative models trained directly upon it for commercial products; commercial foundation-model training prohibited.",
+          "MDC datasheet states the .wav files are sourced from publicly available official Pakistani television channel broadcasts on YouTube, that the dataset creators claim no copyright/IP over the original broadcasts, and that audio is distributed under the Fair Dealing exception of Pakistan's Copyright Ordinance 1962 s.57(1)(a) for non-commercial research or private study.",
+          "arXiv:2605.17846 abstract says 'The corpus and code are open-sourced'; the paper itself is CC-BY-4.0 on arXiv (paper license, not necessarily the dataset license)."
+        ]
+      },
+      "terms_summary": [
+        "HF snapshot: CC-BY-4.0 per README prose only; no license metadata field, no LICENSE file.",
+        "MDC snapshot: CC-BY-NC-4.0; non-commercial research only; commercial deployment/monetization/paid products prohibited; no unauthorized redistribution of raw dataset or subsets; no voice cloning/deepfakes; no speaker deanonymization; no stitching clips to reconstruct source broadcasts; takedown on speaker/copyright-holder request; commercial use of derivative models trained directly on it prohibited.",
+        "Audio provenance: YouTube + Pakistan Television (PTV) archival broadcasts (1980s-present), 35 s max clip duration (MDC datasheet says sub-10 s isolated clips in the legal argument; HF says long clips >10-35 s).",
+        "Transcripts: LLM-driven pipeline (Gemini 2.5 Pro) with manual validation; 97.6% confidence score; separate 9 h US-benchmark manually corrected by native annotators.",
+        "Data collection ethics (HF README): 'All data sourced from public repositories', 'No personal identifiers retained', 'Content is non-political and non-religious'."
+      ],
+      "content_facts": {
+        "total_hours": 156,
+        "utterances": 71792,
+        "subsets": { "US-Std": "59.2 h", "US-CS": "89.4 h", "US-EngPk": "7.3 h" },
+        "benchmark": "US-benchmark: separate 9-hour manually-corrected set (HF repo dir benchmark/)",
+        "hf_top_level": ["benchmark/", "corpus/US-CS/", "corpus/US-EngPk/", "corpus/US-Std/", "fig/", ".gitattributes", "README.md"],
+        "hf_file_count": 73728,
+        "categories": ["Comedy Show", "Drama", "Film", "Food", "Interview", "News", "Podcast", "Poetry", "Proses", "Roadside Interview", "Vlogs", "YouTube Review"],
+        "speakers": "1,000+ estimated (HF README); 2,329 verified speakers (MDC datasheet)"
+      },
+      "verdict": "blocked",
+      "verdict_reason": "Public redistribution of derived audio under CC-BY-4.0 and any commercial use are unsupported: (1) the authors' newer, more specific MDC listing is CC-BY-NC-4.0 with explicit no-redistribution and no-commercial-derivative-model clauses; (2) the authors state the audio is third-party YouTube/PTV broadcast content they do not own and rely on a non-commercial fair-dealing exception; (3) the HF README's bare CC-BY-4.0 prose cannot cure (2). Written clarification/permission from the ASLP authors is required before any release. Internal non-commercial research use is the only defensible interim use.",
+      "allowed_for": [
+        "internal non-commercial academic research (interim, at own legal risk, with attribution)"
+      ],
+      "not_allowed_for": [
+        "public redistribution of audio or derived audio dataset (HF repo or MDC copy) without written permission",
+        "commercial use, paid products, or training commercial foundation models",
+        "releasing a CC-BY-4.0 derivative dataset containing this audio"
+      ],
+      "commercial_use": "prohibited_by_mdc_listing",
+      "redistribution_of_audio": "prohibited_by_mdc_listing",
+      "attribution_text": "UrduSpeech: A 156-Hour Urdu Speech Corpus with 12-Dimension Paralinguistic Annotations. Attia Nafees ul Haq, Zeyu Zhu, Jingbin Hu, ChunJiang He, Lei Xie. arXiv:2605.17846 (2026). Hugging Face: ASLP-lab/UrduSpeech, revision 16dd380cfd9049a3db7f06a98e878086916bf833. Mozilla Data Collective: dataset cmvl58msc01v807o52scz27un (CC-BY-NC-4.0).",
+      "bibtex": "@misc{haq2026urduspeech156hoururduspeech, title={UrduSpeech: A 156-Hour Urdu Speech Corpus with 12-Dimension Paralinguistic Annotations}, author={Attia Nafees ul Haq and Zeyu Zhu and Jingbin Hu and ChunJiang He and Lei Xie}, year={2026}, eprint={2605.17846}, archivePrefix={arXiv}, primaryClass={eess.AS}, url={https://arxiv.org/abs/2605.17846}}",
+      "evidence": [
+        "https://huggingface.co/api/datasets/ASLP-lab/UrduSpeech",
+        "https://huggingface.co/datasets/ASLP-lab/UrduSpeech/raw/16dd380cfd9049a3db7f06a98e878086916bf833/README.md",
+        "https://huggingface.co/api/datasets/ASLP-lab/UrduSpeech/tree/16dd380cfd9049a3db7f06a98e878086916bf833",
+        "https://mozilladatacollective.com/datasets/cmvl58msc01v807o52scz27un",
+        "https://arxiv.org/abs/2605.17846"
+      ],
+      "snapshots": [
+        "snapshots/hf_readme_aslp-lab_urduspeech.md",
+        "snapshots/mdc_urduspeech_page.txt",
+        "snapshots/hf_api_metadata.json"
+      ],
+      "notes_file": "notes/urdu_speech_license_conflict.md"
+    },
+    {
+      "id": "google_fleurs_ur_pk",
+      "kind": "dataset",
+      "name": "FLEURS (Few-shot Learning Evaluation of Universal Representations of Speech), config ur_pk (Urdu, Pakistan)",
+      "hf_repo": "google/fleurs",
+      "hf_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "hf_created_at": "2022-04-19T10:25:58.000Z",
+      "hf_last_modified": "2026-05-15T09:35:34.000Z",
+      "hf_url": "https://huggingface.co/datasets/google/fleurs",
+      "project_url": "https://arxiv.org/abs/2205.12446",
+      "gated": false,
+      "gating_terms": "None. Public, not gated.",
+      "license": {
+        "declared_spdx": "CC-BY-4.0",
+        "declared_name": "Creative Commons Attribution 4.0 International",
+        "where_stated": "HF card YAML `license: cc-by-4.0` (and `license: - cc-by-4.0` in cardData); README 'Additional Information': 'All datasets are licensed under the Creative Commons license (CC-BY)' with link to https://creativecommons.org/licenses/.",
+        "hf_license_tag": "cc-by-4.0",
+        "license_file_in_repo": false,
+        "verified_live": true,
+        "conflicting_terms": []
+      },
+      "terms_summary": [
+        "CC-BY-4.0: attribution required; no non-commercial or redistribution restriction in the card.",
+        "README citation requested: Conneau et al., FLEURS, arXiv:2205.12446 (2022).",
+        "Note: README prose says 'CC-BY' generically; the specific version 4.0 is in the YAML metadata (cc-by-4.0)."
+      ],
+      "content_facts": {
+        "config": "ur_pk",
+        "rows": { "train": 2109, "validation": 267, "test": 299, "total": 2675 },
+        "features": ["id", "num_samples", "path", "audio", "transcription", "raw_transcription", "gender", "lang_id", "language", "lang_group_id"],
+        "audio_sampling_rate": 16000,
+        "files_ur_pk": ["data/ur_pk/audio/{train,dev,test}.tar.gz", "data/ur_pk/{train,dev,test}.tsv", "parquet-data/ur_pk/{train,validation,test}-00000-of-00001.parquet"],
+        "description": "Read speech (Wikipedia-derived sentences) collected from speakers of the locale; transcripts in Urdu script."
+      },
+      "verdict": "allowed",
+      "verdict_reason": "License verified live as CC-BY-4.0 on the HF dataset card; no gating; no upstream conflict found. Attribution required.",
+      "allowed_for": [
+        "inclusion in v1.0 training/dev with attribution (Roman-Urdu annotations are our new derivative work)",
+        "official test split kept locked as external benchmark per BLUEPRINT"
+      ],
+      "not_allowed_for": [
+        "use without attribution"
+      ],
+      "commercial_use": "allowed_with_attribution",
+      "redistribution_of_audio": "allowed_with_attribution",
+      "attribution_text": "FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech. Alexis Conneau, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera, Ankur Bapna. arXiv:2205.12446 (2022). Dataset: google/fleurs, config ur_pk, Hugging Face revision 70bb2e84b976b7e960aa89f1c648e09c59f894dd, licensed CC-BY-4.0.",
+      "bibtex": "@article{fleurs2022arxiv, title={FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech}, author={Conneau, Alexis and Ma, Min and Khanuja, Simran and Zhang, Yu and Axelrod, Vera and Dalmia, Siddharth and Riesa, Jason and Rivera, Clara and Bapna, Ankur}, journal={arXiv preprint arXiv:2205.12446}, url={https://arxiv.org/abs/2205.12446}, year={2022}}",
+      "evidence": [
+        "https://huggingface.co/api/datasets/google/fleurs",
+        "https://huggingface.co/datasets/google/fleurs/raw/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+        "https://huggingface.co/datasets/google/fleurs"
+      ],
+      "snapshots": ["snapshots/hf_fleurs_readme_license_excerpt.txt", "snapshots/hf_api_metadata.json"],
+      "notes_file": null
+    },
+    {
+      "id": "mozilla_common_voice_urdu",
+      "kind": "dataset",
+      "name": "Mozilla Common Voice — Common Voice Scripted Speech 28.0 - Urdu (cv-corpus-28.0-2026-12-04)",
+      "hf_repo": "mozilla-foundation/common_voice_17_0",
+      "hf_revision": "11dc88355e899d1bf2df74f01b904a8544a17b33",
+      "hf_last_modified": "2025-10-24T18:02:20.000Z",
+      "hf_url": "https://huggingface.co/datasets/mozilla-foundation/common_voice_17_0",
+      "hf_status": "STUB ONLY: 2 files (.gitattributes, README.md). README: 'Effective October 2025, Mozilla Common Voice datasets are now exclusively available through Mozilla Data Collective (https://datacollective.mozillafoundation.org).' No data on HF.",
+      "canonical_urls": [
+        "https://mozilladatacollective.com/datasets/cmxnw61t500ct07o06hxm91cr",
+        "https://datacollective.mozillafoundation.org/terms",
+        "https://community.mozilladatacollective.com/faq-why-cant-i-re-host-or-share-common-voice-datasets-that-i-download-from-mdc/",
+        "https://community.mozilladatacollective.com/faq-what-are-the-main-points-of-the-mdc-terms-of-use",
+        "https://community.mozilladatacollective.com/faq-can-i-get-the-common-voice-or-other-mdc-datasets-from-other-platforms-like-github-or-hugging-face/"
+      ],
+      "mdc_dataset_id": "cmxnw61t500ct07o06hxm91cr",
+      "mdc_release_date": "2026-12-14",
+      "gated": "MDC account + per-dataset license acceptance required; free MDC account",
+      "gating_terms": "Download only through Mozilla Data Collective (account, acceptance of the MDC Data Consumer Terms of Use and dataset license/restrictions; MDC API credentials available for programmatic download).",
+      "license": {
+        "declared_spdx": "CC0-1.0",
+        "declared_name": "Creative Commons Zero v1.0 Universal",
+        "where_stated": "MDC dataset page 'Common Voice Scripted Speech 28.0 - Urdu': License: CC0-1.0 (SPDX https://spdx.org/licenses/CC0-1.0.html); datasheet 'Licence': 'This dataset is released under the Creative Commons Zero (CC-0) licence. By downloading this data you agree to not determine the identity of speakers in the dataset.'",
+        "hf_license_tag": null,
+        "license_file_in_repo": false,
+        "verified_live": true,
+        "conflicting_terms": [
+          "Datasheet 'Forbidden Usage': 'It is forbidden to attempt to determine the identity of speakers in the Common Voice datasets. It is forbidden to re-host or re-share this dataset.'",
+          "Datasheet 'Restrictions/Special Constraints': 'Do not use this dataset to clone or imitate any speaker's voice.'",
+          "MDC Data Consumer Terms of Use (Last Updated 2026-10-28) 2(b)(ix): no copying/downloading a Dataset or portion for mirroring/duplicating/reproducing it in whole or substantial part or hosting/storing/making it available on any platform/server/repository other than the Platform, except as expressly permitted under the Data Consumer License; 2(b)(x): no automated scraping to republish/redistribute.",
+          "MDC Terms Appendix 1: 'Dataset Misuse and Enforcement... scrape, mirror, or redistribute the Dataset'; 'Synthetic Dataset and Model Outputs: Data Consumer shall ensure that any synthetic data, derivative datasets, or model outputs generated using the Dataset (a) do not contain personal data, copyrighted material without authorization, harmful or unlawful speech, or other prohibited content, and (b) are clearly disclosed to downstream users as machine-generated.'",
+          "MDC FAQ: 'CC0 remains the license for computational use, whilst not allowing mirroring the datasets is a platform term.'",
+          "MDC FAQ: 'Mirroring, re-hosting, re-distributing, or otherwise re-sharing datasets that you download from Mozilla Data Collective is prohibited beyond the permissions given by the dataset license and its additional restrictions.'",
+          "MDC FAQ: datasheet additional terms and the license 'are additive. In places where there is a conflict ... the more restrictive of the two should be used.'",
+          "MDC FAQ: if an MDC account is terminated, the user must stop using downloaded datasets and delete copies."
+        ]
+      },
+      "terms_summary": [
+        "CC0-1.0 for computational use (copyright/public-domain dedication of the dataset).",
+        "No voice cloning/imitating speakers; no speaker re-identification/deanonymization; no re-hosting or re-sharing the dataset.",
+        "MDC platform terms independently prohibit mirroring/re-hosting/redistributing the Dataset or a substantial part outside MDC.",
+        "Derivative datasets/synthetic data/model outputs generated using the Dataset must contain no personal data or unauthorized copyrighted material and must be clearly disclosed to downstream users as machine-generated.",
+        "Redistribution of a derived Roman-Urdu dataset: NOT clearly permitted. CC0 removes copyright restrictions on computational use, but the datasheet 're-host or re-share this dataset' ban and MDC Terms 'mirroring/duplicating in whole or substantial part' ban make redistribution of a bundle containing CV audio legally unresolved. Written clarification from Mozilla is required before release."
+      ],
+      "content_facts": {
+        "version": "cv-corpus-28.0-2026-12-04",
+        "locale": "ur (Urdu)",
+        "clips_total": 251090,
+        "hours_recorded": 295.16,
+        "hours_validated": 74.68,
+        "speakers": 509,
+        "validated_clips": 63530,
+        "invalidated_clips": 8122,
+        "unresolved_clips": 179438,
+        "text_corpus_sentences": 91674,
+        "validated_sentences": 21900,
+        "avg_clip_duration_sec": 4.232,
+        "training_splits_validated_clips": { "train": 6674, "dev": 4762, "test": 4762 },
+        "download": "common-voice-scripted-speech-28-0-urdu-e4c00e10.tar.gz, 5.80 GB, MP3 + TSV",
+        "fields": ["client_id (hashed)", "path", "sentence", "sentence_id", "sentence_domain", "up_votes", "down_votes", "age", "gender", "accents", "variant", "locale", "segment"]
+      },
+      "verdict": "conditional",
+      "verdict_reason": "CC0-1.0 permits computational use, but MDC platform terms and the dataset datasheet forbid re-hosting/re-sharing the dataset and mirroring a substantial part, and treat license + datasheet restrictions as additive with the more restrictive prevailing. Internal training use via an MDC account is permitted; public redistribution of a derived dataset containing CV audio is unresolved and needs written permission. BLUEPRINT already defers CV to Phase 2.",
+      "allowed_for": [
+        "internal computational use/training via MDC account (CC0)",
+        "Phase 2 expansion only after written clarification from Mozilla"
+      ],
+      "not_allowed_for": [
+        "re-hosting or mirroring the Common Voice dataset",
+        "public redistribution of CV audio or a derived audio dataset without written Mozilla permission",
+        "speaker re-identification, voice cloning, or imitating speakers"
+      ],
+      "commercial_use": "allowed_for_computational_use_under_CC0_subject_to_platform_terms",
+      "redistribution_of_audio": "prohibited_or_unresolved",
+      "derived_dataset_redistribution": "unresolved_requires_written_mozilla_permission",
+      "attribution_text": "Mozilla Common Voice — Common Voice Scripted Speech 28.0 - Urdu (cv-corpus-28.0-2026-12-04). Mozilla Foundation. License: CC0-1.0. Obtained via Mozilla Data Collective, dataset ID cmxnw61t500ct07o06hxm91cr. Citation: R. Ardila, M. Branson, K. Davis, M. Henretty, M. Kohler, J. Meyer, R. Morais, L. Saunders, F. M. Tyers, G. Weber, 'Common Voice: A Massively-Multilingual Speech Corpus', LREC 2020.",
+      "evidence": [
+        "https://huggingface.co/api/datasets/mozilla-foundation/common_voice_17_0",
+        "https://huggingface.co/datasets/mozilla-foundation/common_voice_17_0/raw/11dc88355e899d1bf2df74f01b904a8544a17b33/README.md",
+        "https://mozilladatacollective.com/datasets/cmxnw61t500ct07o06hxm91cr",
+        "https://mozilladatacollective.com/terms",
+        "https://community.mozilladatacollective.com/faq-why-cant-i-re-host-or-share-common-voice-datasets-that-i-download-from-mdc/",
+        "https://community.mozilladatacollective.com/faq-what-are-the-main-points-of-the-mdc-terms-of-use",
+        "https://community.mozilladatacollective.com/faq-can-i-get-the-common-voice-or-other-mdc-datasets-from-other-platforms-like-github-or-hugging-face/"
+      ],
+      "snapshots": [
+        "snapshots/hf_readme_mozilla-foundation_common_voice_17_0.md",
+        "snapshots/mdc_cv28_urdu_page.txt",
+        "snapshots/mdc_terms_2026-10-28.txt",
+        "snapshots/mdc_faq_rehost_share.md",
+        "snapshots/mdc_faq_main_terms.md",
+        "snapshots/mdc_faq_other_platforms.md"
+      ],
+      "notes_file": "notes/common_voice_mdc_terms.md"
+    },
+    {
+      "id": "ai4bharat_indicvoices",
+      "kind": "dataset",
+      "name": "IndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages (Urdu config)",
+      "hf_repo": "ai4bharat/IndicVoices",
+      "hf_revision": "c96f9088f138cf89d419da7e8e643e1f05c00a87",
+      "hf_created_at": "2025-03-06T06:28:41.000Z",
+      "hf_last_modified": "2026-06-15T03:43:22.000Z",
+      "hf_url": "https://huggingface.co/datasets/ai4bharat/IndicVoices",
+      "project_urls": [
+        "https://arxiv.org/abs/2403.01926",
+        "https://aclanthology.org/2024.findings-acl.640/",
+        "https://github.com/AI4Bharat/IndicVoices"
+      ],
+      "gated": "auto",
+      "gating_terms": "HF gated (auto-approved): repository is publicly accessible but you must be logged in and agree to share your Hugging Face information to access files/content. Unauthenticated raw README fetch is refused ('Access to dataset ai4bharat/IndicVoices is restricted...'). Exact gate text was not reviewed (no token used) -> unverified beyond public page notice.",
+      "license": {
+        "declared_spdx": "CC-BY-4.0",
+        "declared_name": "Creative Commons Attribution 4.0 International",
+        "where_stated": "HF API tags/cardData `license: cc-by-4.0`; public dataset page section 'License': 'This dataset is released under the CC BY 4.0.'",
+        "hf_license_tag": "cc-by-4.0",
+        "license_file_in_repo": null,
+        "verified_live": true,
+        "conflicting_terms": []
+      },
+      "terms_summary": [
+        "CC-BY-4.0: attribution required.",
+        "HF gate (auto): login + accept to share HF information; gate text itself not captured.",
+        "Indian-language dataset (22 languages of India, 400+ Indian districts), not Pakistani; Urdu config is Indian Urdu.",
+        "Full-length audio archives also offered via https://iv-release.objectstore.e2enetworks.net/dmu_release/v1..v5_<LANGUAGE>_train.tgz."
+      ],
+      "content_facts": {
+        "total_hours": "23.7K (11.2K transcribed as of 2025-12-23)",
+        "speakers": "51K",
+        "languages": 22,
+        "urdu_config_rows": { "train": 255626, "valid": 3383, "total": 258009 },
+        "urdu_config_features": ["audio_filepath", "text", "duration", "lang", "samples", "verbatim", "normalized", "speaker_id", "scenario", "task_name", "gender", "age_group", "job_type", "qualification", "area", "district", "state", "occupation", "verification_report", "unsanitized_verbatim", "unsanitized_normalized"],
+        "hf_total_file_size": "745 GB"
+      },
+      "verdict": "conditional",
+      "verdict_reason": "License is permissive CC-BY-4.0, but access is gated (auto) and the Urdu data is Indian Urdu, not Pakistani Roman-Urdu; BLUEPRINT excludes it from the core and allows optional OOD evaluation only.",
+      "allowed_for": [
+        "optional out-of-domain evaluation after accepting the HF gate (with attribution)",
+        "not core v1.0 training per BLUEPRINT"
+      ],
+      "not_allowed_for": [
+        "labeling as Pakistani Urdu",
+        "core v1.0 training without a new decision by the data lead"
+      ],
+      "commercial_use": "allowed_with_attribution",
+      "redistribution_of_audio": "allowed_with_attribution_subject_to_gate_terms",
+      "attribution_text": "IndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages. Tahir Javed et al. Findings of ACL 2024. AI4Bharat/IndicVoices, Hugging Face revision c96f9088f138cf89d419da7e8e643e1f05c00a87, CC-BY-4.0.",
+      "bibtex": "@inproceedings{DBLP:conf/acl/JavedNGJBMSAFPR24, author={Tahir Javed and Janki Nawale and Eldho Ittan George and Sakshi Joshi and Kaushal Santosh Bhogale and Deovrat Mehendale and Ishvinder Virender Sethi and Aparna Ananthanarayanan and Hafsah Faquih and Pratiti Palit and Sneha Ravishankar and Saranya Sukumaran and Tripura Panchagnula and Sunjay Murali and Kunal Sharad Gandhi and Ambujavalli R and Manickam K. M and C. Venkata Vaijayanthi and Krishnan Srinivasa Raghavan Karunganni and Pratyush Kumar and Mitesh M. Khapra}, title={IndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages}, booktitle={{ACL} (Findings)}, pages={10740--10782}, publisher={Association for Computational Linguistics}, year={2024}}",
+      "evidence": [
+        "https://huggingface.co/api/datasets/ai4bharat/IndicVoices",
+        "https://huggingface.co/datasets/ai4bharat/IndicVoices",
+        "https://arxiv.org/abs/2403.01926"
+      ],
+      "snapshots": ["snapshots/hf_api_metadata.json", "snapshots/hf_indicvoices_gated_notice.txt"],
+      "notes_file": "notes/indicvoices.md"
+    },
+    {
+      "id": "urdu_asr_csalt_voice",
+      "kind": "dataset",
+      "name": "csalt-voice (Urdu ASR evaluation set; companion to 'WER We Stand: Benchmarking Urdu ASR Models', COLING 2025)",
+      "hf_repo": "urdu-asr/csalt-voice",
+      "hf_revision": "6f0c4fdeea94c77b4b64c4b88d5887e087566a5f",
+      "hf_created_at": "2024-09-01T13:07:45.000Z",
+      "hf_last_modified": "2024-09-13T23:22:45.000Z",
+      "hf_url": "https://huggingface.co/datasets/urdu-asr/csalt-voice",
+      "project_urls": [
+        "https://aclanthology.org/2025.coling-main.397/",
+        "https://github.com/sameearif/WER-We-Stand"
+      ],
+      "gated": false,
+      "gating_terms": "None. Public, not gated.",
+      "license": {
+        "declared_spdx": null,
+        "declared_name": null,
+        "where_stated": "NONE FOUND. HF API tags contain no license; cardData has no license; README contains only YAML dataset_info (no prose, no license); repo files: .gitattributes, README.md, data/validation-00000-of-00002.parquet, data/validation-00001-of-00002.parquet; GitHub sameearif/WER-We-Stand README only links to https://huggingface.co/urdu-asr and has no LICENSE file (HTTP 404).",
+        "hf_license_tag": null,
+        "license_file_in_repo": false,
+        "verified_live": true,
+        "conflicting_terms": []
+      },
+      "terms_summary": [
+        "No license grant of any kind. Default copyright applies: no redistribution or derivative-work rights granted.",
+        "No card description, no source/provenance statement, no consent/takedown information."
+      ],
+      "content_facts": {
+        "split": "validation only",
+        "rows": 471,
+        "features": ["audio (16 kHz)", "raw_transcription", "transcription"],
+        "size": "download_size 496,952,660 bytes; dataset_size 581,656,060 bytes"
+      },
+      "verdict": "blocked",
+      "verdict_reason": "No license declared anywhere (HF repo, card, README, companion GitHub). Cannot be used, redistributed, or included in a derived dataset without written permission from the authors.",
+      "allowed_for": ["nothing beyond reading/citing the paper; no data use or redistribution"],
+      "not_allowed_for": ["training", "evaluation inclusion in a released benchmark", "redistribution"],
+      "commercial_use": "not_granted",
+      "redistribution_of_audio": "not_granted",
+      "attribution_text": "Not used. (If referenced academically: Samee Arif et al., 'WER We Stand: Benchmarking Urdu ASR Models', COLING 2025, https://aclanthology.org/2025.coling-main.397/.)",
+      "evidence": [
+        "https://huggingface.co/api/datasets/urdu-asr/csalt-voice",
+        "https://huggingface.co/datasets/urdu-asr/csalt-voice/raw/6f0c4fdeea94c77b4b64c4b88d5887e087566a5f/README.md",
+        "https://huggingface.co/api/datasets/urdu-asr/csalt-voice/tree/6f0c4fdeea94c77b4b64c4b88d5887e087566a5f",
+        "https://raw.githubusercontent.com/sameearif/WER-We-Stand/main/README.md"
+      ],
+      "snapshots": ["snapshots/hf_readme_urdu-asr_csalt-voice.md", "snapshots/hf_api_metadata.json"],
+      "notes_file": "notes/no_license_sources.md"
+    },
+    {
+      "id": "shunyalabs_urdu_speech_dataset",
+      "kind": "dataset",
+      "name": "urdu-speech-dataset (Shunya Labs)",
+      "hf_repo": "shunyalabs/urdu-speech-dataset",
+      "hf_revision": "2c06031183352b58df03cb2a8249686854e50573",
+      "hf_created_at": "2025-08-25T11:26:07.000Z",
+      "hf_last_modified": "2025-08-25T11:28:01.000Z",
+      "hf_url": "https://huggingface.co/datasets/shunyalabs/urdu-speech-dataset",
+      "gated": false,
+      "gating_terms": "None. Public, not gated.",
+      "license": {
+        "declared_spdx": null,
+        "declared_name": null,
+        "where_stated": "NONE FOUND. HF API tags contain no license; cardData has no license; README contains only YAML dataset_info (no prose, no license, no description); repo files: .gitattributes, README.md, data/train-00000..00007-of-00008.parquet, data/validation-00000-of-00001.parquet, data/test-00000-of-00001.parquet.",
+        "hf_license_tag": null,
+        "license_file_in_repo": false,
+        "verified_live": true,
+        "conflicting_terms": []
+      },
+      "terms_summary": [
+        "No license grant of any kind. Default copyright applies.",
+        "No card description, source/provenance, speaker-consent, or takedown information.",
+        "Publisher is Shunya Labs, a commercial speech-AI vendor; dataset is not listed among their documented open models and no license/terms were found on the HF page."
+      ],
+      "content_facts": {
+        "rows": { "train": 15101, "validation": 267, "test": 299, "total": 15667 },
+        "features": ["audio (16 kHz)", "transcript"],
+        "download_size_bytes": 4052290862,
+        "dataset_size_bytes": 4171830884.918
+      },
+      "verdict": "blocked",
+      "verdict_reason": "No license declared on the HF repo or card. Default copyright applies; provenance and consent are undocumented. Exclude from v1.0 and from any redistribution.",
+      "allowed_for": ["nothing beyond citation; no data use or redistribution"],
+      "not_allowed_for": ["training", "evaluation inclusion", "redistribution"],
+      "commercial_use": "not_granted",
+      "redistribution_of_audio": "not_granted",
+      "attribution_text": "Not used.",
+      "evidence": [
+        "https://huggingface.co/api/datasets/shunyalabs/urdu-speech-dataset",
+        "https://huggingface.co/datasets/shunyalabs/urdu-speech-dataset/raw/2c06031183352b58df03cb2a8249686854e50573/README.md",
+        "https://huggingface.co/api/datasets/shunyalabs/urdu-speech-dataset/tree/2c06031183352b58df03cb2a8249686854e50573"
+      ],
+      "snapshots": ["snapshots/hf_readme_shunyalabs_urdu-speech-dataset.md", "snapshots/hf_api_metadata.json"],
+      "notes_file": "notes/no_license_sources.md"
+    }
+  ],
+  "models": [
+    {
+      "id": "zaltahir_qwen3_5_0_8b_urdu_romanizer",
+      "kind": "model",
+      "role": "Urdu-script -> Roman-Urdu romanizer (LoRA merged into Qwen3.5-0.8B); candidate romanization voter / baseline, NOT training data",
+      "hf_repo": "zaltahir/qwen3.5-0.8b-urdu-romanizer",
+      "hf_revision": "dfeb24222b09d1b8b09e6c4515c3796e63e5715a",
+      "hf_created_at": "2026-11-19T11:44:22.000Z",
+      "hf_last_modified": "2026-11-23T06:30:35.000Z",
+      "hf_url": "https://huggingface.co/zaltahir/qwen3.5-0.8b-urdu-romanizer",
+      "gated": false,
+      "license": {
+        "declared_spdx": "Apache-2.0",
+        "where_stated": "HF model card YAML `license: apache-2.0`; README. No LICENSE file in the repo (files: .gitattributes, README.md, chat_template.jinja, config.json, generation_config.json, model.safetensors, tokenizer.json, tokenizer_config.json).",
+        "hf_license_tag": "apache-2.0",
+        "license_file_in_repo": false,
+        "base_model": "Qwen/Qwen3.5-0.8B (revision 2fc06364715b967f1860aea9cf38778875588b17; Apache-2.0; LICENSE file verified as Apache License 2.0)",
+        "training_data": "zaltahir/roman-urdu-parl-clean (revision f1f7912dafdd5f9936a9f0d00777a4eb6fa82851; Apache-2.0) -> Mavkif/Roman-Urdu-Parl-split (revision b9ef670661582b5f17eff68b4e65fbe25f3cb0b9; Apache-2.0) -> original Roman-Urdu-Parl corpus (Alam & Hussain 2022, ACM TALLIP 21(1), DOI 10.1145/3464424; original corpus license not independently verified from the original authors)",
+        "verified_live": true,
+        "conflicting_terms": []
+      },
+      "terms_summary": [
+        "Apache-2.0: commercial use, modification, redistribution permitted with license copy, NOTICE/attribution, and statement of changes.",
+        "Outputs of the model are not restricted by Apache-2.0.",
+        "Model card: trained with LoRA (rank 64, all linear layers, merged) on 50,000 pairs from zaltahir/roman-urdu-parl-clean, 1 epoch, LR 0.0002; trained on one RTX 5060 Ti.",
+        "Model card limitations: mixed spelling convention (news, Wikipedia, poetry, forums); English loanwords and rare names often spelled letter-by-letter ('kalij' for college); ambiguous Urdu script words; test CER 13.5% / WER 40.9% on Dakshina Urdu (4,844 sentences)."
+      ],
+      "verdict": "allowed",
+      "verdict_reason": "Apache-2.0 declared on the model card; base model Qwen3.5-0.8B is Apache-2.0 with verified LICENSE file; training data is Apache-2.0 through a third-party re-split. Permitted as a romanization tool/candidate. Minor caveats: no LICENSE file in the model repo (declare from card when redistributing) and the original Roman-Urdu-Parl license was not verified at the original source.",
+      "allowed_for": [
+        "use as a romanization candidate/tool for generating annotation candidates",
+        "redistribution of a merged/fine-tuned derivative under Apache-2.0 with NOTICE and attribution",
+        "NOT allowed as a source of silver/gold training data by itself (BLUEPRINT: single 0.8B romanizer is one weak voter, not authority)"
+      ],
+      "not_allowed_for": ["treating its outputs as ground-truth labels without consensus/human verification"],
+      "commercial_use": "allowed",
+      "redistribution": "allowed_with_apache_notice",
+      "attribution_text": "Urdu-to-Roman-Urdu romanizer: zaltahir/qwen3.5-0.8b-urdu-romanizer (Apache-2.0), Hugging Face revision dfeb24222b09d1b8b09e6c4515c3796e63e5715a; fine-tuned from Qwen/Qwen3.5-0.8B (Apache-2.0, revision 2fc06364715b967f1860aea9cf38778875588b17) on zaltahir/roman-urdu-parl-clean. Source corpus: Mehreen Alam and Sibt ul Hussain, 'Roman-Urdu-Parl: Roman-Urdu and Urdu Parallel Corpus for Urdu Language Understanding', ACM TALLIP 21(1), 2022, DOI 10.1145/3464424.",
+      "evidence": [
+        "https://huggingface.co/api/models/zaltahir/qwen3.5-0.8b-urdu-romanizer",
+        "https://huggingface.co/zaltahir/qwen3.5-0.8b-urdu-romanizer/raw/dfeb24222b09d1b8b09e6c4515c3796e63e5715a/README.md",
+        "https://huggingface.co/api/models/zaltahir/qwen3.5-0.8b-urdu-romanizer/tree/dfeb24222b09d1b8b09e6c4515c3796e63e5715a",
+        "https://huggingface.co/api/datasets/zaltahir/roman-urdu-parl-clean",
+        "https://huggingface.co/api/datasets/Mavkif/Roman-Urdu-Parl-split"
+      ],
+      "snapshots": ["snapshots/hf_readme_zaltahir_romanizer.md", "snapshots/hf_readme_zaltahir_roman-urdu-parl-clean.md", "snapshots/hf_readme_mavkif_roman-urdu-parl-split.md", "snapshots/hf_api_metadata.json"],
+      "notes_file": "notes/zaltahir_romanizer.md"
+    },
+    {
+      "id": "qwen3_5_family",
+      "kind": "model_family",
+      "role": "Candidate local LLM romanizers / judges (Qwen3.5)",
+      "hf_repo": "Qwen/Qwen3.5-0.8B",
+      "hf_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+      "gated": false,
+      "license": {
+        "declared_spdx": "Apache-2.0",
+        "where_stated": "HF model card YAML `license: apache-2.0`, `license_link` to repo LICENSE; Qwen/Qwen3.5-0.8B LICENSE file fetched and verified as Apache License 2.0 text.",
+        "hf_license_tag": "apache-2.0",
+        "license_file_in_repo": true,
+        "verified_live": true
+      },
+      "members": [
+        { "hf_repo": "Qwen/Qwen3.5-0.8B", "hf_revision": "2fc06364715b967f1860aea9cf38778875588b17", "hf_last_modified": "2026-03-02T11:26:58.000Z", "gated": false, "license": "apache-2.0", "note": "pipeline_tag image-text-to-text (multimodal post-trained); base_model Qwen/Qwen3.5-0.8B-Base" },
+        { "hf_repo": "Qwen/Qwen3.5-0.8B-Base", "hf_revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68", "hf_last_modified": "2026-04-23T11:14:09.000Z", "gated": false, "license": "apache-2.0" },
+        { "hf_repo": "Qwen/Qwen3.5-2B", "hf_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc", "hf_last_modified": "2026-03-02T11:26:29.000Z", "gated": false, "license": "apache-2.0" },
+        { "hf_repo": "Qwen/Qwen3.5-4B", "hf_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a", "hf_last_modified": "2026-03-02T00:52:52.000Z", "gated": false, "license": "apache-2.0" },
+        { "hf_repo": "Qwen/Qwen3.5-9B", "hf_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a", "hf_last_modified": "2026-03-02T00:51:43.000Z", "gated": false, "license": "apache-2.0" },
+        { "hf_repo": "Qwen/Qwen3.5-27B", "hf_revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9", "hf_last_modified": "2026-11-20T06:46:35.000Z", "gated": false, "license": "apache-2.0" },
+        { "hf_repo": "Qwen/Qwen3.5-35B-A3B", "hf_revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a", "hf_last_modified": "2026-11-20T06:46:32.000Z", "gated": false, "license": "apache-2.0" },
+        { "hf_repo": "Qwen/Qwen3.5-122B-A10B", "hf_revision": "dc4d348443bc740c68e2d77492492c11606384d5", "hf_last_modified": "2026-04-24T03:55:23.000Z", "gated": false, "license": "apache-2.0" },
+        { "hf_repo": "Qwen/Qwen3.5-397B-A17B", "hf_revision": "8472618112abcbd45acbcdc58436aff4233c23f7", "hf_last_modified": "2026-04-24T05:51:23.000Z", "gated": false, "license": "apache-2.0" }
+      ],
+      "terms_summary": [
+        "Apache-2.0: commercial use, modification, redistribution permitted with license copy and NOTICE/attribution.",
+        "No use restrictions in the model card beyond Apache-2.0.",
+        "Note: Qwen/Qwen3.5-1.7B was not found (HF API returned 401 and it is absent from the Qwen3.5 model search)."
+      ],
+      "verdict": "allowed",
+      "verdict_reason": "All listed Qwen3.5 checkpoints are Apache-2.0, ungated, verified live.",
+      "allowed_for": ["romanization candidates", "LLM judge/repair", "fine-tuning base (e.g., local romanizer LoRA)"],
+      "commercial_use": "allowed",
+      "redistribution": "allowed_with_apache_notice",
+      "attribution_text": "Qwen3.5 model family (Qwen3.5-0.8B/2B/4B/9B/27B/35B-A3B/122B-A10B/397B-A17B) © Alibaba Cloud, Apache-2.0. Include the Apache-2.0 license text and Qwen NOTICE when redistributing model weights or derivatives.",
+      "evidence": ["https://huggingface.co/api/models/Qwen/Qwen3.5-0.8B", "https://huggingface.co/Qwen/Qwen3.5-0.8B/raw/2fc06364715b967f1860aea9cf38778875588b17/LICENSE", "https://huggingface.co/api/models?author=Qwen&search=Qwen3.5"],
+      "snapshots": ["licenses/Qwen3.5-0.8B-LICENSE-Apache-2.0.txt", "snapshots/hf_api_metadata.json"],
+      "notes_file": "notes/model_licenses.md"
+    },
+    {
+      "id": "qwen3_text_family",
+      "kind": "model_family",
+      "role": "Candidate local LLM romanizers / judges (Qwen3 text models)",
+      "hf_repo": "Qwen/Qwen3-1.7B",
+      "hf_url": "https://huggingface.co/Qwen/Qwen3-1.7B",
+      "gated": false,
+      "license": {
+        "declared_spdx": "Apache-2.0",
+        "where_stated": "HF model card YAML `license: apache-2.0`, `license_link` to repo LICENSE; Qwen/Qwen3-1.7B LICENSE file fetched and verified as Apache License 2.0 text.",
+        "hf_license_tag": "apache-2.0",
+        "license_file_in_repo": true,
+        "verified_live": true
+      },
+      "members": [
+        { "hf_repo": "Qwen/Qwen3-1.7B", "hf_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e", "hf_last_modified": "2025-07-26T03:46:32.000Z", "gated": false, "license": "apache-2.0" },
+        { "hf_repo": "Qwen/Qwen3-4B", "hf_revision": "1cfa9a7208912126459214e8b04321603b3df60c", "hf_last_modified": "2025-07-26T03:46:39.000Z", "gated": false, "license": "apache-2.0" }
+      ],
+      "terms_summary": ["Apache-2.0: commercial use, modification, redistribution permitted with license copy and NOTICE/attribution.", "No gating."],
+      "verdict": "allowed",
+      "verdict_reason": "Apache-2.0, ungated, verified live (LICENSE file verified for Qwen3-1.7B).",
+      "allowed_for": ["romanization candidates", "LLM judge/repair", "fine-tuning base"],
+      "commercial_use": "allowed",
+      "redistribution": "allowed_with_apache_notice",
+      "attribution_text": "Qwen3-1.7B / Qwen3-4B © Alibaba Cloud, Apache-2.0. Include the Apache-2.0 license text and Qwen NOTICE when redistributing model weights or derivatives.",
+      "evidence": ["https://huggingface.co/api/models/Qwen/Qwen3-1.7B", "https://huggingface.co/api/models/Qwen/Qwen3-4B", "https://huggingface.co/Qwen/Qwen3-1.7B/raw/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e/LICENSE"],
+      "snapshots": ["licenses/Qwen3-1.7B-LICENSE-Apache-2.0.txt", "snapshots/hf_api_metadata.json"],
+      "notes_file": "notes/model_licenses.md"
+    },
+    {
+      "id": "qwen2_5_instruct_family",
+      "kind": "model_family",
+      "role": "Candidate local LLM romanizers / judges (Qwen2.5 Instruct)",
+      "hf_repo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "hf_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+      "gated": false,
+      "license": {
+        "declared_spdx": "MIXED: Apache-2.0 (1.5B-Instruct, 7B-Instruct) / Qwen Research License (3B-Instruct, non-commercial)",
+        "where_stated": "HF model card YAML: 1.5B-Instruct `license: apache-2.0`; 7B-Instruct `license: apache-2.0`; 3B-Instruct `license: other`, `license_name: qwen-research`, LICENSE file verified as 'Qwen RESEARCH LICENSE AGREEMENT' (non-commercial research/evaluation only; commercial use requires a license from Alibaba Cloud).",
+        "hf_license_tag": "apache-2.0 (1.5B, 7B); other/qwen-research (3B)",
+        "license_file_in_repo": true,
+        "verified_live": true
+      },
+      "members": [
+        { "hf_repo": "Qwen/Qwen2.5-1.5B-Instruct", "hf_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "hf_last_modified": "2024-09-25T12:32:50.000Z", "gated": false, "license": "apache-2.0", "verdict": "allowed" },
+        { "hf_repo": "Qwen/Qwen2.5-7B-Instruct", "hf_revision": "a09a35458c702b33eeacc393d103063234e8bc28", "hf_last_modified": "2025-01-12T02:10:10.000Z", "gated": false, "license": "apache-2.0", "verdict": "allowed" },
+        { "hf_repo": "Qwen/Qwen2.5-3B-Instruct", "hf_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1", "hf_last_modified": "2024-09-25T12:33:00.000Z", "gated": false, "license": "qwen-research (non-commercial)", "verdict": "conditional" }
+      ],
+      "terms_summary": [
+        "Qwen2.5-1.5B-Instruct and 7B-Instruct: Apache-2.0.",
+        "Qwen2.5-3B-Instruct: Qwen Research License Agreement (release date 2024-09-19): 'Non-Commercial' means research or evaluation purposes only; grant is 'FOR NON-COMMERCIAL PURPOSES ONLY'; commercial use requires a license from Alibaba Cloud; redistribution requires including the agreement, marking modified files, and retaining attribution notices.",
+        "Do not treat Qwen2.5-3B-Instruct as permissive."
+      ],
+      "verdict": "conditional",
+      "verdict_reason": "Family is mixed: 1.5B-Instruct and 7B-Instruct are Apache-2.0 (allowed); 3B-Instruct is under the non-commercial Qwen Research License (blocked for commercial/permissive release use).",
+      "allowed_for": ["1.5B-Instruct / 7B-Instruct: romanization candidates, judges, fine-tuning base", "3B-Instruct: non-commercial research/evaluation only"],
+      "commercial_use": "allowed for 1.5B/7B (Apache-2.0); prohibited without Alibaba license for 3B",
+      "redistribution": "allowed with Apache notice for 1.5B/7B; 3B only under Qwen Research License terms (non-commercial)",
+      "attribution_text": "Qwen2.5-1.5B-Instruct / Qwen2.5-7B-Instruct © Alibaba Cloud, Apache-2.0. Qwen2.5-3B-Instruct © Alibaba Cloud, Qwen Research License Agreement (non-commercial).",
+      "evidence": ["https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct", "https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct", "https://huggingface.co/api/models/Qwen/Qwen2.5-3B-Instruct", "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/raw/aa8e72537993ba99e69dfaafa59ed015b17504d1/LICENSE"],
+      "snapshots": ["licenses/Qwen-Research-License-2.5-3B-Instruct.txt", "snapshots/hf_api_metadata.json"],
+      "notes_file": "notes/model_licenses.md"
+    },
+    {
+      "id": "qwen3_asr_family",
+      "kind": "model_family",
+      "role": "Candidate local ASR systems (Qwen3-ASR) and forced aligner",
+      "hf_repo": "Qwen/Qwen3-ASR-1.7B",
+      "hf_url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
+      "gated": false,
+      "license": {
+        "declared_spdx": "Apache-2.0",
+        "where_stated": "HF model card YAML `license: apache-2.0` for all three repos. No LICENSE file in the Qwen3-ASR-1.7B repo tree (license declared in README YAML only).",
+        "hf_license_tag": "apache-2.0",
+        "license_file_in_repo": false,
+        "verified_live": true
+      },
+      "members": [
+        { "hf_repo": "Qwen/Qwen3-ASR-1.7B", "hf_revision": "7278e1e70fe206f11671096ffdd38061171dd6e5", "hf_last_modified": "2026-01-30T03:00:12.000Z", "gated": false, "license": "apache-2.0" },
+        { "hf_repo": "Qwen/Qwen3-ASR-0.6B", "hf_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0", "hf_last_modified": "2026-01-30T03:00:21.000Z", "gated": false, "license": "apache-2.0" },
+        { "hf_repo": "Qwen/Qwen3-ForcedAligner-0.6B", "hf_revision": "c7cbfc2048c462b0d63a45797104fc9db3ad62b7", "hf_last_modified": "2026-01-30T03:00:55.000Z", "gated": false, "license": "apache-2.0" }
+      ],
+      "terms_summary": [
+        "Apache-2.0: commercial use, modification, redistribution permitted with license copy and NOTICE/attribution.",
+        "No gating; no additional use restrictions in the card.",
+        "Qwen3-ASR supports language identification and ASR for 52 languages and dialects; Qwen3-ForcedAligner-0.6B is a forced-alignment model."
+      ],
+      "verdict": "allowed",
+      "verdict_reason": "All three repos are Apache-2.0 and ungated, verified live. License is declared in README YAML (no LICENSE file in repo); include the Apache-2.0 text when redistributing.",
+      "allowed_for": ["ASR cross-check / pseudo-label features", "fine-tuning base (Qwen3-ASR-1.7B full FT)", "forced alignment for chunking at pauses"],
+      "commercial_use": "allowed",
+      "redistribution": "allowed_with_apache_notice",
+      "attribution_text": "Qwen3-ASR-1.7B / Qwen3-ASR-0.6B / Qwen3-ForcedAligner-0.6B © Alibaba Cloud, Apache-2.0. Citation: Qwen3-ASR Technical Report, arXiv:2601.21337 (2026).",
+      "evidence": ["https://huggingface.co/api/models/Qwen/Qwen3-ASR-1.7B", "https://huggingface.co/Qwen/Qwen3-ASR-1.7B/raw/7278e1e70fe206f11671096ffdd38061171dd6e5/README.md", "https://huggingface.co/api/models/Qwen/Qwen3-ASR-0.6B", "https://huggingface.co/api/models/Qwen/Qwen3-ForcedAligner-0.6B"],
+      "snapshots": ["snapshots/hf_api_metadata.json"],
+      "notes_file": "notes/model_licenses.md"
+    },
+    {
+      "id": "llama_3_2_and_3_1",
+      "kind": "model_family",
+      "role": "Candidate local LLM romanizers / judges (Llama 3.2 1B/3B Instruct, Llama 3.1 8B Instruct)",
+      "hf_repo": "meta-llama/Llama-3.2-1B-Instruct",
+      "hf_url": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
+      "gated": "manual",
+      "license": {
+        "declared_spdx": "Llama 3.2 Community License Agreement / Llama 3.1 Community License Agreement",
+        "where_stated": "HF API tags/cardData `license: llama3.2` (and `llama3.1`); gated 'manual' (Meta approval required). License texts fetched from https://github.com/meta-llama/llama-models (models/llama3_2/LICENSE, models/llama3_1/LICENSE) and snapshotted.",
+        "hf_license_tag": "llama3.2 / llama3.1",
+        "license_file_in_repo": true,
+        "verified_live": true
+      },
+      "members": [
+        { "hf_repo": "meta-llama/Llama-3.2-1B-Instruct", "hf_revision": "9213176726f574b556790deb65791e0c5aa438b6", "hf_last_modified": "2024-10-24T15:07:51.000Z", "gated": "manual", "license": "llama3.2" },
+        { "hf_repo": "meta-llama/Llama-3.2-3B-Instruct", "hf_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95", "hf_last_modified": "2024-10-24T15:07:29.000Z", "gated": "manual", "license": "llama3.2" },
+        { "hf_repo": "meta-llama/Llama-3.1-8B-Instruct", "hf_revision": "0e9e39f249a16976918f6564b8830bc894c89659", "hf_last_modified": "2024-09-25T17:00:57.000Z", "gated": "manual", "license": "llama3.1" }
+      ],
+      "terms_summary": [
+        "Gated 'manual' on Hugging Face: Meta must approve access; requires HF account and acceptance of the Llama Community License and Acceptable Use Policy.",
+        "Grant: non-exclusive, worldwide, non-transferable, royalty-free limited license to use, reproduce, distribute, copy, create derivative works of, and modify the Llama Materials.",
+        "Redistribution: if distributing Llama Materials or derivative works or a product/service (including another AI model) containing them, provide a copy of the Agreement and prominently display 'Built with Llama'.",
+        "If you use Llama Materials or any outputs/results to create, train, fine-tune, or otherwise improve an AI model that is distributed or made available, include 'Llama' at the beginning of that model name.",
+        "Additional Commercial Terms: if monthly active users exceed 700 million in the preceding calendar month, a separate Meta license is required.",
+        "Must comply with the Llama Acceptable Use Policy; no use to violate laws or rights."
+      ],
+      "verdict": "conditional",
+      "verdict_reason": "Usable only after Meta gate approval and subject to Llama Community License attribution/naming/acceptable-use/700M-MAU conditions. Not a drop-in permissive model.",
+      "allowed_for": ["optional romanization candidate or judge after gate approval and license compliance", "NOT required for the pipeline (Qwen3/Qwen2.5/Whisper cover permissive options)"],
+      "commercial_use": "allowed_subject_to_license_conditions",
+      "redistribution": "allowed_subject_to_license_conditions",
+      "attribution_text": "Llama 3.2 / Llama 3.1 © Meta Platforms, Inc. Licensed under the Llama 3.2 / Llama 3.1 Community License Agreement. 'Built with Llama.' [Include a copy of the Agreement when redistributing Llama Materials or derivatives; prefix any distributed model trained/improved with Llama outputs with 'Llama'.]",
+      "evidence": ["https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct", "https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct", "https://huggingface.co/api/models/meta-llama/Llama-3.1-8B-Instruct", "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_2/LICENSE", "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_1/LICENSE"],
+      "snapshots": ["licenses/Llama-3.2-Community-License.txt", "licenses/Llama-3.1-Community-License.txt", "snapshots/hf_api_metadata.json"],
+      "notes_file": "notes/model_licenses.md"
+    },
+    {
+      "id": "openai_whisper_family",
+      "kind": "model_family",
+      "role": "Candidate local ASR systems (fine-tuning target and cross-check ASR)",
+      "hf_repo": "openai/whisper-large-v3",
+      "hf_url": "https://huggingface.co/openai/whisper-large-v3",
+      "gated": false,
+      "license": {
+        "declared_spdx": "MIXED PERMISSIVE: Apache-2.0 (large-v3, medium, small per HF cards) / MIT (large-v3-turbo per HF card; openai/whisper GitHub code is MIT)",
+        "where_stated": "HF model card YAML: whisper-large-v3 `license: apache-2.0`; whisper-large-v3-turbo `license: mit`; whisper-medium `license: apache-2.0`; whisper-small `license: apache-2.0`. No LICENSE file inside the HF repos; openai/whisper GitHub LICENSE is MIT.",
+        "hf_license_tag": "apache-2.0 / mit",
+        "license_file_in_repo": false,
+        "verified_live": true
+      },
+      "members": [
+        { "hf_repo": "openai/whisper-large-v3", "hf_revision": "06f233fe06e710322aca913c1bc4249a0d71fce1", "hf_last_modified": "2024-08-12T10:20:10.000Z", "gated": false, "license": "apache-2.0 (HF card)" },
+        { "hf_repo": "openai/whisper-large-v3-turbo", "hf_revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9", "hf_last_modified": "2024-10-04T14:51:11.000Z", "gated": false, "license": "mit (HF card)" },
+        { "hf_repo": "openai/whisper-medium", "hf_revision": "abdf7c39ab9d0397620ccaea8974cc764cd0953e", "hf_last_modified": "2024-02-29T10:57:42.000Z", "gated": false, "license": "apache-2.0 (HF card)" },
+        { "hf_repo": "openai/whisper-small", "hf_revision": "973afd24965f72e36ca33b3055d56a652f456b4d", "hf_last_modified": "2024-02-29T10:57:38.000Z", "gated": false, "license": "apache-2.0 (HF card)" }
+      ],
+      "terms_summary": [
+        "All listed Whisper checkpoints are permissive (Apache-2.0 or MIT) with no gating and no use restrictions.",
+        "License label differs by checkpoint: large-v3 is Apache-2.0 per its HF card while large-v3-turbo is MIT per its HF card; the openai/whisper GitHub repository code is MIT. Record the per-checkpoint card license in provenance; both are permissive."
+      ],
+      "verdict": "allowed",
+      "verdict_reason": "Permissive licenses (Apache-2.0/MIT), ungated, verified live on HF model cards. Record the per-checkpoint license and include the corresponding license text/attribution when redistributing weights.",
+      "allowed_for": ["fine-tuning target (Whisper large-v3 / large-v3-turbo)", "ASR cross-check", "teacher/feature extractor"],
+      "commercial_use": "allowed",
+      "redistribution": "allowed_with_license_and_attribution",
+      "attribution_text": "OpenAI Whisper (large-v3, large-v3-turbo, medium, small). A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, I. Sutskever, 'Robust Speech Recognition via Large-Scale Weak Supervision', arXiv:2212.04356 (2022). Model cards: whisper-large-v3 Apache-2.0 (revision 06f233fe06e710322aca913c1bc4249a0d71fce1); whisper-large-v3-turbo MIT (revision 41f01f3fe87f28c78e2fbf8b568835947dd65ed9).",
+      "evidence": ["https://huggingface.co/api/models/openai/whisper-large-v3", "https://huggingface.co/api/models/openai/whisper-large-v3-turbo", "https://huggingface.co/api/models/openai/whisper-medium", "https://huggingface.co/api/models/openai/whisper-small", "https://raw.githubusercontent.com/openai/whisper/main/LICENSE"],
+      "snapshots": ["licenses/MIT-OpenAI-Whisper.txt", "snapshots/hf_api_metadata.json"],
+      "notes_file": "notes/model_licenses.md"
+    }
+  ],
+  "release_guidance": {
+    "planned_release_license": "CC-BY-4.0 for our curation/annotations/splits (per BLUEPRINT)",
+    "what_we_can_license": "Only the new Roman-Urdu annotations, corrections, confidence metadata, splits and packaging that we author, and only over sources whose upstream terms permit it.",
+    "what_we_cannot_license": "Upstream audio and original transcripts remain under their source licenses; CC-BY-NC-4.0 / no-redistribution sources cannot be bundled into a CC-BY-4.0 release.",
+    "current_v1_public_release_status": "BLOCKED for the UrduSpeech/Azizkhan core until written clarification from ASLP authors (B-01). FLEURS ur_pk is clean and allowed. Common Voice and IndicVoices are not cleared for v1.0 redistribution.",
+    "minimum_required_in_release": [
+      "Per-clip source_dataset, source_revision, source_license, license_attribution (BLUEPRINT fields).",
+      "A NOTICE/ATTRIBUTION file containing every attribution_text above for included sources and models.",
+      "Copies of upstream license texts (licensing/licenses/) and this registry.",
+      "Clear marking that Roman-Urdu labels are new machine-generated + consensus-verified annotations, not original human ground truth (except tier G/H as labeled)."
+    ]
+  }
+}

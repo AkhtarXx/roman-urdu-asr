@@ -1,0 +1,282 @@
+{
+  "script": "clean_us_cs.py",
+  "version": "1.0.0",
+  "options": {
+    "max_duration": 28.0,
+    "min_words": 2,
+    "max_words": 200,
+    "min_ratio": 0.5,
+    "max_ratio": 2.0,
+    "exact_dedup": true,
+    "ngram_dedup": "cross",
+    "ngram": 13
+  },
+  "input": {
+    "rows": 16021,
+    "hours": 67.5286,
+    "by_split": {
+      "train": {
+        "rows": 15021,
+        "hours": 63.6531
+      },
+      "test": {
+        "rows": 1000,
+        "hours": 3.8755
+      }
+    },
+    "path": "C:\\Users\\hp\\Desktop\\romanurdu_stts\\data_backup\\urduSpeech_roman.jsonl",
+    "sha256": "1c90c9496e4570a7c9a2bccd6efc5a586f646650941a8b309edfc89b3d55d9a8"
+  },
+  "hard_filter": {
+    "flags_independent": {
+      "duration_over_cap": {
+        "rows": 2999,
+        "hours": 27.9999
+      },
+      "numeric_loop": {
+        "rows": 9,
+        "hours": 0.0471
+      },
+      "non_ascii_script": {
+        "rows": 68,
+        "hours": 0.4491
+      },
+      "repetition_loop": {
+        "rows": 321,
+        "hours": 1.6156
+      },
+      "length_ratio_outlier": {
+        "rows": 29,
+        "hours": 0.1075
+      },
+      "long_ge_max_words": {
+        "rows": 11,
+        "hours": 0.0623
+      },
+      "short_lt_min_words": {
+        "rows": 24,
+        "hours": 0.0144
+      }
+    },
+    "drops_primary": {
+      "duration_over_cap": {
+        "rows": 2999,
+        "hours": 27.9999
+      },
+      "non_ascii_script": {
+        "rows": 32,
+        "hours": 0.1068
+      },
+      "repetition_loop": {
+        "rows": 236,
+        "hours": 0.8744
+      },
+      "long_ge_max_words": {
+        "rows": 8,
+        "hours": 0.0335
+      },
+      "numeric_loop": {
+        "rows": 4,
+        "hours": 0.0117
+      },
+      "length_ratio_outlier": {
+        "rows": 5,
+        "hours": 0.0196
+      },
+      "short_lt_min_words": {
+        "rows": 24,
+        "hours": 0.0144
+      }
+    },
+    "dropped_total": {
+      "rows": 3308,
+      "hours": 29.0603
+    },
+    "passed": {
+      "train": {
+        "rows": 11916,
+        "hours": 36.3881
+      },
+      "test": {
+        "rows": 797,
+        "hours": 2.0802
+      },
+      "total": {
+        "rows": 12713,
+        "hours": 38.4683
+      }
+    }
+  },
+  "exact_dedup": {
+    "enabled": true,
+    "within_train": {
+      "rows": 235,
+      "hours": 0.3751
+    },
+    "within_test": {
+      "rows": 16,
+      "hours": 0.0349
+    },
+    "cross_split_train": {
+      "rows": 71,
+      "hours": 0.1375
+    },
+    "train_rows_with_text_in_raw_test": 116,
+    "test_rows_with_text_in_raw_train": 73
+  },
+  "ngram_dedup": {
+    "enabled": true,
+    "mode": "cross",
+    "n": 13,
+    "test_rows_sharing_ngram_with_train_before": 106,
+    "train_rows_sharing_ngram_with_test_before": 117,
+    "train_rows_sharing_ngram_with_test_before_hours": 0.4703,
+    "cross_split_train_removed": {
+      "rows": 117,
+      "hours": 0.4703
+    },
+    "within_train_removed": {
+      "rows": 0,
+      "hours": 0.0
+    },
+    "train_rows_sharing_ngram_with_test_after": 0,
+    "test_rows_sharing_ngram_with_train_after": 0,
+    "test_rows_sharing_ngram_with_another_test_row": 48
+  },
+  "final": {
+    "train": {
+      "rows": 11493,
+      "hours": 35.4052,
+      "speakers": 1579,
+      "by_category": {
+        "COMEDY_SHOW": {
+          "rows": 3680,
+          "hours": 7.9665
+        },
+        "DRAMA": {
+          "rows": 1420,
+          "hours": 2.34
+        },
+        "FILM": {
+          "rows": 1050,
+          "hours": 1.5484
+        },
+        "FOOD": {
+          "rows": 625,
+          "hours": 1.623
+        },
+        "INTERVIEW": {
+          "rows": 2411,
+          "hours": 11.2125
+        },
+        "NEWS": {
+          "rows": 195,
+          "hours": 0.9487
+        },
+        "PODCAST": {
+          "rows": 1002,
+          "hours": 4.7341
+        },
+        "POETRY": {
+          "rows": 30,
+          "hours": 0.1391
+        },
+        "PROSES": {
+          "rows": 5,
+          "hours": 0.0233
+        },
+        "ROADSIDE_INTERVIEW": {
+          "rows": 579,
+          "hours": 2.642
+        },
+        "VLOGS": {
+          "rows": 329,
+          "hours": 1.4344
+        },
+        "YOUTUBE_REVIEW": {
+          "rows": 167,
+          "hours": 0.7932
+        }
+      }
+    },
+    "test": {
+      "rows": 781,
+      "hours": 2.0453,
+      "speakers": 323,
+      "by_category": {
+        "COMEDY_SHOW": {
+          "rows": 52,
+          "hours": 0.1321
+        },
+        "DRAMA": {
+          "rows": 363,
+          "hours": 0.6408
+        },
+        "FILM": {
+          "rows": 142,
+          "hours": 0.2213
+        },
+        "FOOD": {
+          "rows": 7,
+          "hours": 0.0156
+        },
+        "INTERVIEW": {
+          "rows": 3,
+          "hours": 0.02
+        },
+        "NEWS": {
+          "rows": 180,
+          "hours": 0.8624
+        },
+        "POETRY": {
+          "rows": 21,
+          "hours": 0.0897
+        },
+        "PROSES": {
+          "rows": 3,
+          "hours": 0.0141
+        },
+        "ROADSIDE_INTERVIEW": {
+          "rows": 7,
+          "hours": 0.0351
+        },
+        "VLOGS": {
+          "rows": 3,
+          "hours": 0.0143
+        }
+      }
+    },
+    "total": {
+      "rows": 12274,
+      "hours": 37.4505,
+      "speakers": 1902
+    },
+    "speaker_overlap_train_test": 0,
+    "qc_flags_retained": {
+      "long_ge_150_words": 5,
+      "numeric_run_soft": 4,
+      "ratio_borderline_high": 6,
+      "ratio_borderline_low": 1,
+      "short_le_3_words": 247,
+      "word_run_3": 305
+    }
+  },
+  "generated_utc": "2026-12-20T18:24:09Z",
+  "outputs": {
+    "train": {
+      "path": "C:\\Users\\hp\\Desktop\\romanurdu_stts\\dataset_build\\sources\\urdu_speech_us_cs\\cleaned_train.jsonl",
+      "rows": 11493,
+      "sha256": "0a83d6e63ffec48c4ec3338ad9b53fca6b98cc9b891e7ca8ff36da89719978d8"
+    },
+    "test": {
+      "path": "C:\\Users\\hp\\Desktop\\romanurdu_stts\\dataset_build\\sources\\urdu_speech_us_cs\\cleaned_test.jsonl",
+      "rows": 781,
+      "sha256": "489b0ee8542ee8f4656141627fc6098aee4a870ecadd564876115d01f543293d"
+    },
+    "dropped": {
+      "path": "C:\\Users\\hp\\Desktop\\romanurdu_stts\\dataset_build\\sources\\urdu_speech_us_cs\\cleaned_dropped.jsonl",
+      "rows": 3308,
+      "sha256": "30264a779d587d2e5259c35ddaec303ecd62b7f3380aba775f2b2d8a00e84725"
+    }
+  }
+}

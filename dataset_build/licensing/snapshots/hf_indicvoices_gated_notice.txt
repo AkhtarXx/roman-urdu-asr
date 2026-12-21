@@ -1,0 +1,29 @@
+IndicVoices (ai4bharat/IndicVoices) — gated-access notice, observed 2026-12-20 UTC
+Revision: c96f9088f138cf89d419da7e8e643e1f05c00a87
+No Hugging Face token was used for this check.
+
+1) Unauthenticated raw README fetch
+   URL: https://huggingface.co/datasets/ai4bharat/IndicVoices/raw/c96f9088f138cf89d419da7e8e643e1f05c00a87/README.md
+   Result (from an unauthenticated fetch during this session):
+   "Access to dataset ai4bharat/IndicVoices is restricted. You must have access to it and be authenticated to access it. Please log in."
+   A later unauthenticated PowerShell request returned HTTP 401 Unauthorized.
+
+2) Public dataset page (https://huggingface.co/datasets/ai4bharat/IndicVoices), visible without login:
+   - Header: "License: cc-by-4.0"
+   - Gate banner: "You need to agree to share your Hugging Face information to access this dataset"
+     "This repository is publicly accessible, but you have to accept the conditions to access its files and content."
+     "Log in or Sign Up to review the conditions and access this dataset content."
+   - Overview: "INDICVOICES is a dataset of natural and spontaneous speech containing a total of 23.7K hours
+     of read (8%), extempore (76%) and conversational (15%) audio from 51K speakers covering 400+ Indian
+     districts and 22 languages. Of these 23.7K hours, 11.2K hours have already been transcribed."
+   - Update [23 December 2025]: "We now have 11,200 hours of transcribed data!"
+   - License section: "This dataset is released under the CC BY 4.0."
+   - Citation: Javed et al., IndicVoices, ACL Findings 2024.
+   - Contact: Tahir Javed (tahir@cse.iitm.ac.in), Mitesh M. Khapra (miteshk@cse.iitm.ac.in).
+
+3) HF API metadata (https://huggingface.co/api/datasets/ai4bharat/IndicVoices):
+   sha c96f9088f138cf89d419da7e8e643e1f05c00a87, lastModified 2026-06-15T03:43:22Z,
+   gated "auto", tags include license:cc-by-4.0, cardData.license "cc-by-4.0".
+   Urdu config: train 255,626 rows; valid 3,383 rows.
+
+UNVERIFIED: the exact gate text/conditions shown after login were not reviewed by WP-LIC.

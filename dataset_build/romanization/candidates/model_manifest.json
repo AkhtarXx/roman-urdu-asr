@@ -1,0 +1,693 @@
+{
+  "schema_version": "rom-model-manifest-v1",
+  "generated_at": "2026-12-20",
+  "owner": "WP-ROM",
+  "project": "Pakistani Roman-Urdu ASR Dataset v1.0",
+  "purpose": "K=5 diverse romanizer voters + verified fallbacks for generating candidate Roman-Urdu transcripts from ~140 h of Urdu-script ASR source transcripts on one Colab A100 40GB.",
+  "verification": {
+    "method": "Hugging Face Hub API (https://huggingface.co/api/models/<id>, /tree/main, raw config.json/README) queried on 2026-12-20 from the local workstation (metadata only; no model or data downloads); license tags, gating flags, parameter counts, revisions and GGUF file sizes recorded from API responses.",
+    "verified_on": "2026-12-20",
+    "caveat": "Model revisions are pinned to the Hub commit sha observed on 2026-12-20. Re-verify sha + license tag at run start (script writes <out>.meta.json). Licenses are cited from the Hub tag and the official license page; WP-LIC has final sign-off."
+  },
+  "hardware_target": {
+    "gpu": "NVIDIA A100 40GB (Colab, single GPU)",
+    "vram_gb": 40,
+    "compute_capability": "8.0 (Ampere, bf16 supported; no native FP8/MXFP4 tensor cores)",
+    "strategy": "One model loaded at a time; all primary voters run greedily with short sequences (max_model_len=3072; V1 1024). A100 80GB is a drop-in upgrade.",
+    "disk_budget_gb": "~120 GB free on /content recommended (models + HF cache + candidate shards)"
+  },
+  "runtime": {
+    "python": ">=3.11",
+    "transformers": ">=5.0 (Qwen3.5 requires transformers 5.x; latest on PyPI 2026-12-20: 5.27.1)",
+    "torch": ">=2.4 (latest on PyPI 2026-12-20: 2.16.0)",
+    "vllm": "recent release with Qwen3.5 + Gemma 3 + gpt-oss support (latest on PyPI 2026-12-20: 0.35.0); Qwen3.5 README requires a recent vLLM (nightly as of 2026-02), so upgrade if the installed vLLM rejects qwen3_5",
+    "llama_cpp_python": "0.3.x (latest on PyPI 2026-12-20: 0.3.38) only for GGUF fallbacks; llama-server + OpenAI backend is preferred for batched GGUF runs",
+    "hf_token": "Read implicitly by huggingface_hub from HF_TOKEN env or the cached token (/root/.cache/huggingface/token on Colab). Never printed, logged, or committed. Gated repos (Gemma 3, Llama) need the account behind the token to have accepted their licenses."
+  },
+  "voter_selection_rules": [
+    "K=5 primary voters; at most 2 voters per vendor family (Qwen3.5 specialist + Qwen3.5 generalist) and at most 1 fine-tuned specialist.",
+    "At least 3 distinct vendors/families and at least 4 distinct tokenizers across the primary slate (actual: 4 vendors, 5 checkpoints, 4 tokenizers).",
+    "Every primary voter must fit in <=40 GB VRAM in its primary format on one A100 40GB.",
+    "Every primary voter must have an OSI-permissive license (Apache-2.0/MIT) or a documented custom open-weights license explicitly accepted by WP-LIC (Gemma Terms for V4 only).",
+    "No two voters share the same weights or base checkpoint; base Qwen3.5-0.8B (untouched) is NOT a voter because its card reports CER 84.0% / WER 102.4% on Dakshina.",
+    "The existing zaltahir/qwen3.5-0.8b-urdu-romanizer is ONE weak voter (V1), never an authority or tie-breaker.",
+    "Every voter must pass the Azizkhan-dev pilot gate (valid_rate >= 0.90, WER <= 55%, non-redundant with other voters) before the 140 h run."
+  ],
+  "voters": [
+    {
+      "voter_id": "v1_qwen35_08b_romanizer",
+      "rank": 1,
+      "role": "specialist_weak_voter",
+      "role_rationale": "The only in-domain Urdu-script -> Roman-Urdu fine-tune found under a permissive license. LoRA (rank 64, all-linear, merged) on 50k pairs of zaltahir/roman-urdu-parl-clean. Model card reports Dakshina Urdu CER 13.5% / WER 40.9% vs 84.0% / 102.4% for untouched Qwen3.5-0.8B, but documents rare-name and English-loanword failures ('kalij' for college, 'free' for Fred) and a news/poetry/forum spelling mix. Useful phonetic specialist; counted as one weak voter only.",
+      "model_id": "zaltahir/qwen3.5-0.8b-urdu-romanizer",
+      "hf_url": "https://huggingface.co/zaltahir/qwen3.5-0.8b-urdu-romanizer",
+      "model_revision": "dfeb24222b09d1b8b09e6c4515c3796e63e5715a",
+      "last_modified": "2026-11-23T06:30:35.000Z",
+      "base_model": "Qwen/Qwen3.5-0.8B",
+      "base_model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "family": "qwen3.5",
+      "vendor": "Alibaba Qwen (community fine-tune by zaltahir)",
+      "params_total_b": 0.752,
+      "params_active_b": 0.752,
+      "architecture": "Qwen3_5ForCausalLM (text-only; 24 layers, hidden 1024, hybrid linear/full attention)",
+      "tokenizer": "Qwen3.5 BPE (248,320 vocab)",
+      "context_tokens": 262144,
+      "training_data": "zaltahir/roman-urdu-parl-clean (Apache-2.0; 50k pairs; 1 epoch; lr 2e-4; RTX 5060 Ti 16GB)",
+      "license": {
+        "name": "Apache-2.0",
+        "class": "osi_permissive",
+        "url": "https://huggingface.co/zaltahir/qwen3.5-0.8b-urdu-romanizer",
+        "base_license_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/main/LICENSE",
+        "gated": false,
+        "commercial_ok": true,
+        "dataset_use_note": "Outputs may be used as silver-label candidates; retain Apache-2.0 attribution in NOTICE."
+      },
+      "formats": [
+        {
+          "format": "hf_safetensors",
+          "repo": "zaltahir/qwen3.5-0.8b-urdu-romanizer",
+          "revision": "dfeb24222b09d1b8b09e6c4515c3796e63e5715a",
+          "files": "model.safetensors (single file)",
+          "precision": "bf16",
+          "weights_gb": 1.5,
+          "fits_a100_40gb": true,
+          "backend": "transformers|vllm",
+          "role": "primary"
+        }
+      ],
+      "prompt_id": "specialist_v1",
+      "prompt_note": "Use the exact single-user prompt the model was trained with (no system prompt, no few-shot); README says 'Use exactly this prompt'.",
+      "backends": {
+        "preferred": "transformers",
+        "supported": ["transformers", "vllm", "openai"],
+        "vllm": {"dtype": "bfloat16", "gpu_memory_utilization": 0.80, "max_num_seqs": 128, "max_num_batched_tokens": 8192, "language_model_only": false, "enable_prefix_caching": true},
+        "transformers": {"batch_size": 32, "dtype": "bfloat16"},
+        "openai": {"concurrency": 24}
+      },
+      "generation": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_new_tokens": 256,
+        "retry_max_new_tokens": 512,
+        "max_model_len": 1024,
+        "seed": 0,
+        "enable_thinking": false
+      },
+      "estimated_vram_gb": 2.0,
+      "known_strengths": ["In-domain Roman-Urdu-Parl/Dakshina phonetic spelling", "Very fast and cheap (0.75B)", "Independent of the generalists' training data"],
+      "known_risks": ["Mangles rare names and English loanwords (letter-by-letter transliteration)", "News/poetry/forum spelling mix, not Azizkhan conversational style", "0.75B capacity: drops/merges clauses on long code-switched inputs"],
+      "pilot_gate": "valid_rate >= 0.90; WER <= 50% on Azizkhan dev; never used as sole authority"
+    },
+    {
+      "voter_id": "v2_qwen35_9b",
+      "rank": 2,
+      "role": "multilingual_generalist_anchor",
+      "role_rationale": "Strongest multilingual model in the slate: Qwen3.5 supports 201 languages and dialects with a 262k context and hybrid Gated DeltaNet/Gated Attention layers. Fits in bf16 (~19.3 GB) on A100 40GB with room for large batches and prefix caching. Primary quality anchor for Urdu script reading and transliteration; runs non-thinking (enable_thinking=False).",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "hf_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "last_modified": "2026-03-02T00:51:43.000Z",
+      "base_model": "Qwen/Qwen3.5-9B-Base",
+      "family": "qwen3.5",
+      "vendor": "Alibaba Qwen",
+      "params_total_b": 9.65,
+      "params_active_b": 9.65,
+      "architecture": "Qwen3_5ForConditionalGeneration (multimodal wrapper; text tower qwen3_5_text, 32 layers, hidden 4096, 8x(3 Gated DeltaNet + 1 Gated Attention)); load text-only via Qwen3_5ForCausalLM (transformers) or language_model_only (vLLM)",
+      "tokenizer": "Qwen3.5 BPE (248,320 vocab)",
+      "context_tokens": 262144,
+      "languages": "201 languages and dialects (Qwen3.5 model card)",
+      "license": {
+        "name": "Apache-2.0",
+        "class": "osi_permissive",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/LICENSE",
+        "gated": false,
+        "commercial_ok": true,
+        "dataset_use_note": "Outputs may be used as silver-label candidates; retain Apache-2.0 attribution in NOTICE."
+      },
+      "formats": [
+        {
+          "format": "hf_safetensors",
+          "repo": "Qwen/Qwen3.5-9B",
+          "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+          "files": "4 safetensors shards (19.31 GB total)",
+          "precision": "bf16",
+          "weights_gb": 19.31,
+          "fits_a100_40gb": true,
+          "backend": "vllm|transformers",
+          "role": "primary"
+        },
+        {
+          "format": "gguf",
+          "repo": "unsloth/Qwen3.5-9B-GGUF",
+          "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+          "filename": "Qwen3.5-9B-Q4_K_M.gguf",
+          "size_gb": 5.29,
+          "fits_a100_40gb": true,
+          "backend": "llamacpp",
+          "role": "fallback (quantized, faster/smaller)"
+        }
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {
+        "preferred": "vllm",
+        "supported": ["vllm", "transformers", "openai", "llamacpp"],
+        "vllm": {"dtype": "bfloat16", "gpu_memory_utilization": 0.90, "max_num_seqs": 64, "max_num_batched_tokens": 8192, "language_model_only": true, "enable_prefix_caching": true},
+        "transformers": {"batch_size": 8, "dtype": "bfloat16"},
+        "openai": {"concurrency": 24}
+      },
+      "generation": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_new_tokens": 256,
+        "retry_max_new_tokens": 512,
+        "max_model_len": 3072,
+        "seed": 0,
+        "enable_thinking": false
+      },
+      "estimated_vram_gb": 21.0,
+      "known_strengths": ["Broadest language coverage (201 languages)", "Strong instruction following (IFEval 91.5 on model card)", "Large context; hybrid attention gives small KV cache", "Apache-2.0"],
+      "known_risks": ["Same vendor as V1 (both Qwen3.5 tokenizer) -> correlated spelling on some words", "Requires recent vLLM/transformers 5.x for qwen3_5; thinking mode MUST be disabled", "Without fla/causal_conv1d kernels the DeltaNet path falls back to slower PyTorch ops (slower but correct)"],
+      "pilot_gate": "valid_rate >= 0.95; WER <= 45% on Azizkhan dev"
+    },
+    {
+      "voter_id": "v3_mistral_nemo_12b",
+      "rank": 3,
+      "role": "mistral_family_generalist",
+      "role_rationale": "Independent Mistral AI + NVIDIA family with a 128k context and the multilingual Tekken tokenizer (trained on 100+ languages; ~3x better Arabic compression than SentencePiece). Fits in bf16 (~24.5 GB) on A100 40GB. Provides vendor, tokenizer and spelling diversity against the Qwen voters.",
+      "model_id": "mistralai/Mistral-Nemo-Instruct-2407",
+      "hf_url": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407",
+      "model_revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "last_modified": "2025-07-28T17:16:02.000Z",
+      "base_model": "mistralai/Mistral-Nemo-Base-2407",
+      "family": "mistral",
+      "vendor": "Mistral AI + NVIDIA",
+      "params_total_b": 12.25,
+      "params_active_b": 12.25,
+      "architecture": "MistralForCausalLM (40 layers, GQA 32 Q / 8 KV heads, 128k context)",
+      "tokenizer": "Tekken (tiktoken-style, ~131k vocab, 100+ languages)",
+      "context_tokens": 128000,
+      "languages": "Model card benchmarks 9 languages (en, fr, de, es, it, pt, ru, zh, ja); Mistral/NVIDIA list Arabic and Hindi among strong languages; Mistral docs list Urdu among supported languages for Mistral language models",
+      "license": {
+        "name": "Apache-2.0",
+        "class": "osi_permissive",
+        "url": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407",
+        "gated": false,
+        "commercial_ok": true,
+        "dataset_use_note": "Outputs may be used as silver-label candidates; retain Apache-2.0 attribution in NOTICE."
+      },
+      "formats": [
+        {
+          "format": "hf_safetensors",
+          "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "files": "5 safetensors shards (24.49 GB total)",
+          "precision": "bf16",
+          "weights_gb": 24.49,
+          "fits_a100_40gb": true,
+          "backend": "vllm|transformers",
+          "role": "primary"
+        },
+        {
+          "format": "gguf",
+          "repo": "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+          "revision": "a2dd64a0a76ea1bdb2bb6ab6fa5496b003c7c908",
+          "filename": "Mistral-Nemo-Instruct-2407-Q4_K_M.gguf",
+          "size_gb": 6.96,
+          "fits_a100_40gb": true,
+          "backend": "llamacpp",
+          "role": "fallback (quantized)"
+        }
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {
+        "preferred": "vllm",
+        "supported": ["vllm", "transformers", "openai", "llamacpp"],
+        "vllm": {"dtype": "bfloat16", "gpu_memory_utilization": 0.92, "max_num_seqs": 48, "max_num_batched_tokens": 8192, "language_model_only": false, "enable_prefix_caching": true},
+        "transformers": {"batch_size": 8, "dtype": "bfloat16"},
+        "openai": {"concurrency": 24}
+      },
+      "generation": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_new_tokens": 256,
+        "retry_max_new_tokens": 512,
+        "max_model_len": 3072,
+        "seed": 0
+      },
+      "estimated_vram_gb": 27.0,
+      "known_strengths": ["Independent vendor + tokenizer", "128k context, Apache-2.0", "Strong instruction following for its generation"],
+      "known_risks": ["Urdu is not in the card's 9 benchmarked languages (Arabic/Hindi are) -> verify on pilot", "Older (July 2024) generation; may translate rather than transliterate more often on formal Urdu -> prompt + pilot gate", "May add chatty preambles -> precheck flags + WP-VER rejection"],
+      "pilot_gate": "valid_rate >= 0.90; WER <= 55% on Azizkhan dev"
+    },
+    {
+      "voter_id": "v4_gemma3_12b",
+      "rank": 4,
+      "role": "google_family_generalist",
+      "role_rationale": "Google DeepMind family with 140+ language coverage, a 262k SentencePiece tokenizer (Gemini-style, balanced for non-English scripts) and 128k context. Fits in bf16 (~24.4 GB) on A100 40GB. Adds a third vendor/tokenizer family. License is the custom Gemma Terms of Use (gated manual on HF) -> flagged for WP-LIC sign-off; ungated GGUF mirror exists.",
+      "model_id": "google/gemma-3-12b-it",
+      "hf_url": "https://huggingface.co/google/gemma-3-12b-it",
+      "model_revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+      "last_modified": "2025-03-21T20:28:56.000Z",
+      "base_model": "google/gemma-3-12b-pt",
+      "family": "gemma3",
+      "vendor": "Google DeepMind",
+      "params_total_b": 12.19,
+      "params_active_b": 12.19,
+      "architecture": "Gemma3ForConditionalGeneration (multimodal; text-only generation works with text inputs; use language_model_only in vLLM)",
+      "tokenizer": "Gemma 3 SentencePiece (262k vocab, same family as Gemini)",
+      "context_tokens": 128000,
+      "languages": "140+ languages (Gemma 3 model card); Gemma 3 showed competitive transliteration on Indian-language benchmarks (arXiv:2505.19851)",
+      "license": {
+        "name": "Gemma Terms of Use",
+        "class": "open_weights_custom",
+        "url": "https://ai.google.dev/gemma/terms",
+        "gated": "manual",
+        "commercial_ok": "allowed subject to Gemma Prohibited Use Policy",
+        "dataset_use_note": "Using model outputs as annotation candidates for a CC-BY-4.0 dataset is permitted under Gemma Terms, but Google does not own outputs and prohibited-use terms flow down. WP-LIC must sign off. If rejected, swap V4 -> fb_qwen3_14b (Apache-2.0) and record the swap."
+      },
+      "formats": [
+        {
+          "format": "hf_safetensors",
+          "repo": "google/gemma-3-12b-it",
+          "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+          "files": "5 safetensors shards (24.38 GB total)",
+          "precision": "bf16",
+          "weights_gb": 24.38,
+          "fits_a100_40gb": true,
+          "backend": "vllm|transformers",
+          "role": "primary",
+          "gated": "manual (HF account must accept Gemma Terms)"
+        },
+        {
+          "format": "gguf",
+          "repo": "unsloth/gemma-3-12b-it-GGUF",
+          "revision": "d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d",
+          "filename": "gemma-3-12b-it-Q4_K_M.gguf",
+          "size_gb": 6.8,
+          "fits_a100_40gb": true,
+          "backend": "llamacpp",
+          "role": "runtime fallback if HF gate blocks; still under Gemma Terms"
+        }
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {
+        "preferred": "vllm",
+        "supported": ["vllm", "transformers", "openai", "llamacpp"],
+        "vllm": {"dtype": "bfloat16", "gpu_memory_utilization": 0.92, "max_num_seqs": 48, "max_num_batched_tokens": 8192, "language_model_only": true, "enable_prefix_caching": true},
+        "transformers": {"batch_size": 8, "dtype": "bfloat16"},
+        "openai": {"concurrency": 24}
+      },
+      "generation": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_new_tokens": 256,
+        "retry_max_new_tokens": 512,
+        "max_model_len": 3072,
+        "seed": 0
+      },
+      "estimated_vram_gb": 26.5,
+      "known_strengths": ["140+ languages, strong multilingual tokenizer", "Independent vendor", "Likely strong on English islands and proper nouns"],
+      "known_risks": ["Custom Gemma Terms (not OSI) + manual HF gate", "Chat-tuned model may add explanations or translate -> precheck flags", "Multimodal wrapper: must load text-only path (language_model_only / Gemma3ForConditionalGeneration)"],
+      "pilot_gate": "valid_rate >= 0.90; WER <= 50% on Azizkhan dev; WP-LIC sign-off on Gemma Terms"
+    },
+    {
+      "voter_id": "v5_gptoss_20b",
+      "rank": 5,
+      "role": "openai_family_generalist",
+      "role_rationale": "OpenAI open-weights MoE (20.9B total / 3.6B active) under Apache-2.0, native MXFP4 MoE weights (~12.8 GiB) so it fits A100 40GB via vLLM (TRITON_ATTN + Marlin MXFP4) or llama.cpp GGUF. Fourth vendor and a completely different tokenizer/chat format (o200k_harmony). Best-in-slate English-island spelling and independent errors; multilingual MMMLU is moderate (Hindi low-reasoning 70.2, Arabic 65.6; Urdu not separately reported), so it is gated on pilot compliance.",
+      "model_id": "openai/gpt-oss-20b",
+      "hf_url": "https://huggingface.co/openai/gpt-oss-20b",
+      "model_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "last_modified": "2025-08-26T17:25:47.000Z",
+      "base_model": null,
+      "family": "gpt-oss",
+      "vendor": "OpenAI",
+      "params_total_b": 20.91,
+      "params_active_b": 3.6,
+      "architecture": "GptOssForCausalLM (MoE, 24 layers, 32 experts, 4 active; native MXFP4 MoE weights, bf16 attention)",
+      "tokenizer": "o200k_harmony",
+      "context_tokens": 131072,
+      "languages": "Multilingual but English-centric; MMMLU 14 languages reported (no Urdu); reasoning effort low/medium/high",
+      "license": {
+        "name": "Apache-2.0",
+        "class": "osi_permissive",
+        "url": "https://huggingface.co/openai/gpt-oss-20b/blob/main/LICENSE",
+        "extra": "Repo also ships USAGE_POLICY (OpenAI usage policy); Apache-2.0 license governs weights.",
+        "gated": false,
+        "commercial_ok": true,
+        "dataset_use_note": "Outputs may be used as silver-label candidates; retain Apache-2.0 attribution + usage policy reference in NOTICE."
+      },
+      "formats": [
+        {
+          "format": "hf_safetensors",
+          "repo": "openai/gpt-oss-20b",
+          "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+          "files": "3 safetensors shards (~13.8 GB on disk, native MXFP4 MoE)",
+          "precision": "mxfp4 (MoE) + bf16",
+          "weights_gb": 13.8,
+          "fits_a100_40gb": true,
+          "backend": "vllm (OpenAI-compatible server with --reasoning-parser openai_gptoss); bf16 dequant ~42 GB does NOT fit 40GB so transformers is not a 40GB option",
+          "role": "primary",
+          "note": "On A100 (SM80) vLLM uses TRITON_ATTN + Marlin MXFP4 kernels (vLLM GPT-OSS recipe, A100 section)."
+        },
+        {
+          "format": "gguf",
+          "repo": "ggml-org/gpt-oss-20b-GGUF",
+          "revision": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+          "filename": "gpt-oss-20b-MXFP4.gguf",
+          "size_gb": 11.28,
+          "fits_a100_40gb": true,
+          "backend": "llamacpp",
+          "role": "fallback (llama-server recommended)"
+        },
+        {
+          "format": "gguf",
+          "repo": "unsloth/gpt-oss-20b-GGUF",
+          "revision": "d449b42d93e1c2c7bda5312f5c25c8fb91dfa9b4",
+          "filename": "gpt-oss-20b-Q4_K_M.gguf",
+          "size_gb": 10.83,
+          "fits_a100_40gb": true,
+          "backend": "llamacpp",
+          "role": "fallback (llama-server recommended)"
+        }
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "prompt_note": "Pass chat_template_kwargs={'reasoning_effort':'low'}; use a server with reasoning parser (vLLM --reasoning-parser openai_gptoss) and take only message.content (final channel).",
+      "backends": {
+        "preferred": "openai",
+        "supported": ["openai", "llamacpp"],
+        "openai": {"concurrency": 24, "server_hint": "vllm serve openai/gpt-oss-20b --max-model-len 3072 --gpu-memory-utilization 0.92 --reasoning-parser openai_gptoss"},
+        "llamacpp": {"server_hint": "llama-server -hf ggml-org/gpt-oss-20b-GGUF --ctx-size 3072 --n-gpu-layers 99 --parallel 16 --port 8080"}
+      },
+      "generation": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_new_tokens": 256,
+        "retry_max_new_tokens": 512,
+        "max_model_len": 3072,
+        "seed": 0,
+        "reasoning_effort": "low"
+      },
+      "estimated_vram_gb": 18.0,
+      "known_strengths": ["Fourth vendor + independent harmony tokenizer", "Fast MoE (3.6B active)", "Strong English-island spelling and instruction following", "Apache-2.0"],
+      "known_risks": ["Urdu not in reported MMMLU languages; may translate or explain more often -> pilot gate", "Reasoning tokens add latency/tokens even at low effort", "A100 40GB needs vLLM MXFP4/Marlin path or GGUF (bf16 dequant ~42 GB OOMs)", "If valid_rate < 0.80 on pilot, swap V5 -> fb_qwen3_14b (Apache-2.0) or fb_llama31_8b"],
+      "pilot_gate": "valid_rate >= 0.85 (else swap); WER <= 55% on Azizkhan dev"
+    }
+  ],
+  "fallback_models": [
+    {
+      "candidate_id": "fb_qwen3_14b",
+      "role": "swap_in_for_v4_or_v5; quality_reserve",
+      "model_id": "Qwen/Qwen3-14B",
+      "hf_url": "https://huggingface.co/Qwen/Qwen3-14B",
+      "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+      "family": "qwen3",
+      "vendor": "Alibaba Qwen",
+      "params_total_b": 14.77,
+      "params_active_b": 14.77,
+      "architecture": "Qwen3ForCausalLM (40 layers, 100+ languages, 32,768 native ctx / 131,072 with YaRN)",
+      "tokenizer": "Qwen3 BPE (151,936 vocab) - distinct from Qwen3.5 tokenizer",
+      "license": {"name": "Apache-2.0", "class": "osi_permissive", "url": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/LICENSE", "gated": false},
+      "formats": [
+        {"format": "hf_safetensors", "repo": "Qwen/Qwen3-14B", "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18", "precision": "bf16", "weights_gb": 29.54, "fits_a100_40gb": true, "tight_fit": true, "backend": "vllm|transformers", "role": "primary"},
+        {"format": "gguf", "repo": "unsloth/Qwen3-14B-GGUF", "revision": "a04a82c4739b3ef5fa6da7d10261db2c67dd1985", "filename": "Qwen3-14B-Q4_K_M.gguf", "size_gb": 8.38, "fits_a100_40gb": true, "backend": "llamacpp", "role": "fallback"}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {
+        "preferred": "vllm",
+        "supported": ["vllm", "transformers", "openai", "llamacpp"],
+        "vllm": {"dtype": "bfloat16", "gpu_memory_utilization": 0.95, "max_num_seqs": 24, "max_num_batched_tokens": 4096, "language_model_only": false, "enable_prefix_caching": true},
+        "transformers": {"batch_size": 4, "dtype": "bfloat16"},
+        "openai": {"concurrency": 16}
+      },
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0, "enable_thinking": false},
+      "why_fallback": "Apache-2.0, strong 100+ language coverage incl. Urdu, different generation + tokenizer from Qwen3.5. Use if Gemma Terms are rejected (replace V4), if gpt-oss-20b fails pilot compliance (replace V5), or as an extra quality voter. Tight bf16 fit on 40GB: keep max_model_len=3072, max_num_seqs<=24; GGUF Q4_K_M is the low-memory fallback."
+    },
+    {
+      "candidate_id": "fb_mistral_small32_24b",
+      "role": "upgrade_for_v3_or_v4",
+      "model_id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "hf_url": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "model_revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+      "family": "mistral",
+      "vendor": "Mistral AI",
+      "params_total_b": 24.01,
+      "architecture": "Mistral3ForConditionalGeneration (multimodal; Tekken tokenizer; 128k ctx; 24+ languages)",
+      "license": {"name": "Apache-2.0", "class": "osi_permissive", "url": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506", "gated": false},
+      "formats": [
+        {"format": "hf_safetensors", "repo": "mistralai/Mistral-Small-3.2-24B-Instruct-2506", "revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43", "precision": "bf16", "weights_gb": 48.0, "fits_a100_40gb": false, "backend": "vllm", "role": "requires 80GB GPU"},
+        {"format": "gguf", "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF", "revision": "b750ec2299225e492f1bd27cab88a0a595fa848f", "filename": "Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf", "size_gb": 13.35, "fits_a100_40gb": true, "backend": "llamacpp|openai (llama-server)", "role": "primary on 40GB"}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {
+        "preferred": "llamacpp",
+        "supported": ["llamacpp", "openai"],
+        "llamacpp": {"note": "use llama-server + --backend openai for parallel slots; single-stream llama_cpp is slow"},
+        "openai": {"concurrency": 16, "server_hint": "llama-server -hf unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF:Q4_K_M --ctx-size 3072 --n-gpu-layers 99 --parallel 16 --port 8080"}
+      },
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0},
+      "why_fallback": "Newer Mistral (June 2025) with better instruction following than Nemo; Mistral docs list Urdu among supported languages. bf16 does not fit 40GB, so it runs from GGUF Q4_K_M (13.35 GB). Swap in for V3 if Nemo's pilot WER/compliance is poor."
+    },
+    {
+      "candidate_id": "fb_qwen35_27b",
+      "role": "quality_upgrade_for_v2",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "hf_url": "https://huggingface.co/Qwen/Qwen3.5-27B",
+      "model_revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+      "family": "qwen3.5",
+      "vendor": "Alibaba Qwen",
+      "params_total_b": 27.78,
+      "architecture": "Qwen3.5 dense 27B (262k ctx, 201 languages)",
+      "license": {"name": "Apache-2.0", "class": "osi_permissive", "url": "https://huggingface.co/Qwen/Qwen3.5-27B/blob/main/LICENSE", "gated": false},
+      "formats": [
+        {"format": "hf_safetensors", "repo": "Qwen/Qwen3.5-27B", "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9", "precision": "bf16", "weights_gb": 55.56, "fits_a100_40gb": false, "backend": "vllm", "role": "requires 80GB GPU"},
+        {"format": "gguf", "repo": "unsloth/Qwen3.5-27B-GGUF", "revision": "3221f178a6b842d04f1fb42f1c413534adcc0a6a", "filename": "Qwen3.5-27B-Q4_K_M.gguf", "size_gb": 15.59, "alt_filename": "Qwen3.5-27B-UD-Q4_K_XL.gguf (16.41 GB)", "fits_a100_40gb": true, "backend": "llamacpp|openai", "role": "primary on 40GB"}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {"preferred": "llamacpp", "supported": ["llamacpp", "openai"], "openai": {"concurrency": 16}},
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0, "enable_thinking": false},
+      "why_fallback": "Higher-capacity Qwen3.5 for quality upgrade or if V2's output is weak; runs from GGUF Q4_K_M 15.59 GB on 40GB."
+    },
+    {
+      "candidate_id": "fb_qwen35_35b_a3b",
+      "role": "fast_quality_upgrade_for_v2",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "hf_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+      "model_revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+      "family": "qwen3.5",
+      "vendor": "Alibaba Qwen",
+      "params_total_b": 35.95,
+      "params_active_b": 3.0,
+      "architecture": "Qwen3_5MoeForConditionalGeneration (MoE 35B total / ~3B active, 262k ctx)",
+      "license": {"name": "Apache-2.0", "class": "osi_permissive", "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/main/LICENSE", "gated": false},
+      "formats": [
+        {"format": "hf_safetensors", "repo": "Qwen/Qwen3.5-35B-A3B", "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a", "precision": "bf16", "weights_gb": 71.9, "fits_a100_40gb": false, "backend": "vllm", "role": "requires 80GB GPU"},
+        {"format": "gguf", "repo": "unsloth/Qwen3.5-35B-A3B-GGUF", "revision": "bc014a17be43adabd7066b7a86075ff935c6a4e2", "filename": "Qwen3.5-35B-A3B-Q4_K_M.gguf", "size_gb": 20.5, "alt_filename": "Qwen3.5-35B-A3B-UD-Q4_K_XL.gguf (20.71 GB)", "fits_a100_40gb": true, "backend": "llamacpp|openai", "role": "primary on 40GB"}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {"preferred": "llamacpp", "supported": ["llamacpp", "openai"], "openai": {"concurrency": 16}},
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0, "enable_thinking": false},
+      "why_fallback": "MoE with ~3B active params: higher quality than 9B at high throughput from GGUF Q4_K_M 20.5 GB on 40GB."
+    },
+    {
+      "candidate_id": "fb_qwen35_4b",
+      "role": "small_fallback_for_v2",
+      "model_id": "Qwen/Qwen3.5-4B",
+      "hf_url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "family": "qwen3.5",
+      "vendor": "Alibaba Qwen",
+      "params_total_b": 4.66,
+      "architecture": "Qwen3_5ForConditionalGeneration (text tower qwen3_5_text, 32 layers, hidden 2560, 262k ctx)",
+      "license": {"name": "Apache-2.0", "class": "osi_permissive", "url": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/LICENSE", "gated": false},
+      "formats": [
+        {"format": "hf_safetensors", "repo": "Qwen/Qwen3.5-4B", "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a", "precision": "bf16", "weights_gb": 9.32, "fits_a100_40gb": true, "backend": "vllm|transformers", "role": "primary"},
+        {"format": "gguf", "repo": "unsloth/Qwen3.5-4B-GGUF", "revision": "e87f176479d0855a907a41277aca2f8ee7a09523", "filename": "Qwen3.5-4B-Q4_K_M.gguf", "size_gb": 2.55, "fits_a100_40gb": true, "backend": "llamacpp", "role": "fallback"}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {"preferred": "vllm", "supported": ["vllm", "transformers", "openai", "llamacpp"], "vllm": {"dtype": "bfloat16", "gpu_memory_utilization": 0.85, "max_num_seqs": 96, "max_num_batched_tokens": 8192, "language_model_only": true, "enable_prefix_caching": true}, "transformers": {"batch_size": 16, "dtype": "bfloat16"}},
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0, "enable_thinking": false},
+      "why_fallback": "If Qwen3.5-9B is unavailable or too slow, 4B fits in 9.3 GB bf16 and keeps the same family/tokenizer; lower quality than 9B so only a fallback."
+    },
+    {
+      "candidate_id": "fb_gemma3_27b",
+      "role": "upgrade_for_v4",
+      "model_id": "google/gemma-3-27b-it",
+      "hf_url": "https://huggingface.co/google/gemma-3-27b-it",
+      "model_revision": "005ad3404e59d6023443cb575daa05336842228a",
+      "family": "gemma3",
+      "vendor": "Google DeepMind",
+      "params_total_b": 27.43,
+      "architecture": "Gemma3ForConditionalGeneration (27B, 128k ctx, 140+ languages)",
+      "license": {"name": "Gemma Terms of Use", "class": "open_weights_custom", "url": "https://ai.google.dev/gemma/terms", "gated": "manual"},
+      "formats": [
+        {"format": "hf_safetensors", "repo": "google/gemma-3-27b-it", "revision": "005ad3404e59d6023443cb575daa05336842228a", "precision": "bf16", "weights_gb": 54.86, "fits_a100_40gb": false, "backend": "vllm", "role": "requires 80GB GPU"},
+        {"format": "gguf", "repo": "unsloth/gemma-3-27b-it-GGUF", "revision": "7cd0121f2530b00e42c4df952d4cad4418c0b3c1", "filename": "gemma-3-27b-it-Q4_K_M.gguf", "size_gb": 15.41, "fits_a100_40gb": true, "backend": "llamacpp|openai", "role": "primary on 40GB (still Gemma Terms)"}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {"preferred": "llamacpp", "supported": ["llamacpp", "openai"], "openai": {"concurrency": 16}},
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0},
+      "why_fallback": "Larger Gemma 3 if V4's 12B pilot WER is weak; GGUF Q4_K_M 15.41 GB fits 40GB (subject to Gemma Terms)."
+    },
+    {
+      "candidate_id": "fb_gemma3_12b_gguf",
+      "role": "ungated_runtime_fallback_for_v4",
+      "model_id": "unsloth/gemma-3-12b-it-GGUF",
+      "hf_url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF",
+      "model_revision": "d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d",
+      "family": "gemma3",
+      "vendor": "Google DeepMind (GGUF conversion by Unsloth)",
+      "params_total_b": 12.19,
+      "architecture": "Gemma3 GGUF (quantized Q4_K_M)",
+      "license": {"name": "Gemma Terms of Use", "class": "open_weights_custom", "url": "https://ai.google.dev/gemma/terms", "gated": false},
+      "formats": [
+        {"format": "gguf", "repo": "unsloth/gemma-3-12b-it-GGUF", "revision": "d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d", "filename": "gemma-3-12b-it-Q4_K_M.gguf", "size_gb": 6.8, "fits_a100_40gb": true, "backend": "llamacpp|openai", "role": "primary on 40GB"}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {"preferred": "llamacpp", "supported": ["llamacpp", "openai"], "openai": {"concurrency": 16}},
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0},
+      "why_fallback": "Ungated GGUF mirror of V4 if the HF manual gate blocks google/gemma-3-12b-it; still governed by Gemma Terms. Record quantization=Q4_K_M in provenance."
+    },
+    {
+      "candidate_id": "fb_llama31_8b",
+      "role": "fifth_vendor_diversity_fallback",
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "hf_url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+      "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "family": "llama3.1",
+      "vendor": "Meta",
+      "params_total_b": 8.03,
+      "architecture": "LlamaForCausalLM (8B, 131k ctx)",
+      "license": {"name": "Llama 3.1 Community License", "class": "open_weights_custom", "url": "https://www.llama.com/llama3_1/license/", "gated": "manual", "notes": "Custom community license (not OSI); acceptable-use policy, attribution 'Built with Llama', 700M MAU clause. WP-LIC sign-off required."},
+      "formats": [
+        {"format": "hf_safetensors", "repo": "meta-llama/Llama-3.1-8B-Instruct", "revision": "0e9e39f249a16976918f6564b8830bc894c89659", "precision": "bf16", "weights_gb": 16.06, "fits_a100_40gb": true, "backend": "vllm|transformers", "role": "primary", "gated": "manual"},
+        {"format": "gguf", "repo": "unsloth/Llama-3.1-8B-Instruct-GGUF", "revision": "600b0020115fd6b17f0752848fe7b5a1be686bcd", "filename": "Llama-3.1-8B-Instruct-Q4_K_M.gguf", "size_gb": 4.58, "fits_a100_40gb": true, "backend": "llamacpp", "role": "fallback"}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {"preferred": "vllm", "supported": ["vllm", "transformers", "openai", "llamacpp"], "vllm": {"dtype": "bfloat16", "gpu_memory_utilization": 0.88, "max_num_seqs": 64, "max_num_batched_tokens": 8192, "language_model_only": false, "enable_prefix_caching": true}, "transformers": {"batch_size": 8, "dtype": "bfloat16"}},
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0},
+      "why_fallback": "Meta family, bf16 fits 40GB, good English; BUT Urdu is not in Llama 3.1's official 8 languages -> weaker Urdu script reading expected. Use only if a 4th/5th vendor is required and pilot shows valid_rate >= 0.85 and WER <= 55%."
+    },
+    {
+      "candidate_id": "fb_llama33_70b",
+      "role": "not_recommended_on_40gb",
+      "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+      "hf_url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+      "model_revision": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+      "family": "llama3.3",
+      "vendor": "Meta",
+      "params_total_b": 70.55,
+      "architecture": "LlamaForCausalLM (70B, 128k ctx)",
+      "license": {"name": "Llama 3.3 Community License", "class": "open_weights_custom", "url": "https://www.llama.com/llama3_3/license/", "gated": "manual"},
+      "formats": [
+        {"format": "gguf", "repo": "unsloth/Llama-3.3-70B-Instruct-GGUF", "revision": "8f14c5c5d06fca109ff16f94496147a8479711de", "filename": "Llama-3.3-70B-Instruct-Q4_K_M.gguf", "size_gb": 39.6, "fits_a100_40gb": false, "note": "Q4_K_M 39.6 GB + KV cache does not fit 40GB; Q3_K_M is 31.91 GB (borderline, slow, low quality margin)"},
+        {"format": "gguf", "repo": "bartowski/Llama-3.3-70B-Instruct-GGUF", "revision": "b6c5c9f176f3279204034e1d16d393105e95cb88", "filename": "Llama-3.3-70B-Instruct-Q4_K_M.gguf", "size_gb": 39.6, "fits_a100_40gb": false}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {"preferred": "llamacpp", "supported": ["llamacpp", "openai"]},
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0},
+      "why_fallback": "Listed for completeness only. Q4_K_M (39.6 GB) does not fit A100 40GB with KV cache; Q3_K_M (31.91 GB) is borderline and slow; Llama 3.3 officially covers 8 languages (no Urdu). Use only on an 80GB GPU."
+    },
+    {
+      "candidate_id": "fb_phi4_mini",
+      "role": "clean_license_small_fallback",
+      "model_id": "microsoft/Phi-4-mini-instruct",
+      "hf_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+      "model_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "family": "phi4",
+      "vendor": "Microsoft",
+      "params_total_b": 3.84,
+      "architecture": "Phi3ForCausalLM (3.8B, 128k ctx, multilingual but English-primary)",
+      "license": {"name": "MIT", "class": "osi_permissive", "url": "https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/LICENSE", "gated": false},
+      "formats": [
+        {"format": "hf_safetensors", "repo": "microsoft/Phi-4-mini-instruct", "revision": "cfbefacb99257ffa30c83adab238a50856ac3083", "precision": "bf16", "weights_gb": 7.67, "fits_a100_40gb": true, "backend": "vllm|transformers", "role": "primary"},
+        {"format": "gguf", "repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF", "revision": "7ff82c2aaa4dde30121698a973765f39be5288c0", "filename": "microsoft_Phi-4-mini-instruct-Q4_K_M.gguf", "size_gb": 2.32, "fits_a100_40gb": true, "backend": "llamacpp", "role": "fallback", "note": "GGUF repo has no license tag in Hub API; inherits MIT from base model - WP-LIC to confirm."}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {"preferred": "vllm", "supported": ["vllm", "transformers", "openai", "llamacpp"], "vllm": {"dtype": "bfloat16", "gpu_memory_utilization": 0.85, "max_num_seqs": 96, "max_num_batched_tokens": 8192, "language_model_only": false, "enable_prefix_caching": true}, "transformers": {"batch_size": 16, "dtype": "bfloat16"}},
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0},
+      "why_fallback": "MIT-licensed small model; Microsoft warns non-English quality is worse than English. Only if a clean-license small voter is needed."
+    },
+    {
+      "candidate_id": "fb_olmo3_7b",
+      "role": "clean_license_fallback",
+      "model_id": "allenai/Olmo-3-7B-Instruct",
+      "hf_url": "https://huggingface.co/allenai/Olmo-3-7B-Instruct",
+      "model_revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+      "family": "olmo3",
+      "vendor": "Allen Institute for AI (Ai2)",
+      "params_total_b": 7.3,
+      "architecture": "Olmo3ForCausalLM (7B, fully open data/weights)",
+      "license": {"name": "Apache-2.0", "class": "osi_permissive", "url": "https://huggingface.co/allenai/Olmo-3-7B-Instruct", "gated": false},
+      "formats": [
+        {"format": "hf_safetensors", "repo": "allenai/Olmo-3-7B-Instruct", "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc", "precision": "bf16", "weights_gb": 14.6, "fits_a100_40gb": true, "backend": "vllm|transformers", "role": "primary"}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {"preferred": "vllm", "supported": ["vllm", "transformers", "openai"], "vllm": {"dtype": "bfloat16", "gpu_memory_utilization": 0.88, "max_num_seqs": 64, "max_num_batched_tokens": 8192, "language_model_only": false, "enable_prefix_caching": true}, "transformers": {"batch_size": 8, "dtype": "bfloat16"}},
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0},
+      "why_fallback": "Fully open Apache-2.0 model for license-critical fallback; English-centric, so Urdu quality must be piloted first."
+    },
+    {
+      "candidate_id": "fb_granite33_8b",
+      "role": "clean_license_fallback",
+      "model_id": "ibm-granite/granite-3.3-8b-instruct",
+      "hf_url": "https://huggingface.co/ibm-granite/granite-3.3-8b-instruct",
+      "model_revision": "51dd4bc2ade4059a6bd87649d68aa11e4fb2529b",
+      "family": "granite3.3",
+      "vendor": "IBM",
+      "params_total_b": 8.17,
+      "architecture": "GraniteForCausalLM (8B, 128k ctx, 12 languages; Urdu not officially listed)",
+      "license": {"name": "Apache-2.0", "class": "osi_permissive", "url": "https://huggingface.co/ibm-granite/granite-3.3-8b-instruct", "gated": false},
+      "formats": [
+        {"format": "hf_safetensors", "repo": "ibm-granite/granite-3.3-8b-instruct", "revision": "51dd4bc2ade4059a6bd87649d68aa11e4fb2529b", "precision": "bf16", "weights_gb": 16.34, "fits_a100_40gb": true, "backend": "vllm|transformers", "role": "primary"},
+        {"format": "gguf", "repo": "ibm-granite/granite-3.3-8b-instruct-GGUF", "revision": "e40e9dd739c7be00fa965c16ce167088190ce114", "filename": "granite-3.3-8b-instruct-Q4_K_M.gguf", "size_gb": 4.6, "fits_a100_40gb": true, "backend": "llamacpp", "role": "fallback"}
+      ],
+      "prompt_id": "canonical_fewshot_v1",
+      "backends": {"preferred": "vllm", "supported": ["vllm", "transformers", "openai", "llamacpp"], "vllm": {"dtype": "bfloat16", "gpu_memory_utilization": 0.88, "max_num_seqs": 64, "max_num_batched_tokens": 8192, "language_model_only": false, "enable_prefix_caching": true}, "transformers": {"batch_size": 8, "dtype": "bfloat16"}},
+      "generation": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 256, "retry_max_new_tokens": 512, "max_model_len": 3072, "seed": 0},
+      "why_fallback": "Apache-2.0 enterprise model; Urdu not officially listed so pilot-gated only."
+    }
+  ],
+  "excluded_models": [
+    {"model_id": "Qwen/Qwen3.5-0.8B", "reason": "Untouched base 0.8B; its model card (zaltahir README table) reports CER 84.0% / WER 102.4% on Dakshina Urdu. Not a voter; only the fine-tune zaltahir/qwen3.5-0.8b-urdu-romanizer is V1."},
+    {"model_id": "CohereLabs/aya-expanse-8b", "license": "CC-BY-NC-4.0", "gated": "auto", "reason": "Non-commercial license -> fails permissive-license gate."},
+    {"model_id": "CohereLabs/aya-23-8B", "license": "CC-BY-NC-4.0", "gated": "auto", "reason": "Non-commercial license -> fails permissive-license gate."},
+    {"model_id": "code-aitazaz/roman-urdu-qlora-qwen3-8b", "license": "Apache-2.0", "reason": "QLoRA adapter on Qwen3-8B that makes the chat model answer in Roman Urdu (485 QA rows); it is a Roman-Urdu chat style adapter, not an Urdu-script->Roman transliterator. Card documents verbatim repetition loops under greedy decoding. Screened out."},
+    {"model_id": "Vaniza-bot/roman-urdu-transliteration-model", "license": "MIT", "reason": "m2m100 fine-tune with 16 downloads, no model card/eval; not trustworthy as a voter."},
+    {"model_id": "Redgerd/Roman-Urdu-Transliteration", "license": "Apache-2.0", "reason": "Mistral-7B fine-tune with 0 downloads, no eval/model card; screened out."},
+    {"model_id": "MHkhan50/roman-urdu-byt5-small-spelling-normaliser", "license": "Apache-2.0", "reason": "Normalizes spelling of Roman Urdu text; does not read Urdu script (wrong task)."},
+    {"model_id": "mubeen1996/lama3.1-8b-urdu-sindi-transliteration-V2", "license": "Apache-2.0", "reason": "Urdu<->Sindhi transliteration (wrong task)."}
+  ],
+  "license_policy": {
+    "primary_requirement": "OSI-permissive (Apache-2.0 / MIT) preferred; custom open-weights licenses allowed only with explicit WP-LIC sign-off (Gemma Terms for V4; Llama Community License for fb_llama31_8b / fb_llama33_70b).",
+    "dataset_release": "Curated annotations + splits released under CC-BY-4.0 with NOTICE/attribution for every voter model and source corpus (Azizkhan22 CC-BY-4.0 few-shot examples).",
+    "no_model_redistribution": "Only model outputs (candidate labels) are used; model weights are not redistributed in the dataset."
+  },
+  "sources": [
+    "https://huggingface.co/api/models/Qwen/Qwen3.5-9B (license:apache-2.0, 9,653,104,368 params, sha c202236235762e1c871ad0ccb60c8ee5ba337b9a, queried 2026-12-20)",
+    "https://huggingface.co/Qwen/Qwen3.5-9B (model card: 201 languages, 262,144 ctx, thinking default -> enable_thinking=False; text-only via Qwen3_5ForCausalLM)",
+    "https://huggingface.co/docs/transformers/en/model_doc/qwen3_5 (Qwen3_5ForCausalLM text-only usage)",
+    "https://docs.vllm.ai/projects/recipes/en/latest/Qwen/Qwen3.5.html (vLLM serving + --language-model-only)",
+    "https://huggingface.co/zaltahir/qwen3.5-0.8b-urdu-romanizer (Apache-2.0, 752,393,024 params, sha dfeb24222b09d1b8b09e6c4515c3796e63e5715a; Dakshina CER 13.5% / WER 40.9%; base 84.0% / 102.4%; exact prompt)",
+    "https://huggingface.co/datasets/zaltahir/roman-urdu-parl-clean (Apache-2.0, 50k training pairs; sha f1f7912dafdd5f9936a9f0d00777a4eb6fa82851)",
+    "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407 (Apache-2.0, 12,247,782,400 params, sha 04d8a90549d23fc6bd7f642064003592df51e9b3; 128k ctx, Tekken tokenizer)",
+    "https://docs.mistral.ai/resources/languages (Mistral supported languages incl. Urdu)",
+    "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506 (Apache-2.0, 24,011,361,280 params, sha 95a6d26c4bfb886c58daf9d3f7332c857cb27b43)",
+    "https://huggingface.co/google/gemma-3-12b-it (license:gemma, gated manual, 12,187,325,040 params, sha 96b6f1eccf38110c56df3a15bffe176da04bfd80)",
+    "https://ai.google.dev/gemma/terms (Gemma Terms of Use)",
+    "https://huggingface.co/blog/gemma3 (Gemma 3: 140+ languages, 128k ctx, 262k tokenizer)",
+    "https://huggingface.co/openai/gpt-oss-20b (Apache-2.0, 20,914,757,184 params, 3.6B active, sha 6cee5e81ee83917806bbde320786a8fb61efebee)",
+    "https://docs.vllm.ai/projects/recipes/en/latest/OpenAI/GPT-OSS.html (A100: TRITON_ATTN + Marlin MXFP4; --reasoning-parser openai_gptoss)",
+    "https://deploymentsafety.openai.com/gpt-oss/multilingual-performance (MMMLU table; Hindi low 70.2, Arabic low 65.6; no Urdu row)",
+    "https://huggingface.co/Qwen/Qwen3-14B (Apache-2.0, 14,768,307,200 params, sha 40c069824f4251a91eefaf281ebe4c544efd3e18; 100+ languages)",
+    "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct (license:llama3.1, gated manual, 8,030,261,248 params, sha 0e9e39f249a16976918f6564b8830bc894c89659)",
+    "https://www.llama.com/llama3_1/license/ and https://www.llama.com/llama3_3/license/ (Llama Community Licenses)",
+    "https://huggingface.co/microsoft/Phi-4-mini-instruct (MIT, 3,836,021,760 params, sha cfbefacb99257ffa30c83adab238a50856ac3083)",
+    "https://huggingface.co/allenai/Olmo-3-7B-Instruct (Apache-2.0, 7,298,011,136 params, sha 6e5971d9eba42665f5bd5a0fcf047f299ce1dccc)",
+    "https://huggingface.co/ibm-granite/granite-3.3-8b-instruct (Apache-2.0, 8,170,864,640 params, sha 51dd4bc2ade4059a6bd87649d68aa11e4fb2529b)",
+    "https://huggingface.co/datasets/Azizkhan22/roman-urdu-cs-asr (CC-BY-4.0, sha bf56492c325c716a5d0adf4aedc7def1433a3c3a; few-shot examples from validation rows 2, 4, 5, 21, 30)",
+    "https://arxiv.org/abs/2505.19851 (Beyond Specialization: Benchmarking LLMs for Transliteration of Indian Languages; LLM transliteration remains imperfect, motivating multi-voter consensus)",
+    "https://aclanthology.org/2025.loresmt-1.13/ (Low-Resource Transliteration for Roman-Urdu and Urdu Using Transformer-Based Models)",
+    "GGUF repos (queried 2026-12-20): unsloth/Qwen3.5-9B-GGUF, unsloth/Qwen3.5-27B-GGUF, unsloth/Qwen3.5-35B-A3B-GGUF, unsloth/Qwen3.5-4B-GGUF, unsloth/gemma-3-12b-it-GGUF, unsloth/gemma-3-27b-it-GGUF, unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF, bartowski/Mistral-Nemo-Instruct-2407-GGUF, unsloth/Qwen3-14B-GGUF, ggml-org/gpt-oss-20b-GGUF, unsloth/gpt-oss-20b-GGUF, unsloth/Llama-3.1-8B-Instruct-GGUF, unsloth/Llama-3.3-70B-Instruct-GGUF, bartowski/microsoft_Phi-4-mini-instruct-GGUF, ibm-granite/granite-3.3-8b-instruct-GGUF"
+  ]
+}

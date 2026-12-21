@@ -1,0 +1,86 @@
+{
+    "generated_utc":  "2026-12-20T17:58:54Z",
+    "note":  "Canonical license texts fetched live 2026-12-20 UTC; SHA-256 of the saved files.",
+    "files":  [
+                  {
+                      "file":  "licenses/Apache-2.0.txt",
+                      "url":  "https://www.apache.org/licenses/LICENSE-2.0.txt",
+                      "license":  "Apache-2.0",
+                      "applies_to":  "Qwen3.5/Qwen3/Qwen2.5(1.5B,7B)/Qwen3-ASR/Qwen3-ForcedAligner; zaltahir romanizer; Whisper large-v3/medium/small (per HF cards)",
+                      "bytes":  11358,
+                      "sha256":  "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+                  },
+                  {
+                      "file":  "licenses/CC0-1.0.txt",
+                      "url":  "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+                      "license":  "CC0-1.0",
+                      "applies_to":  "Common Voice Scripted Speech 28.0 - Urdu (MDC)",
+                      "bytes":  7048,
+                      "sha256":  "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+                  },
+                  {
+                      "file":  "licenses/CC-BY-4.0.txt",
+                      "url":  "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+                      "license":  "CC-BY-4.0",
+                      "applies_to":  "FLEURS ur_pk; Azizkhan22 card; UrduSpeech HF README; IndicVoices",
+                      "bytes":  18657,
+                      "sha256":  "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+                  },
+                  {
+                      "file":  "licenses/CC-BY-NC-4.0.txt",
+                      "url":  "https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt",
+                      "license":  "CC-BY-NC-4.0",
+                      "applies_to":  "UrduSpeech Mozilla Data Collective listing cmvl58msc01v807o52scz27un",
+                      "bytes":  19347,
+                      "sha256":  "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0"
+                  },
+                  {
+                      "file":  "licenses/Llama-3.1-Community-License.txt",
+                      "url":  "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_1/LICENSE",
+                      "license":  "Llama-3.1-Community-License",
+                      "applies_to":  "meta-llama/Llama-3.1-8B-Instruct",
+                      "bytes":  7680,
+                      "sha256":  "bf2eac60b81e5c5f779fc3b4849d3bfacfd63f97f3eb68b44e9c6868c5801712"
+                  },
+                  {
+                      "file":  "licenses/Llama-3.2-Community-License.txt",
+                      "url":  "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_2/LICENSE",
+                      "license":  "Llama-3.2-Community-License",
+                      "applies_to":  "meta-llama/Llama-3.2-1B-Instruct, Llama-3.2-3B-Instruct",
+                      "bytes":  7669,
+                      "sha256":  "8cc15535a8a34b41888f644b339a1a9eb428af793a4f5e24df58a3e5b1487d74"
+                  },
+                  {
+                      "file":  "licenses/MIT-OpenAI-Whisper.txt",
+                      "url":  "https://raw.githubusercontent.com/openai/whisper/main/LICENSE",
+                      "license":  "MIT",
+                      "applies_to":  "openai/whisper code; Whisper large-v3-turbo per HF card",
+                      "bytes":  1063,
+                      "sha256":  "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+                  },
+                  {
+                      "file":  "licenses/Qwen3.5-0.8B-LICENSE-Apache-2.0.txt",
+                      "url":  "https://huggingface.co/Qwen/Qwen3.5-0.8B/raw/2fc06364715b967f1860aea9cf38778875588b17/LICENSE",
+                      "license":  "Apache-2.0",
+                      "applies_to":  "Qwen/Qwen3.5-0.8B (repo LICENSE file)",
+                      "bytes":  11544,
+                      "sha256":  "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+                  },
+                  {
+                      "file":  "licenses/Qwen3-1.7B-LICENSE-Apache-2.0.txt",
+                      "url":  "https://huggingface.co/Qwen/Qwen3-1.7B/raw/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e/LICENSE",
+                      "license":  "Apache-2.0",
+                      "applies_to":  "Qwen/Qwen3-1.7B (repo LICENSE file)",
+                      "bytes":  11343,
+                      "sha256":  "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+                  },
+                  {
+                      "file":  "licenses/Qwen-Research-License-2.5-3B-Instruct.txt",
+                      "url":  "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/raw/aa8e72537993ba99e69dfaafa59ed015b17504d1/LICENSE",
+                      "license":  "Qwen-Research-License",
+                      "applies_to":  "Qwen/Qwen2.5-3B-Instruct (NON-COMMERCIAL)",
+                      "bytes":  7388,
+                      "sha256":  "ef52482bb785733093dc9a2e8edd8e764c77d12d8e9d8f10a80c9b547d32d0f9"
+                  }
+              ]
+}

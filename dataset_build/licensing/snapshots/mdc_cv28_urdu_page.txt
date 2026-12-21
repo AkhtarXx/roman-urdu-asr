@@ -1,0 +1,408 @@
+
+Skip to content
+All Datasets
+Compensated Datasets
+API
+Contribute Datasets
+Pricing
+Sign up
+Sign in
+Sign up
+English
+EN
+Loading datasets…
+Privacy Policy
+Terms
+Cookies
+Pricing
+FAQs
+Participation Guidelines
+Responsible Disclosure
+News and Documentation
+Data and Model Competitions
+[email protected]
+Privacy Policy
+Terms
+Cookies
+Pricing
+FAQs
+Participation Guidelines
+Responsible Disclosure
+News and Documentation
+Data and Model Competitions
+[email protected]
+Mozilla Data Collective is a mission-locked British company, incubated by 
+Mozilla Foundation
+, and backed by the not-for-profit 
+Mozilla.org
+Loading dataset…
+Common Voice Scripted Speech 28.0 - Urdu | Mozilla Data Collective
+Common Voice Scripted Speech 28.0 - Urdu
+Share
+License:
+CC0-1.0
+Steward:
+Mozilla Common Voice
+Dataset ID:
+cmxnw61t500ct07o06hxm91cr
+Task
+: 
+ASR
+Release Date
+: 
+12/14/2026
+Format
+: 
+MP3
+Size
+: 
+5.80 GB
+Download
+Files
+Latest Version
+common-voice-scripted-speech-28-0-urdu-e4c00e10.tar.gz
+5.80 GB
+Point of Contact
+Mozilla Foundation
+[email protected]
+Datasheet
+Compliance
+Coming soon
+Description
+A collection of read speech recordings in Urdu (اردو).
+Specifics
+Licensing
+Creative Commons Zero v1.0 Universal (CC0-1.0)
+https://spdx.org/licenses/CC0-1.0.html
+Considerations
+Restrictions/Special Constraints
+Do not use this dataset to clone or imitate any speaker's voice.
+Forbidden Usage
+It is forbidden to attempt to determine the identity of speakers in the Common Voice datasets. It is forbidden to re-host or re-share this dataset.
+Processes
+Intended Use
+This dataset is intended to be used for training and evaluating automatic speech recognition (ASR) models. It may also be used for applications relating to computer-aided language learning (CALL) and language or heritage revitalisation.
+Metadata
+اردو
+ — Urdu (
+ur
+)
+This datasheet is for cv-corpus-28.0-2026-12-04 of the Mozilla Common Voice 
+Scripted Speech
+ dataset for Urdu [اردو - 
+ur
+]. The dataset contains 251090 clips representing 295.16 hours of recorded speech (74.68 hours validated) from 509 speakers, recorded from a text corpus of 91,674 sentences.
+Language
+Accents
+Code
+Accent
+Clips
+Speakers
+-
+53,189 (21.2%)
+90 (17.7%)
+Demographic information
+The dataset includes the following self-declared age and gender distributions. A coverage summary is shown below each table.
+Gender
+Self-declared gender information. The table shows clip and speaker counts with percentages. Speakers who did not declare a gender are listed as Unspecified. A dash (-) indicates zero.
+Code
+Gender
+Clips
+Speakers
+male_masculine
+Male, masculine
+132,376 (52.7%)
+211 (41.5%)
+female_feminine
+Female, feminine
+62,974 (25.1%)
+101 (19.8%)
+transgender
+Transgender
+-
+-
+non-binary
+Non-binary
+-
+-
+do_not_wish_to_say
+Prefer not to say
+-
+-
+-
+Unspecified
+55,740 (22.2%)
+244 (47.9%)
+Gender declared: 195,350 of 251,090 clips (77.8%), 265 of 509 speakers (52.1%)
+Age
+Self-declared age information. The table shows clip and speaker counts with percentages. Speakers who did not declare an age are listed as Unspecified. A dash (-) indicates zero.
+Code
+Age
+Clips
+Speakers
+teens
+Teens
+758 (0.3%)
+10 (2.0%)
+twenties
+Twenties
+230,300 (91.7%)
+347 (68.2%)
+thirties
+Thirties
+1,082 (0.4%)
+13 (2.6%)
+fourties
+Fourties
+2,626 (1.0%)
+16 (3.1%)
+fifties
+Fifties
+81 (0.0%)
+2 (0.4%)
+sixties
+Sixties
+5 (0.0%)
+1 (0.2%)
+seventies
+Seventies
+-
+-
+eighties
+Eighties
+-
+-
+nineties
+Nineties
+-
+-
+-
+Unspecified
+16,238 (6.5%)
+173 (34.0%)
+Age declared: 234,852 of 251,090 clips (93.5%), 336 of 509 speakers (66.0%)
+Data splits for modelling
+Clip buckets
+Bucket
+Clips
+Validated
+63,530 (25.3%)
+Invalidated
+8,122 (3.2%)
+Other
+179,438 (71.5%)
+Training splits
+Split
+Clips
+Train
+6,674 (10.5%)
+Dev
+4,762 (7.5%)
+Test
+4,762 (7.5%)
+Training split coverage: 16,198 of 63,530 validated clips (25.5%)
+The dataset contains 63530 validated, 8122 invalidated, and 179438 unresolved clips. The average clip duration is 4.232 seconds.
+Text corpus
+Validated sentences:
+ 21,900
+Category
+Count
+Unvalidated sentences
+69,774
+Pending sentences
+69,451
+Rejected sentences
+323
+Reported sentences
+430
+The corpus contains 91,674 sentences: 21,900 validated and 69,774 unvalidated (69,451 pending review, 323 rejected), with 430 reported for review.
+Sample
+There follows a randomly selected sample of five sentences from the corpus.
+آئین شکنی پر سخت سزا دی جائے
+گیس لیٹر میں فروخت کرنے کی باضابطہ درخواست
+کرے ‘ ہماری بلا سے۔
+تو غنچے کہنے لگے ہمارے چمن کا یہ رازدار ہوگا
+سادہ عبارتوں کو پڑھنا آسان ہے
+Sources
+Source
+Sentences
+sentence-collector
+16,306 (74.5%)
+https://github.com/naeem9/urdu-sentences
+1,799 (8.2%)
+news
+811 (3.7%)
+https://data.mendeley.com/datasets/834vsxnb99/3
+265 (1.2%)
+Other
+2,719 (12.4%)
+Text domains
+Code
+Domain
+Clips
+Speakers
+general
+General
+51 (0.0%)
+33 (6.5%)
+agriculture_food
+Agriculture and Food
+11 (0.0%)
+11 (2.2%)
+automotive_transport
+Automotive and Transport
+-
+-
+finance
+Finance
+-
+-
+service_retail
+Service and Retail
+-
+-
+healthcare
+Healthcare
+57 (0.0%)
+39 (7.7%)
+history_law_government
+History, Law and Government
+11 (0.0%)
+11 (2.2%)
+media_entertainment
+Media and Entertainment
+6 (0.0%)
+2 (0.4%)
+nature_environment
+Nature and Environment
+11 (0.0%)
+11 (2.2%)
+news_current_affairs
+News and Current Affairs
+-
+-
+technology_robotics
+Technology and Robotics
+-
+-
+language_fundamentals
+Language Fundamentals
+-
+-
+Fields
+Clips
+Each row of a 
+tsv
+ file represents a single audio clip, and contains the following information:
+client_id
+ - hashed UUID of a given user
+path
+ - relative path of the audio file
+sentence
+ - the sentence to be read aloud
+sentence_id
+ - unique identifier for the sentence
+sentence_domain
+ - domain classification(s) of the sentence
+up_votes
+ - number of people who said audio matches the text
+down_votes
+ - number of people who said audio does not match text
+age
+ - age of the speaker
+1
+gender
+ - gender of the speaker
+1
+accents
+ - accents of the speaker
+1
+variant
+ - variant of the language
+1
+locale
+ - locale code of the language
+segment
+ - if sentence belongs to a custom dataset segment, it will be listed here
+validated_sentences.tsv
+The 
+validated_sentences.tsv
+ file contains one row per validated sentence in the text corpus:
+sentence_id
+ - unique identifier for the sentence
+sentence
+ - the sentence text
+variant
+ - the variant of the language
+sentence_domain
+ - the domain(s) the sentence belongs to
+source
+ - the source the sentence was collected from
+is_used
+ - whether the sentence is still in circulation for recording
+clips_count
+ - number of clips recorded for this sentence
+unvalidated_sentences.tsv
+The 
+unvalidated_sentences.tsv
+ file contains one row per unvalidated sentence in the text corpus:
+sentence_id
+ - unique identifier for the sentence
+sentence
+ - the sentence text
+variant
+ - the variant of the language
+sentence_domain
+ - the domain(s) the sentence belongs to
+source
+ - the source the sentence was collected from
+up_votes
+ - number of upvotes the sentence received
+down_votes
+ - number of downvotes the sentence received
+status
+ - current status of the sentence (
+pending
+ or 
+rejected
+)
+Get involved
+Community links
+Common Voice translators on Pontoon
+Common Voice Communities
+Discussions
+Common Voice on Matrix
+Common Voice on Discourse
+Common Voice on Discord
+Common Voice on Telegram
+Contribute
+Speak
+Write
+Listen
+Review
+Licence
+This dataset is released under the 
+Creative Commons Zero (CC-0)
+ licence. By downloading this data you agree to not determine the identity of speakers in the dataset.
+Footnotes
+For a full list of age, gender, and accent options, see the 
+demographics spec
+. These will only be reported if the speaker opted in to provide that information. 
+↩
+↩
+2
+↩
+3
+↩
+4
+You might also like…
+Report dataset
+Compensated · similar languages
+Compensated
+Urdu Multi-Speaker TTS Corpus: 7 Voices, 150 Hours
+(Commercial License)
+About 150 hours of read Urdu speech from 7 native speakers in Pakistan (3 female, 4 male), about 21 h each: 44.1 kHz WAV with Urdu-script text, for TTS.
+Compensated
+🚧 Urdu Regional Voices TTS Corpus: Sindh, KP and Balochistan 🚧
+(Commercial License)
+About 98 hours of read Urdu speech from 5 native speakers from Sindh, Khyber Pakhtunkhwa and Balochistan: 44.1 kHz WAV with Urdu-script text.

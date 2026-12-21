@@ -1,0 +1,4 @@
+{"clip_id": "demo_cs_clean", "consensus": "یہ سٹریٹیجی بہت اچھی ہے اور 25 لوگ آئے", "medoid": "یہ سٹریٹیجی بہت اچھی ہے اور 25 لوگ آئے", "model": "Qwen/Qwen3.5-9B", "model_revision": "demo-rev"}
+{"clip_id": "demo_pure_urdu_clean", "consensus": "یہ کتاب بہت اچھی ہے اور مجھے پسند آئی", "medoid": "یہ کتاب بہت اچھی ہے اور مجھے پسند آئی", "model": "Qwen/Qwen3.5-9B", "model_revision": "demo-rev"}
+{"clip_id": "demo_repair_number", "consensus": "میرے پاس 5 کتابیں ہیں اور یہ بہت اچھی ہیں", "medoid": "میرے پاس 5 کتابیں ہیں اور یہ بہت اچھی ہیں", "model": "Qwen/Qwen3.5-9B", "model_revision": "demo-rev"}
+{"clip_id": "demo_tier_g", "consensus": "یہ سٹریٹیجی بہت اچھی ہے اور 25 لوگ آئے", "medoid": "یہ سٹریٹیجی بہت اچھی ہے اور 25 لوگ آئے", "model": "Qwen/Qwen3.5-9B", "model_revision": "demo-rev"}

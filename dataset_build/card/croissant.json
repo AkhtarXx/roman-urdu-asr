@@ -1,0 +1,1156 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "http://schema.org/",
+    "sc": "http://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "conformsTo": "dct:conformsTo",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "Pakistani Roman-Urdu ASR Dataset",
+  "identifier": "pakistani-roman-urdu-asr-v1.0-draft",
+  "version": "1.0-draft",
+  "description": "DRAFT TEMPLATE - NOT RELEASED; every double-brace placeholder must be resolved before publication. PUBLIC RELEASE OF THE v1.0 CORE IS ON HOLD: WP-LIC blocker B-01 (CRITICAL) records a conflict for ASLP-lab/UrduSpeech (HF README prose CC-BY-4.0 vs newer Mozilla Data Collective listing CC-BY-NC-4.0 + no-redistribution, with third-party YouTube/PTV broadcast audio under non-commercial fair dealing); Azizkhan22 audio inherits the hold (B-03), and Common Voice audio cannot be re-hosted under MDC terms (B-02). Only google/fleurs_ur_pk is currently cleared for a public CC-BY-4.0 release; a FLEURS-only release is about 2.8 h and does not meet the 135-150 h target. The Pakistani Roman-Urdu ASR Dataset v1.0 is a curated derivative collection of Pakistani Urdu and Urdu-English code-switched speech with Roman-Urdu transcripts in Latin script and English words kept in standard English spelling; no new audio was collected by this project. Final accepted core size is {{TOTAL_HOURS}} hours and {{TOTAL_CLIPS}} clips (design target 135-150 h, target 140 h); accepted clips are 16 kHz mono 16-bit FLAC and at most 28.0 s. Labels are stratified into G (human-origin, upstream Azizkhan22), S (consensus-verified silver, NOT human-verified), H (human-verified test, PENDING/placeholder), and P (pseudo-labels, excluded from v1.0 release manifests). Curation, new Roman-Urdu annotations, confidence metadata, splits, and documentation are released under CC-BY-4.0 to the extent permitted by upstream licenses and only for cleared material. Test-set human-verification status is {{TEST_HUMAN_VERIFICATION_STATUS}} (release status {{TEST_RELEASE_STATUS}}); no gold-standard, benchmark, or SOTA claim is made.",
+  "url": "{{DATASET_URL}}",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "{{CREATOR_ORGANIZATION}}"
+  },
+  "datePublished": "{{RELEASE_DATE}}",
+  "dateCreated": "{{DATE_CREATED}}",
+  "dateModified": "{{DATE_MODIFIED}}",
+  "citeAs": "{{CITATION}}",
+  "keywords": [
+    "automatic speech recognition",
+    "ASR",
+    "Roman Urdu",
+    "Urdu",
+    "Pakistani Urdu",
+    "code-switching",
+    "low-resource speech",
+    "speech dataset"
+  ],
+  "inLanguage": [
+    "ur-Latn",
+    "ur",
+    "en"
+  ],
+  "isLiveDataset": false,
+  "dct:conformsTo": [
+    "http://mlcommons.org/croissant/1.1",
+    "http://mlcommons.org/croissant/RAI/1.0"
+  ],
+  "prov:wasDerivedFrom": [
+    {
+      "@id": "https://huggingface.co/datasets/Azizkhan22/roman-urdu-cs-asr"
+    },
+    {
+      "@id": "https://huggingface.co/datasets/ASLP-lab/UrduSpeech"
+    },
+    {
+      "@id": "https://huggingface.co/datasets/google/fleurs"
+    }
+  ],
+  "prov:wasGeneratedBy": {
+    "@type": "prov:Activity",
+    "prov:label": "Curated Pakistani Roman-Urdu ASR dataset build (WP-CARD draft metadata; release build in progress; public core release on hold under WP-LIC B-01)"
+  },
+  "distribution": [
+    {
+      "@type": "cr:FileSet",
+      "@id": "parquet-files",
+      "name": "Sharded Parquet clips",
+      "description": "One row per accepted clip, including FLAC audio bytes (audio.bytes) and all per-clip metadata for splits train, dev, test, and external_test. Resolve includes relative to {{DATASET_BASE_URL}}; final shard counts are frozen at build time.",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "includes": "data/parquet/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "wds-files",
+      "name": "WebDataset tar shards",
+      "description": "WebDataset tar shards with 16 kHz mono 16-bit FLAC audio and per-clip metadata for splits train, dev, test, and external_test. Resolve includes relative to {{DATASET_BASE_URL}}.",
+      "encodingFormat": "application/x-tar",
+      "includes": "data/wds/*.tar"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "manifest-files",
+      "name": "JSONL manifests",
+      "description": "One JSON object per line, schema 1.0.0, sorted by clip_id, for clips.train.jsonl, clips.dev.jsonl, clips.test.jsonl, and clips.external_test.jsonl. Resolve includes relative to {{DATASET_BASE_URL}}.",
+      "encodingFormat": "application/x-ndjson",
+      "includes": "manifests/clips.*.jsonl"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "checksum-manifest",
+      "name": "SHA-256 checksum manifest",
+      "description": "GNU coreutils SHA256SUMS over every released file outside checksums/; hash of this checksum manifest: {{CHECKSUM_MANIFEST_SHA256}}.",
+      "contentUrl": "{{DATASET_BASE_URL}}/checksums/SHA256SUMS",
+      "encodingFormat": "text/plain",
+      "sha256": "{{CHECKSUM_MANIFEST_SHA256}}"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "license-file",
+      "name": "Release license",
+      "description": "CC-BY-4.0 license text for the release curation, new annotations, splits, and documentation, to the extent permitted by upstream licenses and only for cleared material.",
+      "contentUrl": "{{DATASET_BASE_URL}}/LICENSE",
+      "encodingFormat": "text/plain",
+      "sha256": "{{LICENSE_FILE_SHA256}}"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "attribution-file",
+      "name": "Attribution and modifications notice",
+      "description": "CC-BY-4.0 attribution notice template, upstream credit lines, modification statement, and WP-LIC blocker summary.",
+      "contentUrl": "{{DATASET_BASE_URL}}/ATTRIBUTION.md",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "notice-file",
+      "name": "Source-license NOTICE",
+      "description": "Source-license statement, changes made, and no-endorsement notice; include only lines for cleared sources.",
+      "contentUrl": "{{DATASET_BASE_URL}}/NOTICE.md",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "split-freeze-file",
+      "name": "Frozen split hash",
+      "description": "Verbatim WP-SPLIT freeze hash file (romanurdu-split-freeze-v1); expected value {{SPLIT_FREEZE_SHA256}}.",
+      "contentUrl": "{{DATASET_BASE_URL}}/splits/split_freeze.sha256",
+      "encodingFormat": "text/plain"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "clips",
+      "name": "Accepted Roman-Urdu ASR clips",
+      "description": "One record per accepted clip. Fields mirror the per-clip release manifest schema (release/manifest_schema.json, schema 1.0.0) plus the audio payload and optional spec fields; all are extracted from the Parquet shards. All placeholders must be resolved before release. S-tier labels are consensus-verified silver, NOT human-verified; H-tier human verification is PENDING.",
+      "key": {
+        "@id": "clips/clip_id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "clips/audio",
+          "name": "audio",
+          "description": "Audio payload: 16 kHz mono 16-bit FLAC bytes stored in the Parquet audio column (audio.bytes, optional audio.path); the same clips are also stored as .flac members in the WebDataset shards.",
+          "dataType": "sc:AudioObject",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "audio"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/schema_version",
+          "name": "schema_version",
+          "description": "Manifest schema version; constant 1.0.0 for this release.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "schema_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/release_version",
+          "name": "release_version",
+          "description": "Dataset release version without leading v (planned final: 1.0.0; this draft metadata is 1.0-draft).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "release_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/clip_id",
+          "name": "clip_id",
+          "description": "Globally unique immutable clip ID: source prefix + '_' + first 16 lowercase hex chars of pcm_sha256 (prefixes azizkhan, us_cs, us_std, us_engpk, fleurs, cv); survives FLAC re-encoding.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "clip_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/source_dataset",
+          "name": "source_dataset",
+          "description": "Canonical upstream source ID; controlled values are listed in the sources RecordSet. mozilla/common_voice_ur is excluded from v1.0; UrduSpeech/Azizkhan sources are on hold for public release under WP-LIC B-01/B-03.",
+          "dataType": "sc:Text",
+          "references": {
+            "@id": "sources/name"
+          },
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "source_dataset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/source_revision",
+          "name": "source_revision",
+          "description": "Pinned upstream revision (HF commit SHA or upstream release tag) recorded at ingest: Azizkhan22 bf56492c..., UrduSpeech 16dd380c..., FLEURS 70bb2e84... (see WP-LIC source_registry.json).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "source_revision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/source_file",
+          "name": "source_file",
+          "description": "POSIX path of the original source audio file relative to the source corpus root.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "source_file"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/source_license",
+          "name": "source_license",
+          "description": "SPDX ID declared by upstream (CC-BY-4.0 for Azizkhan22/UrduSpeech/FLEURS; CC0-1.0 for Common Voice). Release eligibility is separately gated by WP-LIC blockers B-01/B-02/B-03 and release_eligible.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "source_license"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/source_split",
+          "name": "source_split",
+          "description": "Original upstream split label, retained for provenance only; release split is clips/split.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "source_split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/license_attribution",
+          "name": "license_attribution",
+          "description": "Exact per-clip attribution string for this clip's source (author/copyright, license, link, indication of changes), copied from WP-LIC ATTRIBUTION.md/source_registry.json.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "license_attribution"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/original_transcript",
+          "name": "original_transcript",
+          "description": "Source transcript verbatim in its original script (Urdu NFC for Arabic-script sources); provenance/audit only.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "original_transcript"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/original_script",
+          "name": "original_script",
+          "description": "Dominant script of original_transcript: arabic (Urdu script, may include Latin English islands), roman (Roman Urdu, e.g. Azizkhan), or mixed (substantial Latin content inside an Arabic-script transcript).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "original_script"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/romanized_transcript",
+          "name": "romanized_transcript",
+          "description": "Final released N1 Roman-Urdu label (training/eval target): lowercase ASCII letters/digits, single spaces, ASCII apostrophes only in allowlisted English contractions/forms, no sentence punctuation; decimal dots expanded to ' point ', symbols expanded to words, English islands in standard English spelling. S-tier text is consensus-verified silver, NOT human-verified.",
+          "dataType": [
+            "sc:Text",
+            "cr:Label"
+          ],
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "romanized_transcript"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/normalized_transcript",
+          "name": "normalized_transcript",
+          "description": "N2 evaluation normal form: normalize_eval(romanized_transcript) per frozen WP-SPEC norm-v1.0 (apostrophes removed, number words/digits canonicalized, 1:1 spelling-variant map applied; output [a-z0-9. ]). Used for WER/CER, dedup, english_ratio/domain; not a second training label.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "normalized_transcript"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/domain",
+          "name": "domain",
+          "description": "Content domain from the WP-SPEC norm-v1.0 classifier on normalized_transcript: pure_urdu (english_ratio < 0.05 after loanword whitelist); code_switched (0.05 <= english_ratio < 0.50 Urdu-matrix, plus >= 0.50 English-heavy CS from non-US-EngPk sources); pakistani_english (English-matrix, english_ratio >= 0.50, audited US-EngPk only).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/english_ratio",
+          "name": "english_ratio",
+          "description": "English-tagged word tokens / all word tokens in normalized_transcript (digits and punctuation excluded; loanword whitelist tokens are not tagged English).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "english_ratio"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/number_flags",
+          "name": "number_flags",
+          "description": "Informational flags about number-like tokens in normalized_transcript (empty array if none). Enum: ascii_digits, spelled_number, year_like, currency_like, percent_like, phone_like, decimal_like, time_like, ordinal_like.",
+          "dataType": "sc:Text",
+          "isArray": true,
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "number_flags"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/qc_flags",
+          "name": "qc_flags",
+          "description": "Controlled QC/processing flags. Release manifests keep only release-legal flags (e.g. chunked_from_long, silence_trimmed, resampled, downmixed_mono, gain_normalized, low_snr_warn, short_clip_lt_1s, long_clip_gt_27s, fingerprint_missing, speaker_unknown, source_label_repaired, human_audit_sample, human_audit_passed, fleurs_locked_test, azizkhan_original_val).",
+          "dataType": "sc:Text",
+          "isArray": true,
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "qc_flags"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/label_tier",
+          "name": "label_tier",
+          "description": "Label tier: G (human-origin, upstream Azizkhan22; train only), S (consensus-verified silver, NOT human-verified), or H (human-verified test, PENDING); P (pseudo-labels) is not permitted in v1.0 release manifests. See label_tiers RecordSet.",
+          "dataType": "sc:Text",
+          "references": {
+            "@id": "label_tiers/name"
+          },
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "label_tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/human_verified",
+          "name": "human_verified",
+          "description": "Boolean. True iff a bilingual human listened to this clip and approved the released label (tier H only); false for G (human-origin but not project-human-verified) and S (including audited S clips, whose audit is recorded via reviewer_id + flags).",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "human_verified"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/reviewer_id",
+          "name": "reviewer_id",
+          "description": "Salted-hash reviewer pseudonym; required non-null when human_verified=true (tier H); may be non-null for audited S clips; null otherwise. Raw reviewer identities are never published.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "reviewer_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/romanization_models",
+          "name": "romanization_models",
+          "description": "Array of models/algorithms that produced or verified the label: empty for G; for S, at least 3 role=candidate entries spanning at least 3 distinct model families plus optional consensus_medoid/llm_judge_repair/backtransliteration/asr_crosscheck entries; H retains pipeline records.",
+          "dataType": "sc:Text",
+          "isArray": true,
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "romanization_models"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/confidence",
+          "name": "confidence",
+          "description": "Release confidence in [0,1]. S: calibrated probability the released label is correct. G: Azizkhan source-audit reliability estimate (constant per audit wave; never clip-level gold). H: 1.0 by convention. Dropped rows: 0.0. NOT a human-verification flag.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "confidence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/confidence_features",
+          "name": "confidence_features",
+          "description": "Fixed-schema verification/calibration features behind confidence (all 12 keys always present; non-applicable keys null). JSON-encoded object/map; final keys per WP-VER/schema.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "confidence_features"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/audio_sha256",
+          "name": "audio_sha256",
+          "description": "SHA-256 of the exact released FLAC byte stream.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "audio_sha256"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/pcm_sha256",
+          "name": "pcm_sha256",
+          "description": "SHA-256 of decoded canonical PCM bytes: 16 kHz, mono, signed 16-bit little-endian. Encoder-independent identity; clip_id embeds its first 16 hex chars.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "pcm_sha256"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/audio_fingerprint",
+          "name": "audio_fingerprint",
+          "description": "Chromaprint fingerprint 'chromaprint:v1:' + unpadded base64url of raw fpcalc bytes; null only when clip < 2.0 s or fingerprinting failed (qc_flags includes fingerprint_missing).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "audio_fingerprint"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/duration_sec",
+          "name": "duration_sec",
+          "description": "Released clip duration in seconds (total_samples / 16000); hard cap 28.0 s; test clips 2.0-25.0 s.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "duration_sec"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/sample_rate",
+          "name": "sample_rate",
+          "description": "Audio sample rate in Hz; always 16000.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "sample_rate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/channels",
+          "name": "channels",
+          "description": "Audio channels; always 1 (mono).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "channels"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/bits_per_sample",
+          "name": "bits_per_sample",
+          "description": "PCM bit depth; always 16.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "bits_per_sample"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/audio_format",
+          "name": "audio_format",
+          "description": "Released audio container/codec; always flac.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "audio_format"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/audio_encoding",
+          "name": "audio_encoding",
+          "description": "Decoded sample encoding; always signed 16-bit little-endian PCM.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "audio_encoding"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/speaker_id",
+          "name": "speaker_id",
+          "description": "Release speaker pseudonym namespaced by source prefix (e.g. us_cs:SPEAKER_005, azizkhan:SPEAKER_005, fleurs:SPEAKER_0042); all clips of one speaker component lie in exactly one split.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "speaker_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/original_speaker_id",
+          "name": "original_speaker_id",
+          "description": "Raw speaker identifier from the upstream source; null only when the source exposes none (qc_flags includes speaker_unknown).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "original_speaker_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/content_component_id",
+          "name": "content_component_id",
+          "description": "Union-find component ID over speaker + audio + text edges (exact text, 13-word shingles, MinHash/LSH near-dup, Chromaprint/audio embedding). This is the split-assignment unit; every clip in a component lies in exactly one split. Final freeze: {{SPLIT_FREEZE_SHA256}}.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "content_component_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/split",
+          "name": "split",
+          "description": "Release split: train, dev, test, or external_test (locked FLEURS official test; eval-only benchmark excluded from core totals and never used for training/tuning).",
+          "dataType": "sc:Text",
+          "references": {
+            "@id": "splits/name"
+          },
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/parquet_shard",
+          "name": "parquet_shard",
+          "description": "Relative path of the Parquet shard containing this clip (e.g. data/parquet/train-00000-of-00077.parquet).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "parquet_shard"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/wds_shard",
+          "name": "wds_shard",
+          "description": "Relative path of the WebDataset tar shard containing this clip.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "wds_shard"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/wds_key",
+          "name": "wds_key",
+          "description": "WebDataset sample key for this clip inside wds_shard.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "wds_key"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/romanization_source",
+          "name": "romanization_source",
+          "description": "Optional spec field: how romanized_transcript was produced: human_original (G), model_selected (S medoid, no repair), model_repaired (S with targeted judge repair), or human_verified_edit (H).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "romanization_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/speaker_component_id",
+          "name": "speaker_component_id",
+          "description": "Optional spec field: union-find speaker component linking same-speaker clips across ID variants and sources (voice-embedding verified); whole component lies in one split.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "speaker_component_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/audio_component_id",
+          "name": "audio_component_id",
+          "description": "Optional spec field: union-find audio near-duplicate component (exact audio hash + Chromaprint/embedding); subset of the content component.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "audio_component_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "clips/release_eligible",
+          "name": "release_eligible",
+          "description": "Optional spec field: true only when qc_status is accepted/repaired, label_tier is G/S/H, the WP-LIC redistribution gate allows release, and the clip satisfies all split/audio gates. Tier P is never release-eligible.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "parquet-files"
+            },
+            "extract": {
+              "column": "release_eligible"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "splits",
+      "name": "Split definitions",
+      "description": "Controlled vocabulary for clips/split. Core splits are train, dev, and test; external_test is the locked FLEURS official test (eval-only, excluded from core totals, never for training/tuning). Original upstream splits are not release splits.",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "splits/name"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "splits/name",
+          "name": "name",
+          "description": "Split name used by clips/split.",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "splits/split_type",
+          "name": "split_type",
+          "description": "Croissant split type for the named split.",
+          "dataType": "cr:Split"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "splits/description",
+          "name": "description",
+          "description": "Usage rule and scope of the split.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "splits/name": "train",
+          "splits/split_type": "cr:TrainingSplit",
+          "splits/description": "Core training split (G + S); whole components only; target ~95-96% of core hours."
+        },
+        {
+          "splits/name": "dev",
+          "splits/split_type": "cr:ValidationSplit",
+          "splits/description": "Core validation/dev split (G + S); whole components only; target ~2% of core hours."
+        },
+        {
+          "splits/name": "test",
+          "splits/split_type": "cr:TestSplit",
+          "splits/description": "Core test split; target 360 clips (floor 300), 2.0-25.0 s, 1.70-2.10 h target (1.50-2.25 h envelope), >=120 speaker components; tier H if human-verified, otherwise consensus-only S snapshot with BLOCK-TEST-NO-HUMAN. Status: {{TEST_HUMAN_VERIFICATION_STATUS}}; release status: {{TEST_RELEASE_STATUS}}."
+        },
+        {
+          "splits/name": "external_test",
+          "splits/split_type": "cr:TestSplit",
+          "splits/description": "Locked FLEURS ur_pk official test split; eval-only external benchmark, excluded from core totals, never used for training or tuning. Upstream labels; not human-verified by this project."
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "label_tiers",
+      "name": "Label tiers",
+      "description": "Controlled vocabulary for label_tier. S-tier labels are consensus-verified silver labels, NOT human-verified. H-tier human verification is PENDING/placeholder. P-tier pseudo-labels are excluded from v1.0 release manifests.",
+      "dataType": "sc:Enumeration",
+      "key": {
+        "@id": "label_tiers/name"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "label_tiers/name",
+          "name": "name",
+          "description": "Tier code: G, S, H, or P.",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "label_tiers/definition",
+          "name": "definition",
+          "description": "Definition of the tier and its annotation provenance.",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "label_tiers/requires_project_human_verification",
+          "name": "requires_project_human_verification",
+          "description": "Whether labels in this tier require per-clip human listening/approval by this project (true only for H).",
+          "dataType": "sc:Boolean"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "label_tiers/included_in_v1_0",
+          "name": "included_in_v1_0",
+          "description": "Whether the tier is permitted in v1.0 release manifests (false for P).",
+          "dataType": "sc:Boolean"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "label_tiers/v1_status",
+          "name": "v1_status",
+          "description": "Current v1.0 status and human-verification caveat for the tier.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "label_tiers/name": "G",
+          "label_tiers/definition": "Human-origin Roman-Urdu labels from Azizkhan22/roman-urdu-cs-asr: upstream humans built the spelling lexicon, listened to and corrected flagged clips, and spot-checked a sample; not independently double-annotated by this project.",
+          "label_tiers/requires_project_human_verification": false,
+          "label_tiers/included_in_v1_0": true,
+          "label_tiers/v1_status": "Azizkhan train split only; sample audit pending ({{G_AUDIT_CLIPS}} clips, {{G_AUDIT_WER}} WER); human_verified=false; not a gold-standard claim. Azizkhan test candidates come only from original train and become H after human review, not G; original validation is diagnostic only and excluded from train/dev/test. Audio is on hold for public release under WP-LIC B-01/B-03."
+        },
+        {
+          "label_tiers/name": "S",
+          "label_tiers/definition": "Consensus-verified silver labels: K=4-5 romanization candidates from at least 3 distinct model families, automatic validation, alignment/medoid/attested-token consensus, back-transliteration check, two-system ASR cross-check, targeted judge repair, calibrated confidence; no per-clip human listening. US-EngPk, if included, is S via a separate English-orthography audit path with no romanization.",
+          "label_tiers/requires_project_human_verification": false,
+          "label_tiers/included_in_v1_0": true,
+          "label_tiers/v1_status": "Included in train/dev; test only as an explicit consensus_only_blocked S snapshot if H is unavailable (human_verified=false, blocker BLOCK-TEST-NO-HUMAN). S-tier labels are NOT human-verified. Silver audit pending: {{SILVER_AUDIT_CLIPS}} clips, {{SILVER_AUDIT_WER}} WER, {{SILVER_AUDIT_SEMANTIC_ERROR}} semantic error."
+        },
+        {
+          "label_tiers/name": "H",
+          "label_tiers/definition": "Human-verified test labels: every test clip listened to and approved by a qualified bilingual human reviewer under the WP-TEST protocol, with salted-hash reviewer_id. A pre-registered 60-clip blinded second review plus adjudication provides human IAA when at least two qualified reviewers are available; LLM-human agreement is separate and never called IAA.",
+          "label_tiers/requires_project_human_verification": true,
+          "label_tiers/included_in_v1_0": true,
+          "label_tiers/v1_status": "Test only; PENDING/PLACEHOLDER. {{TEST_HUMAN_VERIFIED_CLIPS}} of {{TEST_CLIPS}} test clips verified as of {{TEST_HUMAN_VERIFICATION_DATE}}; status {{TEST_HUMAN_VERIFICATION_STATUS}}; release status {{TEST_RELEASE_STATUS}}; reviewers {{TEST_REVIEWERS}}; protocol {{HUMAN_REVIEW_PROTOCOL_REF}}. If incomplete at release, test is released as consensus_only_blocked S, not H."
+        },
+        {
+          "label_tiers/name": "P",
+          "label_tiers/definition": "Pseudo-labels: ASR outputs, teacher-model predictions, self-training outputs, or other unverified machine labels.",
+          "label_tiers/requires_project_human_verification": false,
+          "label_tiers/included_in_v1_0": false,
+          "label_tiers/v1_status": "Excluded from v1.0 release manifests; reserved for v1.1 experiments; never mixed into G, S, or H."
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "sources",
+      "name": "Upstream source vocabulary",
+      "description": "Controlled vocabulary for source_dataset with upstream URLs, pinned revisions, declared licenses, WP-LIC verdicts, attribution, and v1.0 inclusion status. See attribution.md and licensing/blockers.md for full notices and blockers.",
+      "dataType": "sc:Enumeration",
+      "key": {
+        "@id": "sources/name"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sources/name",
+          "name": "name",
+          "description": "Canonical source key used by clips/source_dataset.",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/url",
+          "name": "url",
+          "description": "Upstream dataset landing page/access URL.",
+          "dataType": "sc:URL"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/license",
+          "name": "license",
+          "description": "Upstream-declared license and WP-LIC verdict summary (verified 2026-12-20).",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/attribution",
+          "name": "attribution",
+          "description": "Short upstream credit line; full credit/citation in attribution.md.",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/pinned_revision",
+          "name": "pinned_revision",
+          "description": "Pinned upstream revision (HF commit SHA or MDC release/corpus version) from WP-LIC source_registry.json.",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/v1_status",
+          "name": "v1_status",
+          "description": "Inclusion/release status and tier for v1.0.",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/redistribution_note",
+          "name": "redistribution_note",
+          "description": "WP-LIC blockers, conditions, or caveats affecting public redistribution.",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "sources/name": "Azizkhan22/roman-urdu-cs-asr",
+          "sources/url": "https://huggingface.co/datasets/Azizkhan22/roman-urdu-cs-asr",
+          "sources/license": "CC-BY-4.0 (own Roman-Urdu annotations/corrections/selection); audio + original transcripts inherit UrduSpeech terms (ON HOLD - B-01/B-03)",
+          "sources/attribution": "Azizkhan22 (Roman-Urdu transcripts, corrections, selection); audio and original Urdu-script transcripts from ASLP-lab/UrduSpeech (Haq et al., 2026, arXiv:2605.17846)",
+          "sources/pinned_revision": "bf56492c325c716a5d0adf4aedc7def1433a3c3a",
+          "sources/v1_status": "Core planned; tier G; ON HOLD for public release; resplit by speaker/content; sample audit; accepted hours {{AZIZKHAN_HOURS}} (design ~9.8-10.4)",
+          "sources/redistribution_note": "Derived from UrduSpeech (US-benchmark-CS 1,158 train + 130 val, US-CS 2,454, US-Std 492, US-EngPk 492); inherits B-01. Cross-source dedup required and hours counted once. No 2x duplicate rows. Original validation diagnostic only and excluded from train/dev/test; Azizkhan test candidates come only from original train and become H after review. US-benchmark must not be used as an external test while Azizkhan is included (B-03)."
+        },
+        {
+          "sources/name": "UrduSpeech/US-CS",
+          "sources/url": "https://huggingface.co/datasets/ASLP-lab/UrduSpeech",
+          "sources/license": "CONFLICT - HF README prose CC-BY-4.0 (no YAML/LICENSE file) vs MDC CC-BY-NC-4.0 + no-redistribution; BLOCKED for public redistribution/commercial use (B-01)",
+          "sources/attribution": "Attia Nafees ul Haq, Zeyu Zhu, Jingbin Hu, ChunJiang He, Lei Xie (ASLP-lab); Haq et al. (2026), arXiv:2605.17846",
+          "sources/pinned_revision": "16dd380cfd9049a3db7f06a98e878086916bf833",
+          "sources/v1_status": "Core planned; tier S; ON HOLD (B-01); resume remaining ingest; accepted hours {{US_CS_HOURS}} (design 75-82)",
+          "sources/redistribution_note": "Same authors' newer MDC listing cmvl58msc01v807o52scz27un (released 2026-10-23) is CC-BY-NC-4.0 with no-redistribution and a non-commercial fair-dealing rationale for YouTube/PTV broadcasts. Local pre-final manifest: 16,021 rows / 67.529 h; 2,999 rows / 28.000 h >28 s; default clean simulation (<=28 s, script/degeneration, exact + cross-split 13-gram dedup): 12,274 rows / 37.450 h. Do not publish until written ASLP clarification is filed."
+        },
+        {
+          "sources/name": "UrduSpeech/US-Std",
+          "sources/url": "https://huggingface.co/datasets/ASLP-lab/UrduSpeech",
+          "sources/license": "CONFLICT - HF README prose CC-BY-4.0 vs MDC CC-BY-NC-4.0 + no-redistribution; BLOCKED for public redistribution/commercial use (B-01)",
+          "sources/attribution": "Attia Nafees ul Haq, Zeyu Zhu, Jingbin Hu, ChunJiang He, Lei Xie (ASLP-lab); Haq et al. (2026), arXiv:2605.17846",
+          "sources/pinned_revision": "16dd380cfd9049a3db7f06a98e878086916bf833",
+          "sources/v1_status": "Core planned; tier S; pure Urdu; ON HOLD (B-01); accepted hours {{US_STD_HOURS}} (design 46-53)",
+          "sources/redistribution_note": "Same B-01 conflict as US-CS. Metadata-only snapshot: 57.115 h audio; ~40.41 h expected after hard gates (pre-final). Do not publish until written ASLP clarification is filed."
+        },
+        {
+          "sources/name": "UrduSpeech/US-EngPk",
+          "sources/url": "https://huggingface.co/datasets/ASLP-lab/UrduSpeech",
+          "sources/license": "CONFLICT - HF README prose CC-BY-4.0 vs MDC CC-BY-NC-4.0 + no-redistribution; BLOCKED for public redistribution/commercial use (B-01)",
+          "sources/attribution": "Attia Nafees ul Haq, Zeyu Zhu, Jingbin Hu, ChunJiang He, Lei Xie (ASLP-lab); Haq et al. (2026), arXiv:2605.17846",
+          "sources/pinned_revision": "16dd380cfd9049a3db7f06a98e878086916bf833",
+          "sources/v1_status": "Conditional; tier S; domain pakistani_english; ON HOLD (B-01); include only if license clears and English audit gates pass; accepted hours {{US_ENGPK_HOURS}} (0 if excluded)",
+          "sources/redistribution_note": "Transcripts are English orthography (Latin script), NOT Urdu-script (WP-ENG census: 4,372 rows / 7.348 h, 0 Arabic-script rows). Do not romanize. Separate English-orthography normalization and audit; candidate pool 3,393 clips / 4.657 h / 425 speakers; expected ~4.3-4.7 h if gates pass, else 0 h. Never tier G or H at source."
+        },
+        {
+          "sources/name": "google/fleurs_ur_pk",
+          "sources/url": "https://huggingface.co/datasets/google/fleurs",
+          "sources/license": "CC-BY-4.0 - ALLOWED (YAML/API cc-by-4.0 governs; only source currently cleared for public CC-BY-4.0 release)",
+          "sources/attribution": "Google / Conneau et al. (2022), FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech, arXiv:2205.12446",
+          "sources/pinned_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+          "sources/v1_status": "Core; tier S; CLEARED; ur_pk train + validation eligible; official test locked as external_test; accepted hours {{FLEURS_HOURS}} (design ~2.8)",
+          "sources/redistribution_note": "Read speech based on translated FLoRes sentences. Official test is external_test (eval-only, excluded from core totals, never trained/tuned on); upstream labels are not human-verified by this project. A FLEURS-only release is ~2.8 h and does not meet the 135-150 h target."
+        },
+        {
+          "sources/name": "mozilla/common_voice_ur",
+          "sources/url": "https://mozilladatacollective.com/datasets/cmxnw61t500ct07o06hxm91cr",
+          "sources/license": "CC0-1.0 + MDC terms/datasheet - NOT PERMITTED for public audio re-hosting (B-02)",
+          "sources/attribution": "Mozilla Foundation and Common Voice contributors; cite Ardila et al., Common Voice: A Massively-Multilingual Speech Corpus, LREC 2020",
+          "sources/pinned_revision": "cv-corpus-28.0-2026-12-04 (MDC cmxnw61t500ct07o06hxm91cr, released 2026-12-14)",
+          "sources/v1_status": "Excluded from v1.0 public release (0 h); Phase 2 only; tier S if ever cleared",
+          "sources/redistribution_note": "Common Voice Scripted Speech 28.0 - Urdu: 74.68 h validated / 63,530 validated clips / 509 speakers. MDC terms/datasheet forbid re-hosting, mirroring, re-sharing, speaker identification, and voice cloning; derived-dataset redistribution unresolved. No CV audio or CV-derived rows in v1.0."
+        }
+      ]
+    }
+  ],
+  "rai:dataCollection": "Secondary curation of existing public datasets; no new audio was collected by this project. Sources: Azizkhan22/roman-urdu-cs-asr (own annotations CC-BY-4.0; audio from UrduSpeech, on hold B-01/B-03), ASLP-lab/UrduSpeech US-CS/US-Std and conditional US-EngPk (HF README CC-BY-4.0 vs newer MDC CC-BY-NC-4.0 + no-redistribution; blocked for public redistribution/commercial use, B-01), google/fleurs ur_pk train+validation (CC-BY-4.0; cleared; official test locked as external_test), and Mozilla Common Voice Urdu v28 (CC0-1.0 + MDC terms forbidding re-hosting/re-sharing; excluded from v1.0, B-02). Only FLEURS is currently cleared for public CC-BY-4.0 release; a FLEURS-only release (~2.8 h) does not meet the 135-150 h target. Public release of the core is on hold until written ASLP clarification is filed in licensing/snapshots/.",
+  "rai:dataCollectionType": [
+    "Secondary Data Analysis",
+    "Manual Human Curation",
+    "Software Collection"
+  ],
+  "rai:dataCollectionRawData": [
+    "Azizkhan22/roman-urdu-cs-asr: https://huggingface.co/datasets/Azizkhan22/roman-urdu-cs-asr (rev bf56492c325c716a5d0adf4aedc7def1433a3c3a; own annotations CC-BY-4.0; audio/original transcripts from UrduSpeech; upstream 4,596 train + 130 validation clips, 10.21 + 0.43 h; on hold B-01/B-03).",
+    "ASLP-lab/UrduSpeech: https://huggingface.co/datasets/ASLP-lab/UrduSpeech (HF rev 16dd380cfd9049a3db7f06a98e878086916bf833; MDC cmvl58msc01v807o52scz27un, CC-BY-NC-4.0 + no-redistribution; CONFLICT/BLOCKED B-01; US-CS, US-Std, conditional US-EngPk; upstream card reports 156 h, 71,792 utterances, YouTube/PTV archival audio).",
+    "google/fleurs ur_pk: https://huggingface.co/datasets/google/fleurs (rev 70bb2e84b976b7e960aa89f1c648e09c59f894dd; CC-BY-4.0, cleared; train + validation eligible, official test external_test locked).",
+    "Mozilla Common Voice Urdu: Common Voice Scripted Speech 28.0 - Urdu, cv-corpus-28.0-2026-12-04, MDC cmxnw61t500ct07o06hxm91cr, released 2026-12-14 (CC0-1.0 + MDC terms; 74.68 h validated / 63,530 validated clips / 509 speakers; EXCLUDED from v1.0, B-02).",
+    "Excluded by design: Common Voice in v1.0, IndicVoices Urdu core, urdu-asr/csalt-voice, shunyalabs/urdu-speech-dataset, tier P model outputs/pseudo-labels, FLEURS official test from core splits, duplicated Azizkhan 2x rows, US-benchmark as external test, and all no-license corpora."
+  ],
+  "rai:dataPreprocessingProtocol": [
+    "Audio QC: 16 kHz mono 16-bit FLAC, silence trimmed, hard cap 28.0 s (pause-aligned chunking with aligned transcript or drop), corrupt/clipped/noise-only audio rejected; test clips further restricted to 2.0-25.0 s; counts: {{CHUNKED_CLIPS}} chunked, {{DROPPED_GT_28S}} dropped.",
+    "Transcript processing (frozen norm-v1.0, spec-v1.0): N0 original_transcript preserved verbatim; N1 romanized_transcript = normalize_raw + verifier repair/human edit (final released label; lowercase printable ASCII, no sentence punctuation, ASCII apostrophes only in allowlisted English forms, decimal dot -> ' point ', symbols expanded, punctuation -> space, English islands in standard English spelling); N2 normalized_transcript = normalize_eval(romanized_transcript) for WER/CER/dedup/english_ratio/domain (apostrophes removed, number words/digits canonicalized, 1:1 80-entry spelling-variant map, no meaning-changing merges).",
+    "S-tier Roman-Urdu labels: K=4-5 candidates from at least 3 distinct model families, strict transliterate-not-translate prompt, temperature 0, automatic validation, alignment/medoid/attested-token consensus, back-transliteration, two-system ASR cross-check, targeted repair, calibrated confidence. US-EngPk, if included, is NOT romanized: separate English-orthography normalization and audit path.",
+    "Deduplication and splits: exact text, 13-word shingles/phonetic normalization, MinHash/LSH, audio_sha256/pcm_sha256, Chromaprint/audio embeddings, speaker/audio/text graph union-find components; whole components split approximately 95-96% train / ~2% dev / ~2% test; zero speaker-component, exact/13-gram, and audio-near-duplicate overlap; removed counts {{DEDUP_EXACT_REMOVED}}, {{DEDUP_NEAR_REMOVED}}, {{AUDIO_NEAR_DUP_REMOVED}}; split freeze {{SPLIT_FREEZE_SHA256}}.",
+    "FLEURS official test locked as external_test (eval-only, excluded from core totals); Azizkhan original validation diagnostic only and excluded from train/dev/test; Azizkhan test candidates come only from original train and become H after human review; no 2x Azizkhan duplicate rows; hours counted once after cross-source dedup; US-benchmark not an external test while Azizkhan/US-benchmark-CS clips are included."
+  ],
+  "rai:dataManipulationProtocol": "Subset selection; audio transcode/resample to 16 kHz mono 16-bit FLAC, silence trim, chunk/drop over 28.0 s; new S-tier Roman-Urdu annotations; N1/N2 normalization (norm-v1.0); cross-source deduplication including Azizkhan22/UrduSpeech overlap; whole-component resplit into train/dev/test with FLEURS official test locked as external_test; added provenance, confidence, tier, component, and split metadata. Upstream human_corrected/flagged flags are not mapped to human_verified=true. Public release of blocked sources is on hold under WP-LIC B-01/B-03; Common Voice is excluded (B-02). See attribution.md for the CC-BY-4.0 change statement.",
+  "rai:dataAnnotationProtocol": "Label tiers: G = human-origin Roman labels from Azizkhan22/roman-urdu-cs-asr (upstream lexicon + human listening review of flagged clips + spot-check; audited by sample here, not double-annotated; train only, human_verified=false; Azizkhan test candidates become H after review, not G). S = consensus-verified silver labels: K=4-5 candidates from at least 3 distinct model families, strict transliterate-not-translate prompt, temperature 0, reject non-ASCII/degenerate/truncated/mangled outputs, normalized alignment/medoid/attested-token consensus, back-transliteration to Urdu, two-system ASR cross-check, targeted judge repair on flagged spans only, calibrated confidence; no per-clip human listening. H = human-verified test labels: every test clip listened to and approved by a qualified bilingual human; primary review + pre-registered 60-clip blinded second review and adjudication for human IAA when at least 2 reviewers are available; PENDING/PLACEHOLDER ({{TEST_HUMAN_VERIFIED_CLIPS}} of {{TEST_CLIPS}}; status {{TEST_HUMAN_VERIFICATION_STATUS}}; release status {{TEST_RELEASE_STATUS}}). P = pseudo-labels (ASR/teacher/self-training outputs), excluded from v1.0 release manifests. S-tier labels are consensus-verified, NOT human-verified. If H is incomplete at release, test is released explicitly as a consensus_only_blocked S snapshot (label_tier=S, human_verified=false, blocker BLOCK-TEST-NO-HUMAN), not H.",
+  "rai:dataAnnotationPlatform": "No crowd platform for S-tier labels: automated multi-model consensus pipeline. Human test review platform: {{HUMAN_REVIEW_PLATFORM}} (pending; protocol {{HUMAN_REVIEW_PROTOCOL_REF}}; reviewer IDs salted-hashed). G-tier labels were produced upstream by Azizkhan22. LLM-human agreement is reported separately and never called inter-annotator agreement (IAA).",
+  "rai:dataAnnotationAnalysis": "Pending. Final silver audit: {{SILVER_AUDIT_CLIPS}} clips, {{SILVER_AUDIT_WER}} normalized WER, {{SILVER_AUDIT_SEMANTIC_ERROR}} semantic error; calibration clips: {{CALIBRATION_CLIPS}}; G sample audit: {{G_AUDIT_CLIPS}} clips, {{G_AUDIT_WER}} WER. Acceptance gates: target at most 5% normalized WER; fix/drop if above 8% WER or above 2-3% semantic error. Test human review: {{TEST_HUMAN_VERIFIED_CLIPS}} of {{TEST_CLIPS}} clips verified (status {{TEST_HUMAN_VERIFICATION_STATUS}}; release status {{TEST_RELEASE_STATUS}}); 60-clip blinded human IAA and LLM-human agreement are reported separately when >=2 reviewers are available.",
+  "rai:machineAnnotationTools": [
+    "Multi-model romanization candidates: {{ROMANIZATION_MODEL_COUNT}} candidates from at least {{ROMANIZATION_MODEL_FAMILIES}} distinct model families; see {{MODEL_MANIFEST_URL}} (final enabled list, prompts, and parameters pending; Qwen2.5-3B-Instruct excluded as non-commercial B-06; gated models optional only under WP-LIC B-07).",
+    "The project's 0.8B Azizkhan-style romanizer is one weak voter, not an authority; no single model is treated as ground truth.",
+    "ASR cross-check systems, English-orthography audit tools (for US-EngPk if included), and automatic validators: see {{MODEL_MANIFEST_URL}} and {{QA_REPORT_PATH}} (final list pending)."
+  ],
+  "rai:annotationsPerItem": "G: upstream human-origin labels (not double-annotated by this project; sample audit only). S: no per-clip human labels; multi-model consensus plus automatic checks. H: {{TEST_HUMAN_VERIFIED_CLIPS}} of {{TEST_CLIPS}} test clips human-reviewed (status {{TEST_HUMAN_VERIFICATION_STATUS}}; release status {{TEST_RELEASE_STATUS}}; reviewers {{TEST_REVIEWERS}}; see {{HUMAN_REVIEW_PROTOCOL_REF}}).",
+  "rai:annotatorDemographics": [
+    "G/S upstream annotator demographics: not documented in this release.",
+    "This project's human reviewers/auditors: {{ANNOTATOR_DEMOGRAPHICS}}; compensation: {{REVIEWER_COMPENSATION}}."
+  ],
+  "rai:personalSensitiveInformation": "Human speech and matching transcripts derived from public media/archival content, crowd-contributed recordings, and read-speech corpora may contain names, phone numbers, addresses, workplaces, schools, account handles, brands, third-party voices, background conversations, or other identifying details; speakers may include minors; no age verification is performed. Transcripts are not PII-redacted. Source-provided 'no personal identifiers' statements are upstream claims, not guarantees. Do not identify, contact, locate, dox, or profile speakers; do not use for surveillance, biometric identification, voice cloning, impersonation, or high-stakes decisions. Report PII or takedown issues to {{CONTACT_EMAIL}}.",
+  "rai:dataBiases": [
+    "Azizkhan domain/style skew: G-tier labels (design target ~10 h) come from a fixed-convention dataset built for a voice-controlled desktop-agent project, with English-heavy validation speakers (5 speakers, ~80% of val clips from one speaker); its spelling/correction style is not a neutral standard and its share of total hours is small; original validation is diagnostic only.",
+    "US-CS speaker/topic skew: the largest planned source (design 75-82 h) is UrduSpeech US-CS, YouTube/PTV media content across 12 categories; media-trained speakers, specific topics, and overseas Pakistanis are over-represented relative to everyday conversation and regional/rural speech; upstream speaker counts are estimates; local test split overlaps train texts/13-grams and is not independent.",
+    "FLEURS read speech: small (design target ~2.8 h) read translations of FLoRes sentences with speaker-disjoint splits, not spontaneous conversation; official test locked as external_test; currently the only cleared source.",
+    "Common Voice (excluded from v1.0; Phase 2 only if cleared): v28 Urdu is multi-accent, crowd-contributed read speech from a global contributor base, not necessarily Pakistani; self-reported/incomplete metadata; MDC terms forbid re-hosting/re-sharing (B-02).",
+    "Limited Pakistani English: US-EngPk is conditional and on hold (design 0-6 h; candidate pool 3,393 clips / 4.657 h / 425 speakers; expected ~4.3-4.7 h if license + audit gates pass, else 0 h); transcripts are English orthography, not Roman Urdu; Azizkhan's US-Std/US-EngPk subsets are small; the 20% English-heavy test stratum is a stress test, not broad monolingual English coverage.",
+    "Source-label ceiling and residual errors: consensus cannot fix errors in source Urdu-script transcripts; named entities, numbers, English spelling, disfluencies, overlapping/noisy speech are likely error sources; silver audit and calibration are pending; US-EngPk upstream labels are LLM-generated with manual validation, not human-verified gold.",
+    "Demographic/regional imbalance: limited speaker metadata; regional accents, gender, age, education, and urban/rural representation are not balanced; some upstream demographic labels may be estimated or model-generated; no demographic fairness claim.",
+    "Text-convention bias: WER is sensitive to Romanization and the norm-v1.0 evaluation normalizer (80-entry spelling-variant map + number canonicalization); report both. Tier/source imbalance: G, S, H, and sources are unevenly distributed; overall scores do not establish per-domain or per-accent performance."
+  ],
+  "rai:dataLimitations": [
+    "DRAFT, not released or QA-signed-off; all placeholders are unresolved until the frozen release manifest is generated. PUBLIC RELEASE OF THE v1.0 CORE IS ON HOLD: WP-LIC B-01 (CRITICAL) UrduSpeech HF README CC-BY-4.0 vs MDC CC-BY-NC-4.0 + no-redistribution + third-party broadcast audio; B-03 Azizkhan derivative chain and US-benchmark contamination; B-02 Common Voice no re-hosting. Only google/fleurs_ur_pk is currently cleared for public CC-BY-4.0 release (~2.8 h, far below 135-150 h target).",
+    "S-tier labels are consensus-verified, NOT human-verified. Test-set human verification is PENDING/PLACEHOLDER ({{TEST_HUMAN_VERIFICATION_STATUS}}; {{TEST_HUMAN_VERIFIED_CLIPS}} of {{TEST_CLIPS}} clips; release status {{TEST_RELEASE_STATUS}}). No gold-standard, benchmark, or SOTA claim; no results reported. If H is incomplete, test is released only as consensus_only_blocked S (human_verified=false, BLOCK-TEST-NO-HUMAN).",
+    "Azizkhan22 is derived from UrduSpeech; source hours are not additive and overlapping audio/components must be deduplicated. Final accepted core size: {{TOTAL_HOURS}} h, {{TOTAL_CLIPS}} clips, {{TOTAL_SPEAKERS}} speakers. FLEURS official test is external_test, excluded from core totals.",
+    "Out of scope: high-stakes decisions; speaker identification/verification/profiling; demographic or emotion inference; surveillance; voice cloning/impersonation; safety-critical transcription; English-only or Pakistani-English WER claims; Arabic-script Urdu ASR claims; training on test; tuning on locked FLEURS external_test; treating consensus-only test results as human-verified; commercial use or public redistribution of blocked sources while B-01 is open.",
+    "Licensing/provenance: reliance on upstream YouTube/PTV rights representations; unresolved UrduSpeech HF CC-BY-4.0 vs MDC CC-BY-NC-4.0/no-redistribution conflict (B-01); Azizkhan derivative hold (B-03); Common Voice MDC re-hosting prohibition (B-02). See attribution.md and licensing/blockers.md.",
+    "Roman Urdu has no single standard orthography; labels follow one fixed convention and WER is normalizer/convention-sensitive. Evaluation normalizer: norm-v1.0 (N1 release canonical = romanized_transcript; N2 evaluation normal form = normalized_transcript).",
+    "Human speech may include minors and PII; audio/transcripts are not PII-redacted; do not attempt speaker identification or profiling.",
+    "No demographic fairness or domain-generalization guarantee; clip-level confidence intervals on speaker-skewed splits are misleading; use speaker-aware analysis. Original upstream splits are not release splits; Azizkhan original validation is diagnostic only; US-benchmark is not an external test while Azizkhan is included."
+  ],
+  "rai:dataUseCases": [
+    "Training, fine-tuning, and evaluating ASR models for Pakistani Roman-Urdu and Urdu-English code-switched speech (e.g., Whisper, Qwen3-ASR) subject to upstream licenses and B-01 clearance, with explicit label-tier and normalizer reporting.",
+    "Research on Roman-Urdu romanization, code-switching, low-resource ASR, confidence calibration, and leakage-free deduplication/splitting.",
+    "Reproducible baselines using the frozen split ({{SPLIT_FREEZE_SHA256}}) and evaluation normalizer norm-v1.0.",
+    "Error analysis stratified by source, domain, speaker, and label tier with speaker-aware uncertainty estimates."
+  ],
+  "rai:dataSocialImpact": "Potential positive impact: better ASR access for Pakistani Roman-Urdu speakers and code-switched speech, plus open methodology for reproducible low-resource dataset curation. Risks: biased error rates for underrepresented accents and speakers, privacy/PII exposure, surveillance or impersonation misuse, false confidence if consensus-verified labels are mistaken for human-verified gold, and legal/compliance harm from releasing blocked upstream audio under a false CC-BY-4.0 grant. The release takes no position on deployment beyond its intended and out-of-scope uses and provides a contact for PII/takedown reports.",
+  "rai:dataReleaseMaintenancePlan": "Versioned releases: 1.0-draft (2026-12-20) then planned v1.0.0 (tag v1.0.0) only after QA sign-off, placeholder resolution, and WP-LIC clearance (B-01/B-02/B-03); published tags are immutable. Corrections, errata, and takedown/PII actions will be documented in release notes and a new version/checksum; frozen splits are not silently edited. Contact {{CONTACT_EMAIL}}; maintainer {{CREATOR_ORGANIZATION}}. Upstream revisions and license snapshots: licensing/source_registry.json and licensing/snapshots/ (shipped as licenses/source_registry_snapshot.json)."
+}

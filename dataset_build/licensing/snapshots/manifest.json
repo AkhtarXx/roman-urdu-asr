@@ -1,0 +1,132 @@
+{
+    "generated_utc":  "2026-12-20T17:58:54Z",
+    "note":  "Page/README snapshots fetched live 2026-12-20 UTC; HTML pages stripped to text; SHA-256 of saved files.",
+    "files":  [
+                  {
+                      "file":  "snapshots/hf_api_metadata.json",
+                      "url":  "see source_registry.json / notes",
+                      "note":  "Compact live HF API metadata (sha, lastModified, createdAt, gated, license tags, card license) for 9 datasets and 25 models",
+                      "bytes":  34236,
+                      "sha256":  "50c8c1fa2f3138f578860475248f6c7ceb53c3d935118b9f181bb19be9f61870"
+                  },
+                  {
+                      "file":  "snapshots/hf_fleurs_readme_license_excerpt.txt",
+                      "url":  "https://huggingface.co/datasets/google/fleurs/raw/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+                      "note":  "Excerpts from google/fleurs README pinned to 70bb2e84b976b7e960aa89f1c648e09c59f894dd (head YAML, license/citation section, ur_pk API split counts)",
+                      "bytes":  2932,
+                      "sha256":  "ed511204240623810577ebc463252eca76306d8cf6d3046a905fb11aab44f406"
+                  },
+                  {
+                      "file":  "snapshots/hf_indicvoices_gated_notice.txt",
+                      "url":  "see source_registry.json / notes",
+                      "note":  "Observed gated-access notice + public page excerpts for ai4bharat/IndicVoices rev c96f9088f138cf89d419da7e8e643e1f05c00a87",
+                      "bytes":  2060,
+                      "sha256":  "640c9f35a6787d45d0f685b22584d784d3d30e15bdb60768edc6fa8a43489201"
+                  },
+                  {
+                      "file":  "snapshots/hf_readme_aslp-lab_urduspeech.md",
+                      "url":  "https://huggingface.co/datasets/ASLP-lab/UrduSpeech/raw/16dd380cfd9049a3db7f06a98e878086916bf833/README.md",
+                      "note":  "HF README pinned to 16dd380cfd9049a3db7f06a98e878086916bf833",
+                      "bytes":  7641,
+                      "sha256":  "87703ab066db1eb24988448308476f56aa4c1e7e2db9e41e4c330e30f646cbd6"
+                  },
+                  {
+                      "file":  "snapshots/hf_readme_azizkhan22_roman-urdu-cs-asr.md",
+                      "url":  "https://huggingface.co/datasets/Azizkhan22/roman-urdu-cs-asr/raw/bf56492c325c716a5d0adf4aedc7def1433a3c3a/README.md",
+                      "note":  "HF README pinned to bf56492c325c716a5d0adf4aedc7def1433a3c3a",
+                      "bytes":  5808,
+                      "sha256":  "7178222f8fbf825c6e27eab5d6360dfb56e6e4cfa107b0d6cd4c52fe290555ae"
+                  },
+                  {
+                      "file":  "snapshots/hf_readme_mavkif_roman-urdu-parl-split.md",
+                      "url":  "https://huggingface.co/datasets/Mavkif/Roman-Urdu-Parl-split/raw/b9ef670661582b5f17eff68b4e65fbe25f3cb0b9/README.md",
+                      "note":  "HF dataset README pinned to b9ef670661582b5f17eff68b4e65fbe25f3cb0b9",
+                      "bytes":  8675,
+                      "sha256":  "652ffe505c817293a1abe6127e171f35c47e75b41f8ffad6bd69cd45bbcc9de6"
+                  },
+                  {
+                      "file":  "snapshots/hf_readme_mozilla-foundation_common_voice_17_0.md",
+                      "url":  "https://huggingface.co/datasets/mozilla-foundation/common_voice_17_0/raw/11dc88355e899d1bf2df74f01b904a8544a17b33/README.md",
+                      "note":  "HF dataset README pinned to 11dc88355e899d1bf2df74f01b904a8544a17b33 (stub pointing to MDC)",
+                      "bytes":  414,
+                      "sha256":  "aa0a072586bc6fc69c54b816f7d0a75d064f99bbc614e0a431a43c9485222b02"
+                  },
+                  {
+                      "file":  "snapshots/hf_readme_shunyalabs_urdu-speech-dataset.md",
+                      "url":  "https://huggingface.co/datasets/shunyalabs/urdu-speech-dataset/raw/2c06031183352b58df03cb2a8249686854e50573/README.md",
+                      "note":  "HF dataset README pinned to 2c06031183352b58df03cb2a8249686854e50573",
+                      "bytes":  589,
+                      "sha256":  "1ba37cc1795f942391454cd10fd368ef2ca5a22e5f0974b62b678c97bcdf7ea5"
+                  },
+                  {
+                      "file":  "snapshots/hf_readme_urdu-asr_csalt-voice.md",
+                      "url":  "https://huggingface.co/datasets/urdu-asr/csalt-voice/raw/6f0c4fdeea94c77b4b64c4b88d5887e087566a5f/README.md",
+                      "note":  "HF dataset README pinned to 6f0c4fdeea94c77b4b64c4b88d5887e087566a5f",
+                      "bytes":  422,
+                      "sha256":  "ee9c575f2142d5cace30ab60c79c47c4cc821e6adfcb83230a15a657ab820552"
+                  },
+                  {
+                      "file":  "snapshots/hf_readme_zaltahir_romanizer.md",
+                      "url":  "https://huggingface.co/zaltahir/qwen3.5-0.8b-urdu-romanizer/raw/dfeb24222b09d1b8b09e6c4515c3796e63e5715a/README.md",
+                      "note":  "HF model README pinned to dfeb24222b09d1b8b09e6c4515c3796e63e5715a",
+                      "bytes":  3511,
+                      "sha256":  "7c08c4781e6f2b661434cadd4491de154edc3d7f2bd1fe3dc3ea6342cf68bcc7"
+                  },
+                  {
+                      "file":  "snapshots/hf_readme_zaltahir_roman-urdu-parl-clean.md",
+                      "url":  "https://huggingface.co/datasets/zaltahir/roman-urdu-parl-clean/raw/f1f7912dafdd5f9936a9f0d00777a4eb6fa82851/README.md",
+                      "note":  "HF dataset README pinned to f1f7912dafdd5f9936a9f0d00777a4eb6fa82851",
+                      "bytes":  4742,
+                      "sha256":  "70d775033ff3641c55bcccc38c3a3a8f49f4d7ba14555a124ca53b906409c0ae"
+                  },
+                  {
+                      "file":  "snapshots/mdc_cv28_urdu_page.txt",
+                      "url":  "https://mozilladatacollective.com/datasets/cmxnw61t500ct07o06hxm91cr",
+                      "note":  "MDC dataset page: Common Voice Scripted Speech 28.0 - Urdu (cmxnw61t500ct07o06hxm91cr), HTML stripped to text",
+                      "bytes":  8327,
+                      "sha256":  "bde85e2999ceae797ad8059a3fc642f513330123ff403bc0a9d8501495476e05"
+                  },
+                  {
+                      "file":  "snapshots/mdc_faq_main_terms.md",
+                      "url":  "https://community.mozilladatacollective.com/faq-what-are-the-main-points-of-the-mdc-terms-of-use.md",
+                      "note":  "MDC community FAQ: What are the main points of the MDC Terms of Use?",
+                      "bytes":  5431,
+                      "sha256":  "e6ee679074777c8cdfc411dd73b851b51cca8b9ed354e85d44360880a6c4c54e"
+                  },
+                  {
+                      "file":  "snapshots/mdc_faq_other_platforms.md",
+                      "url":  "https://community.mozilladatacollective.com/faq-can-i-get-the-common-voice-or-other-mdc-datasets-from-other-platforms-like-github-or-hugging-face.md",
+                      "note":  "MDC community FAQ: Can I get the Common Voice or other MDC datasets from other platforms like GitHub or Hugging Face?",
+                      "bytes":  1761,
+                      "sha256":  "b60ca7fe43ced531e5d6ff57347dcddff0aeff5c65469a1539ed611b80e0a181"
+                  },
+                  {
+                      "file":  "snapshots/mdc_faq_rehost_share.md",
+                      "url":  "https://community.mozilladatacollective.com/faq-why-cant-i-re-host-or-share-common-voice-datasets-that-i-download-from-mdc.md",
+                      "note":  "MDC community FAQ: Why can\u0027t I re-host or share Common Voice datasets that I download from MDC?",
+                      "bytes":  1709,
+                      "sha256":  "b32545ccf5c9ff7aec9a62966c085075f7ab2b1dbb6d8f204548ce4fd6187a74"
+                  },
+                  {
+                      "file":  "snapshots/mdc_terms_2026-10-28.txt",
+                      "url":  "https://mozilladatacollective.com/terms",
+                      "note":  "Mozilla Data Collective Data Consumer Terms of Use (Last Updated 2026-10-28), HTML stripped to text",
+                      "bytes":  38852,
+                      "sha256":  "3f050db401cf305fa4aa47c11839b92b6260dd690df3375dd58027dfc477cf0f"
+                  },
+                  {
+                      "file":  "snapshots/mdc_urduspeech_page.txt",
+                      "url":  "https://mozilladatacollective.com/datasets/cmvl58msc01v807o52scz27un",
+                      "note":  "MDC dataset page: UrduSpeech (cmvl58msc01v807o52scz27un), HTML stripped to text",
+                      "bytes":  12520,
+                      "sha256":  "d6d4525b155af7b4fc46f6e17425a99290b55c501a4bb13b65c545841bfe6aad"
+                  },
+                  {
+                      "file":  "snapshots/cc_using_cc_licensed_works_for_ai_training_excerpt.md",
+                      "url":  "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+                      "note":  "Creative Commons guidance on using CC-licensed works (incl. NC) for AI training; excerpt fetched 2026-12-20 UTC",
+                      "bytes":  2601,
+                      "sha256":  "0f908643429307e1e933d5b3f5de234fd46da2d92889e831dbdceb2ab4c5da74"
+                  }
+              ]
+}

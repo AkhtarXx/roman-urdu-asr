@@ -22,6 +22,18 @@ colab/
 tools/
 RESEARCH.md
 PLAN.md
+hf/
+
+# Local generated data / backups / benchmark scratch
+data_backup/
+benchmark/
+benchmark_*.json
+clean_stats.json
+eval_best.json
+voice_transcripts*.json
+dataset_build/**/__pycache__/
+dataset_build/**/_selftest/
+dataset_build/sources/urdu_speech_us_cs/cleaned_*.jsonl
 
 # OS / editors
 .DS_Store

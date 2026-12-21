@@ -1,99 +1,108 @@
-# Model Card — Roman Urdu Whisper Large-v3-Turbo (LoRA)
+# Model Card — Roman Urdu ASR (cleaned-data models, v0.2.0)
 
-## Model details
+This card covers the two cleaned-data models released under `akhtargharsheen` on Hugging Face.
+Full benchmark tables, breakdowns, and significance tests: [`CLEAN_BENCHMARK.md`](CLEAN_BENCHMARK.md).
+
+> **Status: research preview (gated).** Test references are silver (single-romanizer output), not
+> human-verified; there is no human-verified test set or inter-annotator agreement. Models carry a
+> non-commercial research-only condition on our fine-tuned delta due to an unresolved UrduSpeech
+> license conflict (see Licensing).
+
+## 1. Whisper large-v3-turbo — cleaned-data all-linear LoRA
 
 | Field | Value |
 |---|---|
-| Base model | [`openai/whisper-large-v3-turbo`](https://huggingface.co/openai/whisper-large-v3-turbo) (809M) |
-| Adapter | LoRA, rank 32, alpha 32, dropout 0.05 |
-| Target modules | `q_proj`, `v_proj` (encoder + decoder) |
-| Trainable parameters | 6,553,600 (0.80%) |
-| Languages | Urdu (Romanized), Urdu–English code-switching |
-| Adapter license | Apache-2.0 |
-| Base-model license | MIT |
-| Training data | [`Azizkhan22/roman-urdu-cs-asr`](https://huggingface.co/datasets/Azizkhan22/roman-urdu-cs-asr) (CC-BY-4.0) |
-| Training hardware | Google Colab, NVIDIA T4 16 GB |
-| Training recipe | 1 epoch, 288 optimizer steps, batch 4 × grad-accum 4, LR 1e-3, fp16 |
+| HF repo | `akhtargharsheen/roman-urdu-asr-whisper-turbo` (gated manual) |
+| Base model | `openai/whisper-large-v3-turbo` (MIT), revision `41f01f3f` |
+| Adapter | All-linear LoRA r=32, alpha=64, dropout=0.1 (27.85M trainable, 3.33%) |
+| Selected checkpoint | Step 1200 (by dev WER under the deployment protocol) |
+| Training | 1 epoch, 1,327 steps (batch 8 × grad-accum 2 = effective 16), lr 5e-4, warmup 50, label smoothing 0.1, weight decay 0.01, bf16, max 28 s clips |
+| Training data | 21,226 rows / 56.84 h (Azizkhan 2× 9,074 + cleaned US-CS 12,152) |
+| Artifacts | Merged HF weights (1.6 GB), `lora-adapter/` (107 MB), GGUFs F16/Q8_0/Q6_K/Q5_K_M/Q4_K_M (transcribe.cpp/Hex), CTranslate2 fp16/int8 |
 
-## Intended use
+### Evaluation (silver-reference test: 587 clips / 269 speakers / 1.41 h; norm-v1.0; 10k speaker-cluster CI)
 
-Transcribe spoken Pakistani Urdu into **Roman Urdu (Latin script)**, the way people type
-on WhatsApp and social media. It handles Urdu–English code-switching and keeps English
-words in Latin letters.
+| Decoding | Test WER | 95% CI | CER | Pure Latin | Degenerate clips | Dev WER (124 clips, 5 speakers) |
+|---|---:|---|---:|---:|---:|---:|
+| Unguarded greedy (primary) | 32.13% | [23.97%, 43.39%] | 22.70% | 100% | 14 / 587 | 13.24% [7.71%, 20.38%] |
+| Reference-free two-pass repair (secondary) | **20.12%** | [17.92%, 23.23%] | 10.26% | 100% | 14 repaired | **9.25%** [7.71%, 20.38%] |
+| Full guard `no_repeat_ngram_size=4` (reference) | 20.91% | — | — | 99.83% | loops fixed | 9.72% |
 
-**Not intended for:** translation, Urdu-script output, medical/legal decisions, or
-surveillance.
+- The **repair** re-decodes only outputs flagged as degenerate by an output-only detector
+  (`no_repeat_ngram_size=4`); all other hypotheses are unchanged. The full guard changes 137/587
+  hypotheses and worsens 128 non-loop clips by 0.74 pp.
+- **Full fine-tune comparison** (same data, effective batch 32, lr 1e-5): best checkpoint step 664
+  dev 11.55% repaired, test 25.41% repaired — LoRA is better on dev and test (recipe comparison).
+- **vs Qwen clean:** unguarded Qwen is better (26.46% vs 32.13%); repaired Whisper is better
+  (20.12% vs 26.46%, Δ −6.35 pp, 95% CI [−8.35, −4.28], permutation p < 0.001).
+- **Test caveats:** 83.7% DRAMA/FILM/NEWS, no podcast/YouTube; references are single-romanizer
+  silver, not human gold. Dev is 80.6% one speaker and used only for checkpoint selection.
+- Macro WER: primary 130.97% (dominated by 14 degenerate clips; median 20.51%), repaired 31.16%.
 
-## Training data
+## 2. Qwen3-ASR-1.7B — cleaned-data full fine-tune
 
-`Azizkhan22/roman-urdu-cs-asr` contains 10.21 h of Pakistani Urdu–English code-switched
-speech (4,596 clips, 1,649 speakers) with human-checked Roman-Urdu transcripts. The audio
-comes from UrduSpeech (156 h, CC-BY-4.0); the Roman transcripts and corrections are the
-dataset author's work.
+| Field | Value |
+|---|---|
+| HF repo | `akhtargharsheen/roman-urdu-asr-qwen3-1.7b` (gated manual) |
+| Base model | `Qwen/Qwen3-ASR-1.7B` (Apache-2.0), revision `7278e1e70fe206f11671096ffdd38061171dd6e5` |
+| Fine-tuning | Full FT, 1 epoch, 332 steps (effective batch 64), lr 2e-5 linear, warmup 2%, bf16, gradient checkpointing, max 28 s |
+| Selected checkpoint | Step 200 (best dev WER legacy 12.65% / norm-v1.0 12.45%; also best on 121 overlap-clean, 12.17%) |
+| Training data | 21,226 rows / 56.84 h (same as Whisper) |
+| Artifacts | HF weights (3.8 GB), llama.cpp GGUFs F16 (3.3 GB) / Q8_0 (1.8 GB) / Q4_K_M (1.1 GB) + `mmproj-qwen-clean-f16.gguf` (613 MB) |
 
-## Evaluation
+### Evaluation (same clean benchmark)
 
-Held-out validation split: 130 clips from 5 unseen English-heavy speakers.
-WER is spelling-normalized (lower-case, punctuation removed).
+| Test set | Clips | Speakers | WER | 95% CI | CER | Pure Latin | Macro WER | Degenerate clips |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| US-CS clean test (silver references) | 587 | 269 | **26.46%** | [23.88%, 29.63%] | 13.79% | 99.83% | 36.38% | 0 |
+| Azizkhan clean dev (dev only) | 124 | 5 | **12.37%** | [8.77%, 32.20%] | 6.80% | 100% | 22.03% | 0 |
 
-| Checkpoint | Validation WER | CER | Latin-script ratio |
-|---|---:|---:|---:|
-| Step 100 | 14.90% | — | 99.85% |
-| **Step 200 (best)** | **12.20%** | **6.69%** | **99.84%** |
-| Step 288 | 16.14% | — | 99.85% |
+- `no_repeat_ngram_size=4` changes 0/587 test and 0/124 dev hypotheses; no repetition guard is
+  active for this model. Timing: 10.4× median real-time (A100, batch 8, includes audio loading;
+  family-internal only).
+- Domain breakdown (test): pure Urdu 30.43% (55 clips), code-switched 25.27% (467), English-heavy
+  31.93% (65). Category breakdown in `CLEAN_BENCHMARK.md`.
+- Improves over the old Azizkhan-only Qwen (28.04%) by 1.58 pp (95% CI [−2.76, −0.26], permutation
+  p = 0.0067, Holm p = 0.0268); beats the strongest independent baseline (Vishal faster-whisper,
+  32.80%) by 6.33 pp (Holm p = 0.0005).
+- Old Azizkhan-only checkpoint on the clean 124-clip dev under norm-v1.0 scores 12.75%; the earlier
+  12.13% figure was on the old 130-clip val with the legacy normalizer and is superseded.
 
-The released adapter is the **step-200 checkpoint** (lowest validation WER). The step-288
-checkpoint was worse, which is why checkpoint selection matters.
+## 3. Intended use and out-of-scope
 
-Dataset authors' reference: 14.9% test WER / 12.0% validation WER with Whisper
-large-v3-turbo LoRA.
+- **Intended:** transcribing Pakistani Urdu–English code-switched speech into Roman Urdu (Latin
+  script), including Hex dictation via GGUF.
+- **Not intended:** translation, Urdu-script output, medical/legal/safety-critical decisions,
+  surveillance, or commercial use of our fine-tuned delta while the license conflict is unresolved.
 
-## Usage
+## 4. Limitations
 
-```python
-import torch
-from peft import PeftModel
-from transformers import WhisperForConditionalGeneration, WhisperProcessor
+- Silver-reference evaluation only; no human-verified test set or IAA; test category skew; no
+  podcast/YouTube; dev has 5 speakers.
+- Broadcast/YouTube Pakistani speech domain; read speech, noisy telephony, other accents, and long
+  (>28 s) audio are not validated (chunk long audio).
+- Occasional repetition loops on short noisy clips (Whisper more than Qwen); use the repair/guard.
+- Roman Urdu has no standard orthography; WER is sensitive to legitimate spelling variants.
+- Residual training-label noise: single-romanizer silver US-CS labels; 236 redundant exact US-CS
+  train rows and 753 rows sharing a 13-gram with another train row; contraction normalization
+  ambiguity (`its`, `were`, `ill`, `id`); `norm-v1.0` maps verb `do` to `2` (0.0 pp WER delta here).
+- 20 test clips in 10 groups share identical reference text; flagged, not dropped in this run.
 
-base = "openai/whisper-large-v3-turbo"
-processor = WhisperProcessor.from_pretrained(base, language="ur", task="transcribe")
-processor.tokenizer.set_prefix_tokens(language="ur", task="transcribe")
+## 5. Licensing and provenance
 
-model = WhisperForConditionalGeneration.from_pretrained(base, torch_dtype=torch.float16)
-model = PeftModel.from_pretrained(model, "path/to/adapter")
-model.eval()
-```
+- Base licenses preserved: Qwen3-ASR-1.7B Apache-2.0; Whisper large-v3-turbo MIT.
+- **Additional condition:** our fine-tuned delta is released for non-commercial research/evaluation
+  only (gated repos, `USE_POLICY.md`), because the UrduSpeech HF card says CC-BY-4.0 while the same
+  authors' newer Mozilla Data Collective listing says CC-BY-NC-4.0 with no-redistribution
+  (unresolved). Not legal advice.
+- Data provenance: Azizkhan22/roman-urdu-cs-asr (HF rev `bf56492c...`, CC-BY-4.0 per card; audio
+  derived from UrduSpeech); ASLP-lab/UrduSpeech US-CS (downloaded from Hugging Face, rev
+  `16dd380c...`, HF card CC-BY-4.0); silver labels from `zaltahir/qwen3.5-0.8b-urdu-romanizer`
+  (Apache-2.0) fine-tuned on Azizkhan pairs. No Common Voice data used.
+- Attribution and provenance files are included in both HF repos (`NOTICE`, `DATA_PROVENANCE.md`).
 
-See [`src/transcribe.py`](../src/transcribe.py) for a complete CLI with long-audio
-chunking.
+## 6. Reproducibility
 
-## Limitations
-
-- Roman Urdu has no standard spelling; `hai`, `he`, `hy` are all valid.
-- English loanwords and names are the weakest area.
-- The training data is mostly broadcast/read speech; fast, noisy, or phone-call speech
-  is harder.
-- The model was trained on clips ≤30 s; use VAD-based chunking for long audio.
-- Not a translator: it transcribes Urdu speech, it does not translate to English.
-
-## Ethical considerations
-
-- Do not use the model to transcribe people without consent.
-- Evaluation on accented, conversational, and low-resource speech is limited.
-- The base model and dataset carry their own licenses and provenance; review them before
-  commercial deployment.
-
-## Citation
-
-```bibtex
-@article{haq2026urduSpeech,
-  title   = {UrduSpeech: A 156-Hour Urdu Speech Corpus with 12-Dimension Paralinguistic Annotations},
-  author  = {Haq, I. and Zhu, Y. and Hu, K. and He, L. and Xie, L.},
-  journal = {arXiv preprint arXiv:2605.17846},
-  year    = {2026}
-}
-```
-
-## License
-
-Adapter weights: Apache-2.0. Base model: MIT. Training data: CC-BY-4.0.
+Manifests and SHA-256 hashes, training hyperparameters, checkpoint-selection protocol, scoring
+scripts, bootstrap/permutation seeds, and all baseline settings are documented in
+[`CLEAN_BENCHMARK.md`](CLEAN_BENCHMARK.md).

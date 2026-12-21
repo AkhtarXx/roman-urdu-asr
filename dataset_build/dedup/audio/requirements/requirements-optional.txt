@@ -1,0 +1,20 @@
+# WP-AUDIO optional dependencies. Install only what the runtime needs.
+# None of these are required for the fallback path (numpy + ffmpeg).
+
+# Faster in-process decoding and optional resampling (falls back to ffmpeg pipe if absent)
+soundfile>=0.12
+scipy>=1.10
+
+# Optional analysis/QC only; audio_dedup.py does NOT import librosa
+librosa>=0.10
+
+# Embeddings: SpeechBrain ECAPA-TDNN (preferred) or pyannote (gated model)
+# On Colab, torch/torchaudio are usually preinstalled; do not blindly upgrade them.
+torch>=2.0
+torchaudio>=2.0
+speechbrain>=1.0
+huggingface_hub>=0.20
+
+# Optional alternative embedding backend (gated model on Hugging Face; needs
+# accepted conditions + token at ~/.cache/huggingface/token). Uncomment to use.
+# pyannote.audio>=3.1

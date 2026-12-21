@@ -1,0 +1,765 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/romanurdu-asr/test-manifest-schema-v1.0.json",
+  "title": "Pakistani Roman-Urdu ASR Test Manifest Row (WP-TEST v1.0)",
+  "description": "Per-clip schema for the frozen human-verifiable test manifest. One JSON object per JSONL line. split is always test. Global label tiers are G/S/H/P; a test row may be H (human-verified) or S (consensus-only blocked fallback, never called human-verified). reviewer_id_hash is HMAC-SHA256(salt, reviewer_id) and never contains raw identity. row_sha256 is SHA-256 of canonical JSON (UTF-8, sorted keys, no whitespace) of the row without row_sha256.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "clip_id",
+    "split",
+    "source_dataset",
+    "source_revision",
+    "source_file",
+    "source_split",
+    "source_license",
+    "license_attribution",
+    "original_transcript",
+    "original_script",
+    "source_urdu_transcript",
+    "consensus_transcript",
+    "romanized_transcript",
+    "normalized_transcript",
+    "normalizer_version",
+    "label_tier",
+    "human_verified",
+    "review_status",
+    "reviewer_id_hash",
+    "second_reviewer_id_hash",
+    "adjudicator_id_hash",
+    "review_time_sec",
+    "reviewed_at_utc",
+    "listened_full",
+    "iaa_subset",
+    "iaa_pair_id",
+    "iaa_normalized_wer",
+    "iaa_exact_match",
+    "adjudication_changed",
+    "domain",
+    "english_ratio",
+    "number_flags",
+    "flags",
+    "qc_flags",
+    "duration_sec",
+    "duration_band",
+    "sample_rate",
+    "channels",
+    "bit_depth",
+    "audio_format",
+    "audio_path",
+    "audio_sha256",
+    "audio_fingerprint",
+    "audio_fingerprint_algo",
+    "speaker_id",
+    "original_speaker_id",
+    "speaker_component_id",
+    "content_component_id",
+    "split_component_id",
+    "audio_component_id",
+    "romanization_models",
+    "consensus_method",
+    "consensus_candidate_count",
+    "asr_models",
+    "confidence",
+    "confidence_features",
+    "pool_role",
+    "sampling_cell",
+    "test_speaker_clip_count",
+    "test_speaker_hours_share",
+    "row_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "test-manifest-v1.0",
+      "description": "Manifest schema version."
+    },
+    "clip_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.:-]{2,95}$",
+      "description": "Stable unique test clip ID; sort key for the frozen manifest."
+    },
+    "split": {
+      "const": "test",
+      "description": "Always test."
+    },
+    "source_dataset": {
+      "enum": [
+        "azizkhan",
+        "urdu_speech_us_cs",
+        "urdu_speech_us_std",
+        "urdu_speech_us_engpk",
+        "fleurs_ur_pk"
+      ],
+      "description": "Canonical source ID; align with WP-LIC source registry."
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1,
+      "description": "HF commit/revision or immutable source snapshot ID."
+    },
+    "source_file": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Original source file/URI within the source dataset."
+    },
+    "source_split": {
+      "enum": ["train", "validation", "dev", "test", "other"],
+      "description": "Original split label in the source. Azizkhan must be train; FLEURS must be non-test (see allOf)."
+    },
+    "source_license": {
+      "const": "CC-BY-4.0",
+      "description": "All current test sources are CC-BY-4.0. Any change requires schema/source-gate revision."
+    },
+    "license_attribution": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Attribution string required by the source license; references ATTRIBUTION.md."
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional source dataset URL; never contains tokens or signed query strings."
+    },
+    "retrieved_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional source access timestamp (UTC ISO-8601)."
+    },
+    "original_transcript": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Original source transcript before romanization/human correction; preserve source script."
+    },
+    "original_script": {
+      "enum": ["urdu_arabic", "roman_urdu_latin", "english_latin", "mixed"],
+      "description": "Script/orthography of original_transcript."
+    },
+    "source_urdu_transcript": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Urdu-script source transcript when available (e.g., US-Std, FLEURS); null when the source has no Urdu-script transcript. Shown read-only in the review kit."
+    },
+    "consensus_transcript": {
+      "type": "string",
+      "minLength": 1,
+      "description": "WP-VER consensus prefill shown to the human reviewer before edits."
+    },
+    "romanized_transcript": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Final released Roman-Urdu transcript: human-final for H, consensus snapshot for S fallback."
+    },
+    "normalized_transcript": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Evaluation-normalized transcript produced by the pinned WP-SPEC normalizer from romanized_transcript."
+    },
+    "normalizer_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Pinned WP-SPEC normalizer version used to compute normalized_transcript."
+    },
+    "label_tier": {
+      "enum": ["H", "S"],
+      "description": "H = human-verified test label; S = consensus-only blocked fallback. G and P are forbidden in the test manifest."
+    },
+    "human_verified": {
+      "type": "boolean",
+      "description": "True only after a qualified human listened to the audio and saved an explicit accept decision. Must agree with label_tier and review_status."
+    },
+    "review_status": {
+      "enum": [
+        "single_human_verified",
+        "double_human_adjudicated",
+        "consensus_only_blocked"
+      ],
+      "description": "single_human_verified: one human primary review; double_human_adjudicated: two independent reviews plus adjudication; consensus_only_blocked: no human review (S fallback)."
+    },
+    "reviewer_id_hash": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "HMAC-SHA256(salt, reviewer_id) for the primary reviewer; null only for consensus_only_blocked. Never raw identity."
+    },
+    "reviewer_hash_scheme": {
+      "const": "hmac-sha256-salted-v1",
+      "description": "Optional hash-scheme marker; salt is held outside the repo."
+    },
+    "second_reviewer_id_hash": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Hashed second reviewer for double_human_adjudicated; null otherwise."
+    },
+    "adjudicator_id_hash": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Hashed adjudicator for double_human_adjudicated; null otherwise."
+    },
+    "review_time_sec": {
+      "type": ["number", "null"],
+      "minimum": 1,
+      "maximum": 600,
+      "description": "Active human review time for this clip; target 45-90 s, hard clips may exceed 90 s. Null for consensus_only_blocked."
+    },
+    "reviewed_at_utc": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "UTC time the primary reviewer saved the final decision; null for consensus_only_blocked."
+    },
+    "listened_full": {
+      "type": "boolean",
+      "description": "True only when >=95% of 250 ms audio bins were played at 0.75-1.25x and a play event occurred. Must be true for H."
+    },
+    "iaa_subset": {
+      "type": "boolean",
+      "description": "True only for the pre-registered 60-clip double-reviewed IAA subset."
+    },
+    "iaa_pair_id": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "IAA pair identifier for iaa_subset rows; null otherwise."
+    },
+    "iaa_normalized_wer": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Pre-adjudication symmetric normalized WER between the two independent human labels on IAA clips; null otherwise. WER can exceed 1."
+    },
+    "iaa_exact_match": {
+      "type": ["boolean", "null"],
+      "description": "Pre-adjudication normalized exact match between the two independent human labels on IAA clips; null otherwise."
+    },
+    "adjudication_changed": {
+      "type": ["boolean", "null"],
+      "description": "For double_human_adjudicated: true if adjudicated gold differs from at least one pre-adjudication label; null for single/consensus."
+    },
+    "domain": {
+      "enum": [
+        "code_switched",
+        "pure_urdu",
+        "english_heavy_or_pakistani_english"
+      ],
+      "description": "Final mutually exclusive test stratum: 50% code_switched, 30% pure_urdu, 20% english_heavy_or_pakistani_english at target 360."
+    },
+    "english_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "English-tagged word tokens / all word tokens in normalized_transcript; digits and punctuation excluded, WP-SPEC loanword whitelist not tagged English. Strata: pure <0.05, CS [0.05,0.50), English-heavy/PE >=0.50."
+    },
+    "number_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1},
+      "description": "Numeric tokens/values flagged for human verification (ASCII digits or number words as normalized). Must agree with flags.numbers_present."
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "low_agreement",
+        "low_agreement_spans",
+        "english_islands",
+        "english_islands_reviewed",
+        "numbers_present",
+        "numbers_reviewed",
+        "code_switched",
+        "domain_confirmed",
+        "source_urdu_mismatch",
+        "needs_adjudication",
+        "audio_issue",
+        "reviewer_notes"
+      ],
+      "properties": {
+        "low_agreement": {
+          "type": "boolean",
+          "description": "True iff low_agreement_spans is non-empty."
+        },
+        "low_agreement_spans": {
+          "type": "array",
+          "description": "Candidate/ASR disagreement spans shown highlighted in the review kit; indices are 0-based token positions in consensus_transcript with token_end exclusive.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "span_id",
+              "token_start",
+              "token_end",
+              "text",
+              "agreement",
+              "candidate_alternatives",
+              "reviewer_resolved"
+            ],
+            "properties": {
+              "span_id": {"type": "string", "minLength": 1},
+              "token_start": {"type": "integer", "minimum": 0},
+              "token_end": {"type": "integer", "minimum": 1},
+              "text": {"type": "string", "minLength": 1},
+              "agreement": {"type": "number", "minimum": 0, "maximum": 1},
+              "candidate_alternatives": {
+                "type": "array",
+                "items": {"type": "string", "minLength": 1}
+              },
+              "reviewer_resolved": {
+                "type": "boolean",
+                "description": "True after the reviewer confirms/edits/replaces the span. Must be true for every span on H rows."
+              }
+            }
+          }
+        },
+        "english_islands": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "description": "English islands/tokens confirmed by the reviewer (after loanword whitelist). Empty for pure_urdu; non-empty for code_switched."
+        },
+        "english_islands_reviewed": {
+          "type": "boolean",
+          "description": "Reviewer confirmed English-island spelling/orthography. Must be true for H."
+        },
+        "numbers_present": {
+          "type": "boolean",
+          "description": "Must equal (len(number_flags) > 0)."
+        },
+        "numbers_reviewed": {
+          "type": "boolean",
+          "description": "Reviewer confirmed numeric values/rendering. Must be true for H."
+        },
+        "code_switched": {
+          "type": "boolean",
+          "description": "True iff domain == code_switched; false for pure_urdu and english_heavy_or_pakistani_english."
+        },
+        "domain_confirmed": {
+          "type": "boolean",
+          "description": "Reviewer confirmed/corrected the domain. Must be true for H."
+        },
+        "source_urdu_mismatch": {
+          "type": "boolean",
+          "description": "True if the source transcript conflicts with what was heard; requires reviewer note and adjudication consideration."
+        },
+        "needs_adjudication": {
+          "type": "boolean",
+          "description": "Unresolved escalation; must be false for H."
+        },
+        "audio_issue": {
+          "type": "boolean",
+          "description": "True if audio is unusable; must be false for H (reject instead)."
+        },
+        "reviewer_notes": {
+          "type": "string",
+          "description": "Free-text reviewer notes; no raw reviewer identity or secrets."
+        }
+      }
+    },
+    "qc_flags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "ok",
+          "silence_trimmed",
+          "low_volume",
+          "noisy",
+          "clipped",
+          "multi_speaker",
+          "overlap",
+          "music",
+          "truncated",
+          "other"
+        ]
+      },
+      "description": "Audio/QC flags; 'ok' when no issue. H rows may not carry 'truncated'."
+    },
+    "duration_sec": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 25.0,
+      "description": "Trimmed clip duration in seconds (2.0-25.0 inclusive; stricter than release-wide 28 s cap). Round to 3 decimals before hashing."
+    },
+    "duration_band": {
+      "enum": ["short_2_8", "medium_8_15", "long_15_25"],
+      "description": "Must match duration_sec: <8 short, [8,15) medium, >=15 long."
+    },
+    "sample_rate": {"const": 16000},
+    "channels": {"const": 1},
+    "bit_depth": {"const": 16},
+    "audio_format": {"const": "flac"},
+    "audio_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative release path to the FLAC file (e.g., audio/test/<source>/<clip_id>.flac). No absolute paths or '..'."
+    },
+    "audio_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of the actual FLAC bytes; verified on Colab before freeze."
+    },
+    "audio_fingerprint": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Chromaprint fingerprint or deterministic audio-fingerprint ID from WP-AUDIO/WP-SPLIT; not raw audio."
+    },
+    "audio_fingerprint_algo": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Fingerprint algorithm/version, e.g., chromaprint-v1 or embedding-cluster-id."
+    },
+    "speaker_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+:[A-Za-z0-9_.-]+$",
+      "description": "Stable source-namespaced speaker ID (e.g., us_cs:SPEAKER_005)."
+    },
+    "original_speaker_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Speaker ID as found in the source corpus before namespacing/linking."
+    },
+    "speaker_component_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Global union-find speaker component from WP-SPLIT; used for >=120 speakers, <=5 clips/speaker, and cross-split exclusion."
+    },
+    "content_component_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Content/dedup component (exact text, 13-word shingles, phonetic near-duplicates). Must be unique within accepted test."
+    },
+    "split_component_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "WP-SPLIT union-find component assigned to the held-out test side; must not appear in train/dev."
+    },
+    "audio_component_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Audio near-duplicate/Chromaprint/embedding component from WP-SPLIT; must not appear in train/dev."
+    },
+    "romanization_models": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1},
+      "description": "Model IDs that produced the 4-5 romanization candidates (at least 3 distinct model families overall); include revision tags."
+    },
+    "consensus_method": {
+      "type": "string",
+      "minLength": 1,
+      "description": "WP-VER consensus method/version used to build consensus_transcript."
+    },
+    "consensus_candidate_count": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 5,
+      "description": "Number of romanization candidates used (K=4-5)."
+    },
+    "asr_models": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1},
+      "description": "At least two ASR systems used for cross-check; include revision tags."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "WP-VER consensus confidence (not human confidence, not accuracy)."
+    },
+    "confidence_features": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "candidate_agreement_mean",
+        "candidate_agreement_min",
+        "backtransliteration_similarity",
+        "asr_support",
+        "flag_count",
+        "low_agreement_span_count"
+      ],
+      "properties": {
+        "candidate_agreement_mean": {"type": "number", "minimum": 0, "maximum": 1},
+        "candidate_agreement_min": {"type": "number", "minimum": 0, "maximum": 1},
+        "backtransliteration_similarity": {"type": "number", "minimum": 0, "maximum": 1},
+        "asr_support": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Fraction of ASR systems supporting the consensus (or WP-VER-defined normalized support)."
+        },
+        "flag_count": {"type": "integer", "minimum": 0},
+        "low_agreement_span_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "pool_role": {
+      "enum": ["active", "reserve"],
+      "description": "Whether the accepted clip came from the active 720 pool or the 120 reserve."
+    },
+    "sampling_cell": {
+      "type": "string",
+      "pattern": "^(code_switched|pure_urdu|english_heavy_or_pakistani_english)\\|[a-z0-9_]+$",
+      "description": "domain|source_dataset cell used for quota sampling; must match domain and source_dataset."
+    },
+    "test_speaker_clip_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Denormalized count of accepted test clips for this speaker_component_id; must be <=5."
+    },
+    "test_speaker_hours_share": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.05,
+      "description": "Speaker's share of total accepted test hours; must be <=0.05 (no speaker >5% of test hours)."
+    },
+    "review_kit_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional review kit version used for the human review (e.g., review-kit-v1.0)."
+    },
+    "row_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of canonical JSON (UTF-8, sorted keys, no whitespace) of this row without row_sha256."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"human_verified": {"const": true}},
+        "required": ["human_verified"]
+      },
+      "then": {
+        "properties": {
+          "label_tier": {"const": "H"},
+          "review_status": {
+            "enum": ["single_human_verified", "double_human_adjudicated"]
+          },
+          "reviewer_id_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "review_time_sec": {"type": "number", "minimum": 1, "maximum": 600},
+          "reviewed_at_utc": {"type": "string", "format": "date-time"},
+          "listened_full": {"const": true},
+          "flags": {
+            "properties": {
+              "needs_adjudication": {"const": false},
+              "domain_confirmed": {"const": true},
+              "english_islands_reviewed": {"const": true},
+              "numbers_reviewed": {"const": true},
+              "audio_issue": {"const": false},
+              "low_agreement_spans": {
+                "items": {
+                  "properties": {"reviewer_resolved": {"const": true}}
+                }
+              }
+            }
+          },
+          "qc_flags": {
+            "not": {"contains": {"const": "truncated"}}
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "label_tier": {"const": "S"},
+          "review_status": {"const": "consensus_only_blocked"},
+          "reviewer_id_hash": {"type": "null"},
+          "second_reviewer_id_hash": {"type": "null"},
+          "adjudicator_id_hash": {"type": "null"},
+          "review_time_sec": {"type": "null"},
+          "reviewed_at_utc": {"type": "null"},
+          "listened_full": {"const": false},
+          "iaa_subset": {"const": false},
+          "iaa_pair_id": {"type": "null"},
+          "iaa_normalized_wer": {"type": "null"},
+          "iaa_exact_match": {"type": "null"},
+          "adjudication_changed": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"review_status": {"const": "single_human_verified"}},
+        "required": ["review_status"]
+      },
+      "then": {
+        "properties": {
+          "second_reviewer_id_hash": {"type": "null"},
+          "adjudicator_id_hash": {"type": "null"},
+          "iaa_subset": {"const": false},
+          "iaa_pair_id": {"type": "null"},
+          "iaa_normalized_wer": {"type": "null"},
+          "iaa_exact_match": {"type": "null"},
+          "adjudication_changed": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"review_status": {"const": "double_human_adjudicated"}},
+        "required": ["review_status"]
+      },
+      "then": {
+        "properties": {
+          "second_reviewer_id_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "adjudicator_id_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "adjudication_changed": {"type": "boolean"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"iaa_subset": {"const": true}},
+        "required": ["iaa_subset"]
+      },
+      "then": {
+        "properties": {
+          "review_status": {"const": "double_human_adjudicated"},
+          "second_reviewer_id_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "adjudicator_id_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "iaa_pair_id": {"type": "string", "minLength": 1},
+          "iaa_normalized_wer": {"type": "number", "minimum": 0},
+          "iaa_exact_match": {"type": "boolean"},
+          "adjudication_changed": {"type": "boolean"}
+        }
+      },
+      "else": {
+        "properties": {
+          "iaa_pair_id": {"type": "null"},
+          "iaa_normalized_wer": {"type": "null"},
+          "iaa_exact_match": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"domain": {"const": "pure_urdu"}},
+        "required": ["domain"]
+      },
+      "then": {
+        "properties": {
+          "english_ratio": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 0.05
+          },
+          "flags": {
+            "properties": {
+              "code_switched": {"const": false},
+              "english_islands": {"type": "array", "maxItems": 0}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"domain": {"const": "code_switched"}},
+        "required": ["domain"]
+      },
+      "then": {
+        "properties": {
+          "english_ratio": {
+            "type": "number",
+            "minimum": 0.05,
+            "exclusiveMaximum": 0.5
+          },
+          "flags": {
+            "properties": {
+              "code_switched": {"const": true},
+              "english_islands": {"type": "array", "minItems": 1}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"domain": {"const": "english_heavy_or_pakistani_english"}},
+        "required": ["domain"]
+      },
+      "then": {
+        "properties": {
+          "english_ratio": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1
+          },
+          "flags": {
+            "properties": {
+              "code_switched": {"const": false}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"flags": {"properties": {"low_agreement": {"const": true}}, "required": ["low_agreement"]}},
+        "required": ["flags"]
+      },
+      "then": {
+        "properties": {
+          "flags": {
+            "properties": {
+              "low_agreement_spans": {"type": "array", "minItems": 1}
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "flags": {
+            "properties": {
+              "low_agreement_spans": {"type": "array", "maxItems": 0}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"duration_sec": {"type": "number", "exclusiveMaximum": 8}},
+        "required": ["duration_sec"]
+      },
+      "then": {
+        "properties": {"duration_band": {"const": "short_2_8"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"duration_sec": {"type": "number", "minimum": 8, "exclusiveMaximum": 15}},
+        "required": ["duration_sec"]
+      },
+      "then": {
+        "properties": {"duration_band": {"const": "medium_8_15"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"duration_sec": {"type": "number", "minimum": 15}},
+        "required": ["duration_sec"]
+      },
+      "then": {
+        "properties": {"duration_band": {"const": "long_15_25"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"source_dataset": {"const": "azizkhan"}},
+        "required": ["source_dataset"]
+      },
+      "then": {
+        "properties": {"source_split": {"const": "train"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"source_dataset": {"const": "fleurs_ur_pk"}},
+        "required": ["source_dataset"]
+      },
+      "then": {
+        "properties": {"source_split": {"enum": ["train", "validation", "dev"]}}
+      }
+    }
+  ]
+}

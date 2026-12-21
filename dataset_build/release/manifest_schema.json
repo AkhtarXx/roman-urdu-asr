@@ -1,0 +1,776 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pakistani-roman-urdu-asr:manifest-schema:1.0.0",
+  "title": "Pakistani Roman-Urdu ASR v1.0 - per-clip release manifest record",
+  "description": "Exact JSON Schema (draft 2020-12) for one per-clip record in the release manifests (manifests/clips.<split>.jsonl) and WebDataset .json members of pakistani-roman-urdu-asr v1.x. One JSON object per record; all 39 properties are required. Parquet shards contain the same 39 columns plus a trailing transport-only `audio` column (struct<bytes: binary, path: string|null>) that is NOT part of manifest records and must be dropped before validating a Parquet row against this schema. Upstream WP-SPLIT values are canonicalized to release vocabulary by release_build.py (mapping table in release/plan.md section 4.9); `clip_id`, `speaker_id`, `content_component_id` and `split` mapping are the join keys across WP-AUDIO / WP-SPLIT / WP-TEST. Cross-record invariants that JSON Schema cannot express are listed in `x-manifest-level-invariants` and enforced by the WP-INT release validator.",
+  "version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "release_version",
+    "clip_id",
+    "source_dataset",
+    "source_revision",
+    "source_file",
+    "source_license",
+    "source_split",
+    "license_attribution",
+    "original_transcript",
+    "original_script",
+    "romanized_transcript",
+    "normalized_transcript",
+    "domain",
+    "english_ratio",
+    "number_flags",
+    "qc_flags",
+    "label_tier",
+    "human_verified",
+    "reviewer_id",
+    "romanization_models",
+    "confidence",
+    "confidence_features",
+    "audio_sha256",
+    "pcm_sha256",
+    "audio_fingerprint",
+    "duration_sec",
+    "sample_rate",
+    "channels",
+    "bits_per_sample",
+    "audio_format",
+    "audio_encoding",
+    "speaker_id",
+    "original_speaker_id",
+    "content_component_id",
+    "split",
+    "parquet_shard",
+    "wds_shard",
+    "wds_key"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "description": "Version of this manifest schema. Bumped (minor/major) whenever this file changes."
+    },
+    "release_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Dataset release version without the leading 'v'; equals the Hugging Face tag (tag v1.0.0 -> release_version 1.0.0)."
+    },
+    "clip_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{2,95}$",
+      "description": "Stable upstream clip identifier carried verbatim through WP-SPLIT (never renamed at packaging), e.g. 'us_cs:SPEAKER_0001_COMEDY_SHOW_000012'. Join key for WP-AUDIO dedup pairs, WP-SPLIT leakage report and WP-TEST test manifest. Must start with '<source_prefix>_' or '<source_prefix>:' where source_prefix is azizkhan | us_cs | us_std | us_engpk | fleurs | common_voice (enforced by R10-R15)."
+    },
+    "source_dataset": {
+      "enum": [
+        "Azizkhan22/roman-urdu-cs-asr",
+        "UrduSpeech/US-CS",
+        "UrduSpeech/US-Std",
+        "UrduSpeech/US-EngPk",
+        "google/fleurs_ur_pk",
+        "mozilla/common_voice_ur"
+      ],
+      "description": "Canonical release source-corpus ID (the key used in WP-LIC source_registry.json). Upstream aliases are canonicalized by release_build.py (plan.md section 4.9): 'UrduSpeech US-CS' / 'urdu_speech_us_cs' / 'urduspeech_us_cs' -> 'UrduSpeech/US-CS'; 'ASLP-lab/UrduSpeech' + subset -> 'UrduSpeech/<subset>'; 'fleurs_ur_pk' / 'google/fleurs' -> 'google/fleurs_ur_pk'; 'azizkhan' -> 'Azizkhan22/roman-urdu-cs-asr'. No unlicensed corpora (csalt-voice, shunyalabs), no IndicVoices core, no model-generated audio."
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "description": "Exact source revision ingested: Hugging Face commit SHA (40 hex) when the source is an HF repo, otherwise the upstream release tag/version string recorded in the WP-LIC registry."
+    },
+    "source_file": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?!/)(?!.*\\.\\.)[\\x21-\\x7E](?:[\\x20-\\x7E]*[\\x21-\\x7E])?$",
+      "description": "POSIX-style path of the original source audio file relative to the source corpus root (no leading slash, no '..')."
+    },
+    "source_license": {
+      "enum": ["CC-BY-4.0", "CC0-1.0"],
+      "description": "SPDX license identifier of the source corpus (audio + original transcript). Must match the source_dataset mapping."
+    },
+    "source_split": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "description": "Original split label in the source corpus as ingested (e.g. train, validation, test, dev, official_test, unknown). Provenance only; the release split is the `split` field. FLEURS 'test' is always the locked external test."
+    },
+    "license_attribution": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1000,
+      "description": "Exact per-clip attribution string for this clip's source, copied from the WP-LIC ATTRIBUTION.md template for that canonical source_dataset (author/copyright, license, link, indication of changes)."
+    },
+    "original_transcript": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Source transcript exactly as ingested (may be Urdu/Arabic script, Roman Urdu for Azizkhan, or mixed). May contain non-ASCII characters; preserved for provenance."
+    },
+    "original_script": {
+      "enum": ["arabic", "roman", "mixed"],
+      "description": "Dominant script of original_transcript: 'arabic' = Urdu script (may contain minor Latin islands), 'roman' = Latin/Roman Urdu, 'mixed' = substantial Latin-script content inside an Arabic-script transcript."
+    },
+    "romanized_transcript": {
+      "$ref": "#/$defs/ascii_text",
+      "description": "Final released Roman-Urdu label (post romanization/consensus/repair or human label), cleaned to WP-SPEC text conventions: printable ASCII only, single spaces, no leading/trailing whitespace. This is the primary training label."
+    },
+    "normalized_transcript": {
+      "$ref": "#/$defs/ascii_text",
+      "description": "Output of the official WP-SPEC evaluation normalizer applied to romanized_transcript. Used for WER scoring and dedup; equals romanized_transcript when no evaluation-time normalization applies."
+    },
+    "domain": {
+      "enum": ["code_switched", "pure_urdu", "pakistani_english"],
+      "description": "Release content domain, canonicalized from WP-SPLIT domain: 'cs' -> 'code_switched' (Urdu-matrix with English islands, 0.10 <= english_ratio < 0.45); 'pure_urdu' -> 'pure_urdu' (english_ratio < 0.10); 'english_heavy' -> 'pakistani_english' (English-matrix / English-heavy speech, english_ratio >= 0.45, including valid US-EngPk Pakistani English when included)."
+    },
+    "english_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Fraction of English tokens in normalized_transcript (English-tagged word tokens / all word tokens, WP-SPEC definition; digits and punctuation excluded)."
+    },
+    "number_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 9,
+      "items": {
+        "enum": [
+          "ascii_digits",
+          "spelled_number",
+          "year_like",
+          "currency_like",
+          "percent_like",
+          "phone_like",
+          "decimal_like",
+          "time_like",
+          "ordinal_like"
+        ]
+      },
+      "description": "Informational flags about number-like tokens in normalized_transcript (empty array if none)."
+    },
+    "qc_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 16,
+      "items": {
+        "enum": [
+          "chunked_from_long",
+          "silence_trimmed",
+          "resampled",
+          "downmixed_mono",
+          "gain_normalized",
+          "low_snr_warn",
+          "short_clip_lt_1s",
+          "long_clip_gt_27s",
+          "fingerprint_missing",
+          "speaker_unknown",
+          "source_label_repaired",
+          "human_audit_sample",
+          "human_audit_passed",
+          "fleurs_locked_test",
+          "azizkhan_original_val"
+        ]
+      },
+      "description": "Informational QC/processing flags recorded for this accepted clip (empty array if none). Rejection reasons never appear here because rejected clips are not in the release."
+    },
+    "label_tier": {
+      "enum": ["G", "S", "H"],
+      "description": "Label tier per BLUEPRINT: G = human-origin Roman label (Azizkhan, audited sample, not double-annotated); S = consensus-verified silver label (>=3 model families + verification + calibration); H = human-verified test label (a bilingual human listened and approved this clip via the WP-TEST protocol). Tier P (pseudo-labels) is NOT permitted in release manifests."
+    },
+    "human_verified": {
+      "type": "boolean",
+      "description": "True iff a human listened to the clip and approved the released label under the WP-TEST protocol (tier H). False for G and S, including audited S clips (their audit is recorded via reviewer_id + qc_flags)."
+    },
+    "reviewer_id": {
+      "type": ["string", "null"],
+      "pattern": "^rev_[0-9a-f]{12}$",
+      "description": "Salted-hash pseudonym of the human reviewer: 'rev_' + first 12 hex chars of HMAC-SHA256(secret_salt, reviewer_id) (same hash family as WP-TEST reviewer_id_hash; truncation taken from the hex digest). The salt is NOT published. Required (non-null) when human_verified is true; may be non-null for audited S clips; null otherwise."
+    },
+    "romanization_models": {
+      "type": "array",
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/romanization_model" },
+      "description": "Model/algorithm records used to produce or verify the released label. Empty for tier G (human-origin label). For tier S: at least 3 entries with role='candidate' from at least 3 distinct model_family values, plus optional consensus_medoid / llm_judge_repair / backtransliteration / asr_crosscheck entries."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Release confidence score in [0,1]. Tier S: calibrated probability that the released label is correct (mapped from calibrated_probability; calibration_version in confidence_features). Tier G: source-audit reliability estimate for the Azizkhan human labels (constant per audit wave). Tier H: 1.0 by convention (human-verified reference label; see human_verified)."
+    },
+    "confidence_features": {
+      "$ref": "#/$defs/confidence_features",
+      "description": "Fixed-schema verification/calibration features behind `confidence`. All 12 keys are always present; keys that do not apply are null."
+    },
+    "audio_sha256": {
+      "$ref": "#/$defs/sha256_hex",
+      "description": "SHA-256 of the exact released FLAC byte stream (file bytes as embedded in Parquet audio.bytes and as the WDS .flac member). Encoder-dependent; frozen at release build time."
+    },
+    "pcm_sha256": {
+      "$ref": "#/$defs/sha256_hex",
+      "description": "SHA-256 of the decoded canonical PCM byte stream: 16 kHz, mono, signed 16-bit little-endian samples (hashlib.sha256(pcm_le_bytes).hexdigest()). Encoder-independent audio identity used for exact-duplicate checks; not used to derive clip_id."
+    },
+    "audio_fingerprint": {
+      "type": ["string", "null"],
+      "pattern": "^chromaprint:v1:[A-Za-z0-9_-]{16,2048}$",
+      "description": "Chromaprint fingerprint: 'chromaprint:v1:' + unpadded base64url of the raw fingerprint bytes (fpcalc -raw). Null only when the clip is too short for Chromaprint (<2.0 s) or fingerprinting failed, in which case qc_flags includes 'fingerprint_missing'."
+    },
+    "duration_sec": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 28.0,
+      "description": "Clip duration in seconds = total_samples / 16000 (float64). Hard cap 28.0 s (Whisper limit)."
+    },
+    "sample_rate": {
+      "const": 16000,
+      "description": "Audio sample rate in Hz. Always 16000."
+    },
+    "channels": {
+      "const": 1,
+      "description": "Audio channels. Always 1 (mono)."
+    },
+    "bits_per_sample": {
+      "const": 16,
+      "description": "PCM bit depth. Always 16 (FLAC PCM_16)."
+    },
+    "audio_format": {
+      "const": "flac",
+      "description": "Container/codec of the released audio bytes. Always 'flac'."
+    },
+    "audio_encoding": {
+      "const": "pcm_s16le",
+      "description": "Decoded sample encoding. Always signed 16-bit little-endian PCM."
+    },
+    "speaker_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*:[A-Za-z0-9][A-Za-z0-9_./-]{0,79}$",
+      "description": "Release speaker pseudonym copied verbatim from WP-SPLIT canonical speaker_id: '<source_prefix>:<member>' where member is NFKC-normalized, casefolded, whitespace -> '_' and may contain '/' (e.g. 'us_cs:comedy_show/speaker_0001', 'fleurs:speaker_0042'). All clips of one speaker_id lie in exactly one split."
+    },
+    "original_speaker_id": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Raw speaker identifier from the source corpus (e.g. 'SPEAKER_005', 'COMEDY_SHOW/SPEAKER_0001', hashed client id). Null only if the source exposed no speaker metadata (then qc_flags includes 'speaker_unknown')."
+    },
+    "content_component_id": {
+      "type": "string",
+      "pattern": "^cc_[0-9a-f]{24}$",
+      "description": "Union-find content/speaker/audio component ID from WP-SPLIT: 'cc_' + first 24 hex chars of sha256('\\n'.join(sorted(member_clip_ids))) (WP-SPLIT make_component_id). Every clip in a component lies in exactly one split."
+    },
+    "split": {
+      "enum": ["train", "dev", "test", "external_test"],
+      "description": "Release split. Mapping from WP-SPLIT frozen splits: train -> train, dev -> dev, test_pool -> test (the frozen ~360-clip / 1.5-2.5 h human-verifiable test pool; tier H when human-verified, otherwise consensus-only tier S fallback), external_fleurs_test -> external_test (locked FLEURS ur_pk official test, eval-only benchmark, excluded from core 140 h totals and never for training)."
+    },
+    "parquet_shard": {
+      "type": "string",
+      "pattern": "^data/parquet/(train|dev|test|external_test)-[0-9]{5}-of-[0-9]{5}\\.parquet$",
+      "description": "Repo-relative path of the Parquet shard containing this record (shard split token must equal `split`)."
+    },
+    "wds_shard": {
+      "type": "string",
+      "pattern": "^data/wds/(train|dev|test|external_test)-[0-9]{5}-of-[0-9]{5}\\.tar$",
+      "description": "Repo-relative path of the WebDataset tar shard containing this record (shard split token must equal `split`)."
+    },
+    "wds_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{2,95}$",
+      "description": "Sample key inside the WebDataset tar. MUST equal clip_id; tar members are '{wds_key}.flac', '{wds_key}.json', '{wds_key}.txt'."
+    }
+  },
+  "$defs": {
+    "sha256_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "ascii_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "^(?!.*  )[\\x21-\\x7E](?:[\\x20-\\x7E]*[\\x21-\\x7E])?$",
+      "description": "Printable ASCII (0x21-0x7E, single internal spaces 0x20), no leading/trailing whitespace, no double spaces, no non-Latin script."
+    },
+    "romanization_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "model_id",
+        "model_family",
+        "model_revision",
+        "prompt_id",
+        "prompt_sha256",
+        "temperature",
+        "seed",
+        "output_sha256"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "candidate",
+            "consensus_medoid",
+            "llm_judge_repair",
+            "backtransliteration",
+            "asr_crosscheck"
+          ],
+          "description": "Role of this model/algorithm in the verification pipeline."
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Model or algorithm identifier (e.g. 'qwen3.5-0.8b-romanizer-lora', 'consensus-align-v1')."
+        },
+        "model_family": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Coarse model family used for diversity counting (e.g. qwen, gemma, llama, mistral, algorithmic)."
+        },
+        "model_revision": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Model revision/checkpoint identifier, or null for algorithms."
+        },
+        "prompt_id": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Prompt template ID from WP-ROM prompts.md, or null if not applicable."
+        },
+        "prompt_sha256": {
+          "anyOf": [
+            { "$ref": "#/$defs/sha256_hex" },
+            { "type": "null" }
+          ],
+          "description": "SHA-256 of the exact prompt template bytes, or null."
+        },
+        "temperature": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Sampling temperature (0.0 for deterministic candidates), or null."
+        },
+        "seed": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Sampling seed if used, else null."
+        },
+        "output_sha256": {
+          "anyOf": [
+            { "$ref": "#/$defs/sha256_hex" },
+            { "type": "null" }
+          ],
+          "description": "SHA-256 of this model's raw output for the clip (UTF-8 bytes), or null if no single output exists (e.g. consensus_medoid)."
+        }
+      }
+    },
+    "confidence_features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calibration_version",
+        "n_candidates",
+        "n_model_families",
+        "agreement_score",
+        "medoid_similarity",
+        "backtransliteration_similarity",
+        "asr_crosscheck_agreement",
+        "length_ratio",
+        "judge_repair_spans",
+        "n_verifier_flags",
+        "calibrated_probability",
+        "calibration_bucket"
+      ],
+      "properties": {
+        "calibration_version": {
+          "type": ["string", "null"],
+          "pattern": "^cal-[A-Za-z0-9._-]+$",
+          "description": "Calibration/threshold version from WP-VER (e.g. 'cal-v1.0'). Null for tier G/H rows that were not calibrated."
+        },
+        "n_candidates": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "description": "Number of romanization candidate outputs compared (0 for tier G; >=3 for tier S)."
+        },
+        "n_model_families": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "description": "Number of distinct model families among candidates (0 for tier G; >=3 for tier S)."
+        },
+        "agreement_score": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Normalized agreement across candidates (e.g. mean normalized alignment similarity to the medoid)."
+        },
+        "medoid_similarity": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Mean similarity of candidates to the selected medoid."
+        },
+        "backtransliteration_similarity": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Similarity between back-transliterated consensus text and the source Urdu-script transcript."
+        },
+        "asr_crosscheck_agreement": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Agreement of the 2-system ASR cross-check with the released label."
+        },
+        "length_ratio": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Length ratio of romanized text vs source transcript (WP-VER definition)."
+        },
+        "judge_repair_spans": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Number of flagged spans repaired by the targeted LLM judge (0 if none)."
+        },
+        "n_verifier_flags": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Number of verification flags raised before acceptance (0 if none)."
+        },
+        "calibrated_probability": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Raw calibrated correctness probability from WP-VER before any tier-specific mapping to `confidence`."
+        },
+        "calibration_bucket": {
+          "type": ["string", "null"],
+          "pattern": "^[01]\\.[0-9]{2}-[01]\\.[0-9]{2}$",
+          "description": "Calibration bucket label, e.g. '0.90-0.95', or null."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "R1: Tier H requires human_verified=true, a hashed reviewer_id and split=test.",
+      "if": {
+        "properties": { "label_tier": { "const": "H" } },
+        "required": ["label_tier"]
+      },
+      "then": {
+        "properties": {
+          "human_verified": { "const": true },
+          "reviewer_id": { "type": "string" },
+          "split": { "const": "test" }
+        }
+      }
+    },
+    {
+      "$comment": "R2: human_verified=true only for tier H, with reviewer_id.",
+      "if": {
+        "properties": { "human_verified": { "const": true } },
+        "required": ["human_verified"]
+      },
+      "then": {
+        "properties": {
+          "label_tier": { "const": "H" },
+          "reviewer_id": { "type": "string" }
+        }
+      }
+    },
+    {
+      "$comment": "R3: Tier G is Azizkhan human-origin only, never human_verified, no romanization models.",
+      "if": {
+        "properties": { "label_tier": { "const": "G" } },
+        "required": ["label_tier"]
+      },
+      "then": {
+        "properties": {
+          "human_verified": { "const": false },
+          "source_dataset": { "const": "Azizkhan22/roman-urdu-cs-asr" },
+          "romanization_models": { "maxItems": 0 },
+          "confidence_features": {
+            "properties": {
+              "n_candidates": { "const": 0 },
+              "n_model_families": { "const": 0 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "R4: Tier S requires >=3 candidate models and >=3 model families; never human_verified.",
+      "if": {
+        "properties": { "label_tier": { "const": "S" } },
+        "required": ["label_tier"]
+      },
+      "then": {
+        "properties": {
+          "human_verified": { "const": false },
+          "romanization_models": {
+            "contains": {
+              "properties": { "role": { "const": "candidate" } },
+              "required": ["role"]
+            },
+            "minContains": 3
+          },
+          "confidence_features": {
+            "properties": {
+              "n_candidates": { "minimum": 3 },
+              "n_model_families": { "minimum": 3 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "R5: Every Azizkhan clip is tier G.",
+      "if": {
+        "properties": { "source_dataset": { "const": "Azizkhan22/roman-urdu-cs-asr" } },
+        "required": ["source_dataset"]
+      },
+      "then": {
+        "properties": { "label_tier": { "const": "G" } }
+      }
+    },
+    {
+      "$comment": "R6: Common Voice is CC0.",
+      "if": {
+        "properties": { "source_dataset": { "const": "mozilla/common_voice_ur" } },
+        "required": ["source_dataset"]
+      },
+      "then": {
+        "properties": { "source_license": { "const": "CC0-1.0" } }
+      }
+    },
+    {
+      "$comment": "R7: All other approved sources are CC-BY-4.0.",
+      "if": {
+        "properties": {
+          "source_dataset": {
+            "enum": [
+              "Azizkhan22/roman-urdu-cs-asr",
+              "UrduSpeech/US-CS",
+              "UrduSpeech/US-Std",
+              "UrduSpeech/US-EngPk",
+              "google/fleurs_ur_pk"
+            ]
+          }
+        },
+        "required": ["source_dataset"]
+      },
+      "then": {
+        "properties": { "source_license": { "const": "CC-BY-4.0" } }
+      }
+    },
+    {
+      "$comment": "R8: FLEURS official test is locked as external_test.",
+      "if": {
+        "properties": {
+          "source_dataset": { "const": "google/fleurs_ur_pk" },
+          "source_split": { "const": "test" }
+        },
+        "required": ["source_dataset", "source_split"]
+      },
+      "then": {
+        "properties": { "split": { "const": "external_test" } }
+      }
+    },
+    {
+      "$comment": "R9: external_test contains only locked FLEURS official test, tier S, not human_verified.",
+      "if": {
+        "properties": { "split": { "const": "external_test" } },
+        "required": ["split"]
+      },
+      "then": {
+        "properties": {
+          "source_dataset": { "const": "google/fleurs_ur_pk" },
+          "source_split": { "const": "test" },
+          "label_tier": { "const": "S" },
+          "human_verified": { "const": false }
+        }
+      }
+    },
+    {
+      "$comment": "R10-R15: clip_id must begin with the source prefix + '_' or ':'.",
+      "if": {
+        "properties": { "source_dataset": { "const": "Azizkhan22/roman-urdu-cs-asr" } },
+        "required": ["source_dataset"]
+      },
+      "then": { "properties": { "clip_id": { "pattern": "^azizkhan[_:]" } } }
+    },
+    {
+      "if": {
+        "properties": { "source_dataset": { "const": "UrduSpeech/US-CS" } },
+        "required": ["source_dataset"]
+      },
+      "then": { "properties": { "clip_id": { "pattern": "^us_cs[_:]" } } }
+    },
+    {
+      "if": {
+        "properties": { "source_dataset": { "const": "UrduSpeech/US-Std" } },
+        "required": ["source_dataset"]
+      },
+      "then": { "properties": { "clip_id": { "pattern": "^us_std[_:]" } } }
+    },
+    {
+      "if": {
+        "properties": { "source_dataset": { "const": "UrduSpeech/US-EngPk" } },
+        "required": ["source_dataset"]
+      },
+      "then": { "properties": { "clip_id": { "pattern": "^us_engpk[_:]" } } }
+    },
+    {
+      "if": {
+        "properties": { "source_dataset": { "const": "google/fleurs_ur_pk" } },
+        "required": ["source_dataset"]
+      },
+      "then": { "properties": { "clip_id": { "pattern": "^fleurs[_:]" } } }
+    },
+    {
+      "if": {
+        "properties": { "source_dataset": { "const": "mozilla/common_voice_ur" } },
+        "required": ["source_dataset"]
+      },
+      "then": { "properties": { "clip_id": { "pattern": "^common_voice[_:]" } } }
+    }
+  ],
+  "x-manifest-level-invariants": [
+    "INV-01: clip_id is unique across all split manifests (train, dev, test, external_test) and equals the frozen clip_id carried through WP-SPLIT / WP-TEST (no renaming at packaging).",
+    "INV-02: clip_id starts with '<source_prefix>_' or '<source_prefix>:' with source_prefix mapped from source_dataset (azizkhan, us_cs, us_std, us_engpk, fleurs, common_voice); enforced in-schema by R10-R15.",
+    "INV-03: pcm_sha256 is unique and audio_sha256 is unique across all manifests (exact-duplicate audio must be deduplicated before release).",
+    "INV-04: The speaker_id namespace prefix equals the clip_id source prefix. original_speaker_id is non-null unless qc_flags contains 'speaker_unknown'.",
+    "INV-05: Each speaker_id maps to exactly one split and each content_component_id maps to exactly one split (zero speaker/content leakage across splits).",
+    "INV-06: wds_key == clip_id for every record.",
+    "INV-07: manifests/clips.<split>.jsonl contains exactly the records whose `split` equals <split>, sorted by clip_id (bytewise ascending), one compact JSON object per line (separators=(',',':'), ensure_ascii=False, keys in schema order), UTF-8, LF line endings, trailing LF, no blank lines; every line validates against this schema. Release split membership is a pure re-projection of the frozen WP-SPLIT files: train.jsonl -> train, dev.jsonl -> dev, test_pool.jsonl -> test, external_fleurs_test.jsonl -> external_test.",
+    "INV-08: Parquet: every manifest record appears exactly once across data/parquet/*.parquet, in the shard named by parquet_shard, with identical metadata values and all columns in schema order followed by the transport-only `audio` column. Rows within a shard are sorted by clip_id; all rows in a shard have split equal to the shard's split token.",
+    "INV-09: Shard assignment is deterministic and balanced: for a split with n clips sorted by clip_id and target T (Parquet T=1000, WDS T=2500), total = ceil(n / T), q = n // total, r = n % total; shard i (0-based) holds the next (q+1 if i < r else q) clips in sorted order. Shard totals are identical across a split. File names are data/parquet/<split>-<idx:05d>-of-<total:05d>.parquet and data/wds/<split>-<idx:05d>-of-<total:05d>.tar with idx contiguous 0..total-1.",
+    "INV-10: WDS tar: deterministic ustar headers (mtime=0, uid=0, gid=0, uname='', gname='', mode=0644). For each clip in sorted clip_id order the members are '{clip_id}.flac' (exact FLAC bytes), '{clip_id}.json' (identical bytes to the JSONL manifest line) and '{clip_id}.txt' (normalized_transcript + '\\n').",
+    "INV-11: audio_sha256 equals SHA-256 of the FLAC bytes embedded in Parquet audio.bytes and of the WDS .flac member. pcm_sha256 equals SHA-256 of the decoded 16-bit little-endian mono PCM bytes. FLAC STREAMINFO declares 16000 Hz, 1 channel, 16 bits, and total_samples == round(duration_sec * 16000) (validator tolerance 1e-6 s); STREAMINFO MD5 equals MD5 of the PCM bytes.",
+    "INV-12: duration_sec <= 28.0 for every record; sample_rate == 16000; channels == 1; bits_per_sample == 16; audio_format == 'flac'; audio_encoding == 'pcm_s16le'.",
+    "INV-13: For tier S rows, the role='candidate' entries of romanization_models span at least 3 distinct model_family values (count is enforced by JSON Schema; distinctness by the validator).",
+    "INV-14: normalized_transcript equals WP-SPEC normalize_eval(romanized_transcript); both are printable ASCII with single spaces and contain no Arabic-script codepoints. The normalizer version is recorded in splits/split_manifest.json.",
+    "INV-15: Two split hashes are consistent. (a) split_freeze_sha256 = WP-SPLIT freeze_hash from the verbatim upstream file splits/split_freeze.sha256 (format romanurdu-split-freeze-v1): recomputing sha256(FREEZE_FORMAT + '\\n' + config_sha256 + '\\n' + manifest_sha256 + '\\n' + audio_pairs_sha256 + '\\n' + speaker_map_sha256 + '\\n' + sorted '<filehash>  <name>\\n' lines) from that file reproduces freeze_hash, and it equals split_manifest.json.split_freeze_sha256, CHANGELOG.md and the release record. (b) split_assignments_sha256 = sha256('split_freeze:v1\\n' + sorted 'clip_id\\tsplit\\tcontent_component_id\\n' lines over splits/split_assignments.parquet) equals split_manifest.json.split_assignments_sha256 and is recomputable from the JSONL manifests; the (clip_id, split, content_component_id) triples of split_assignments.parquet equal those derived from the manifests.",
+    "INV-16: Core statistics (hours, clips, speakers, components) count only split in {train, dev, test}; external_test clips are reported separately and never counted in core totals.",
+    "INV-17: checksums/SHA256SUMS and checksums/file_sizes.json list every file in the repository outside checksums/ exactly once, sorted by path, with matching size and SHA-256; no file exists in the repository that is absent from file_sizes.json (except checksums/SHA256SUMS and checksums/file_sizes.json themselves)."
+  ],
+  "examples": [
+    {
+      "schema_version": "1.0.0",
+      "release_version": "1.0.0",
+      "clip_id": "us_cs:SPEAKER_0001_COMEDY_SHOW_000012",
+      "source_dataset": "UrduSpeech/US-CS",
+      "source_revision": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "source_file": "US-CS/train/SPEAKER_0001/clip_000012.wav",
+      "source_license": "CC-BY-4.0",
+      "source_split": "train",
+      "license_attribution": "UrduSpeech US-CS (CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/); Roman-Urdu annotations (c) 2026 Pakistani Roman-Urdu ASR authors (CC-BY-4.0). Changes: resampled, silence-trimmed, romanized.",
+      "original_transcript": "مجھے یہ کام کل تک کرنا ہے",
+      "original_script": "arabic",
+      "romanized_transcript": "mujhe ye kaam kal tak karna hai",
+      "normalized_transcript": "mujhe ye kaam kal tak karna hai",
+      "domain": "pure_urdu",
+      "english_ratio": 0.0,
+      "number_flags": [],
+      "qc_flags": ["resampled", "silence_trimmed", "human_audit_sample", "human_audit_passed"],
+      "label_tier": "S",
+      "human_verified": false,
+      "reviewer_id": "rev_9c1e4b7a2f05",
+      "romanization_models": [
+        {
+          "role": "candidate",
+          "model_id": "qwen3.5-0.8b-romanizer-lora",
+          "model_family": "qwen",
+          "model_revision": "merged-v1",
+          "prompt_id": "rom-v1-strict",
+          "prompt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "temperature": 0.0,
+          "seed": 0,
+          "output_sha256": "2111111111111111111111111111111111111111111111111111111111111111"
+        },
+        {
+          "role": "candidate",
+          "model_id": "gemma3-12b-it",
+          "model_family": "gemma",
+          "model_revision": "rev-2026-11",
+          "prompt_id": "rom-v1-strict",
+          "prompt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "temperature": 0.0,
+          "seed": 0,
+          "output_sha256": "3111111111111111111111111111111111111111111111111111111111111111"
+        },
+        {
+          "role": "candidate",
+          "model_id": "llama3.1-8b-instruct",
+          "model_family": "llama",
+          "model_revision": "rev-2026-11",
+          "prompt_id": "rom-v1-strict",
+          "prompt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "temperature": 0.0,
+          "seed": 0,
+          "output_sha256": "4111111111111111111111111111111111111111111111111111111111111111"
+        },
+        {
+          "role": "candidate",
+          "model_id": "mistral-nemo-12b-instruct",
+          "model_family": "mistral",
+          "model_revision": "rev-2026-11",
+          "prompt_id": "rom-v1-strict",
+          "prompt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "temperature": 0.0,
+          "seed": 0,
+          "output_sha256": "5111111111111111111111111111111111111111111111111111111111111111"
+        },
+        {
+          "role": "consensus_medoid",
+          "model_id": "consensus-align-v1",
+          "model_family": "algorithmic",
+          "model_revision": "v1.0",
+          "prompt_id": null,
+          "prompt_sha256": null,
+          "temperature": null,
+          "seed": null,
+          "output_sha256": "6111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "confidence": 0.93,
+      "confidence_features": {
+        "calibration_version": "cal-v1.0",
+        "n_candidates": 4,
+        "n_model_families": 4,
+        "agreement_score": 0.91,
+        "medoid_similarity": 0.94,
+        "backtransliteration_similarity": 0.88,
+        "asr_crosscheck_agreement": 0.9,
+        "length_ratio": 1.08,
+        "judge_repair_spans": 0,
+        "n_verifier_flags": 0,
+        "calibrated_probability": 0.93,
+        "calibration_bucket": "0.90-0.95"
+      },
+      "audio_sha256": "b7e1c2d3f4a5968778695a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d",
+      "pcm_sha256": "3f9a2c1b7d4e0a119d0c4e7a2b6f8135c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5",
+      "audio_fingerprint": "chromaprint:v1:AAAAAAECAwQFBgcICQoLDA0ODxAREhM",
+      "duration_sec": 4.72,
+      "sample_rate": 16000,
+      "channels": 1,
+      "bits_per_sample": 16,
+      "audio_format": "flac",
+      "audio_encoding": "pcm_s16le",
+      "speaker_id": "us_cs:speaker_0001",
+      "original_speaker_id": "SPEAKER_0001",
+      "content_component_id": "cc_5a17c0e9b2d4f83a1c6e0b97",
+      "split": "train",
+      "parquet_shard": "data/parquet/train-00042-of-00077.parquet",
+      "wds_shard": "data/wds/train-00011-of-00031.tar",
+      "wds_key": "us_cs:SPEAKER_0001_COMEDY_SHOW_000012"
+    }
+  ]
+}

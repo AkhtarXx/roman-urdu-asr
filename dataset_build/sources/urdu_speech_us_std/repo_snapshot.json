@@ -1,0 +1,230 @@
+{
+  "snapshot_date": "2026-12-20",
+  "how_measured": "Metadata-only inspection of the live Hugging Face repo via the HF tree API (file names + byte sizes) and the 21 *_final_transcription.jsonl files, plus 64-byte HTTP Range reads of four WAV headers. No audio was downloaded. Durations are measured = (file_size - 44) / 176400 B/s (44.1 kHz stereo 16-bit PCM); the parser measures duration from the real WAV header, which agrees to <0.01 s. The parser logic was replayed on this metadata + the real transcripts to produce expected_after_hard_gates.",
+  "repo": {
+    "dataset": "ASLP-lab/UrduSpeech",
+    "url": "https://huggingface.co/datasets/ASLP-lab/UrduSpeech",
+    "revision": "16dd380cfd9049a3db7f06a98e878086916bf833",
+    "last_modified": "2026-06-04T12:43:17.000Z",
+    "license": "CC-BY-4.0",
+    "paper": "arXiv:2605.17846",
+    "subset": "corpus/US-Std",
+    "readme_claimed_hours_us_std": 59.2,
+    "readme_claimed_segments_all_subsets": 71792
+  },
+  "structure": {
+    "splits": [
+      "short",
+      "long"
+    ],
+    "categories": [
+      "comedy_show",
+      "drama",
+      "film",
+      "food",
+      "interview",
+      "news",
+      "podcast",
+      "poetry",
+      "proses",
+      "roadside_interview",
+      "vlogs",
+      "youtube_review"
+    ],
+    "group_layout": [
+      "audio/",
+      "{category}_final_transcription.jsonl",
+      "{category}_paralinguistic.jsonl"
+    ],
+    "groups_total": 24,
+    "groups_with_transcript": 21,
+    "groups_without_transcript": [
+      "short/interview",
+      "short/news",
+      "short/proses"
+    ],
+    "transcript_jsonl_fields": [
+      "Speaker_id",
+      "Audio_category",
+      "Audio_Clip",
+      "audio_id",
+      "Duration_seconds",
+      "Word_count",
+      "Character_count",
+      "Transcription",
+      "Confidence_score",
+      "Audio_format",
+      "Accuracy_level"
+    ],
+    "audio_format": {
+      "container": "WAV (RIFF/WAVE)",
+      "codec": "PCM (fmt tag 1)",
+      "sample_rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "byte_rate": 176400
+    },
+    "filename_regex": "^(SPEAKER_\\d{4})_([A-Z_]+)_(\\d{6})\\.wav$",
+    "filename_token_to_folder": "token == folder.upper(); all 36,251 files match; extension always lowercase .wav",
+    "excluded_paths": [
+      "benchmark/ (separate 9 h manually corrected US-benchmark; not part of US-Std ingest)"
+    ]
+  },
+  "measured": {
+    "audio_files_total": 36251,
+    "audio_bytes_total": 36272097436,
+    "audio_hours_total_measured": 57.115,
+    "audio_files_short": 31584,
+    "audio_hours_short": 30.798,
+    "audio_files_long": 4667,
+    "audio_hours_long": 26.318,
+    "measured_gt_28s_clips": 1217,
+    "measured_gt_28s_hours": 11.514,
+    "measured_gt_30s_clips": 1112,
+    "max_clip_duration_s": 35.0,
+    "transcript_files": 21,
+    "transcript_rows": 32588,
+    "bad_json_lines": 0,
+    "unique_clip_keys": 31690,
+    "duplicate_rows": 898,
+    "duplicate_clips": 898,
+    "duplicate_clips_text_conflict": 702,
+    "cross_split_duplicate_basenames": [
+      "SPEAKER_0004_ROADSIDE_INTERVIEW_000223.wav",
+      "SPEAKER_0033_ROADSIDE_INTERVIEW_001049.wav"
+    ],
+    "clips_missing_audio": 826,
+    "audio_files_without_transcript": 5387,
+    "audio_hours_without_transcript": 5.075,
+    "audio_files_with_transcript_row": 30864,
+    "clips_with_audio": 30864,
+    "hours_clips_with_audio": 52.04,
+    "reported_le_28s_but_measured_gt_28s": 76,
+    "reported_gt_28s_but_measured_le_28s": 3,
+    "foreign_script_clips_any_reason": 66,
+    "nonlexical_only_clips": 23
+  },
+  "expected_after_hard_gates": {
+    "accepted_clips": 29566,
+    "accepted_hours": 40.41,
+    "speakers_accepted": 3250,
+    "by_split": {
+      "long": {
+        "clips": 3439,
+        "hours": 14.763,
+        "speakers": 1277
+      },
+      "short": {
+        "clips": 26127,
+        "hours": 25.647,
+        "speakers": 2858
+      }
+    },
+    "by_category": {
+      "comedy_show": {
+        "clips": 5307,
+        "hours": 6.323,
+        "speakers": 269
+      },
+      "drama": {
+        "clips": 10769,
+        "hours": 12.735,
+        "speakers": 1441
+      },
+      "film": {
+        "clips": 3965,
+        "hours": 4.501,
+        "speakers": 498
+      },
+      "food": {
+        "clips": 812,
+        "hours": 1.208,
+        "speakers": 65
+      },
+      "interview": {
+        "clips": 412,
+        "hours": 1.768,
+        "speakers": 131
+      },
+      "news": {
+        "clips": 353,
+        "hours": 1.764,
+        "speakers": 145
+      },
+      "podcast": {
+        "clips": 999,
+        "hours": 1.266,
+        "speakers": 40
+      },
+      "poetry": {
+        "clips": 3085,
+        "hours": 5.792,
+        "speakers": 154
+      },
+      "proses": {
+        "clips": 193,
+        "hours": 0.923,
+        "speakers": 23
+      },
+      "roadside_interview": {
+        "clips": 1998,
+        "hours": 2.404,
+        "speakers": 238
+      },
+      "vlogs": {
+        "clips": 1342,
+        "hours": 1.288,
+        "speakers": 185
+      },
+      "youtube_review": {
+        "clips": 331,
+        "hours": 0.437,
+        "speakers": 61
+      }
+    },
+    "rejects_by_reason": {
+      "over_max_duration": 1217,
+      "missing_audio": 826,
+      "non_urdu_script_contamination": 56,
+      "nonlexical_only": 23,
+      "cross_split_duplicate": 2
+    },
+    "rejects_by_reason_any": {
+      "over_max_duration": 1217,
+      "missing_audio": 826,
+      "non_urdu_script_contamination": 66,
+      "nonlexical_only": 23,
+      "cross_split_duplicate": 2
+    },
+    "soft_flags_accepted": {
+      "reported_duration_mismatch": 3631,
+      "dup_source_rows": 893,
+      "dup_text_conflict": 697,
+      "single_word": 524,
+      "accuracy_not_high": 342,
+      "low_confidence": 342,
+      "latin_tokens": 256,
+      "has_digits": 137,
+      "non_nfc_fixed": 77,
+      "very_short": 48,
+      "newline_collapsed": 7,
+      "inline_nonlexical_tags": 5,
+      "urdu_indic_digits": 4
+    },
+    "soft_flag_hours_accepted": {
+      "reported_duration_mismatch": 5.541,
+      "dup_source_rows": 0.897,
+      "dup_text_conflict": 0.76,
+      "single_word": 0.311,
+      "accuracy_not_high": 0.477,
+      "low_confidence": 0.477,
+      "latin_tokens": 0.416,
+      "has_digits": 0.472,
+      "non_nfc_fixed": 0.174,
+      "very_short": 0.007,
+      "newline_collapsed": 0.025,
+      "inline_nonlexical_tags": 0.011,
+      "urdu_indic_digits": 0.008
+    }
+  }
+}

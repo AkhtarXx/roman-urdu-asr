@@ -1,0 +1,180 @@
+
+Skip to content
+All Datasets
+Compensated Datasets
+API
+Contribute Datasets
+Pricing
+Sign up
+Sign in
+Sign up
+English
+EN
+Loading datasets…
+Privacy Policy
+Terms
+Cookies
+Pricing
+FAQs
+Participation Guidelines
+Responsible Disclosure
+News and Documentation
+Data and Model Competitions
+[email protected]
+Privacy Policy
+Terms
+Cookies
+Pricing
+FAQs
+Participation Guidelines
+Responsible Disclosure
+News and Documentation
+Data and Model Competitions
+[email protected]
+Mozilla Data Collective is a mission-locked British company, incubated by 
+Mozilla Foundation
+, and backed by the not-for-profit 
+Mozilla.org
+Loading dataset…
+UrduSpeech | Mozilla Data Collective
+UrduSpeech
+Share
+License:
+CC-BY-NC-4.0
+Steward:
+Audio Speech Language Processing lab(ASLP NPU)
+Dataset ID:
+cmvl58msc01v807o52scz27un
+Task
+: 
+NLP
+Release Date
+: 
+10/23/2026
+Format
+: 
+.wav, .jsonl
+Size
+: 
+71.87 GB
+Request Access
+Download Sample
+Request Different License
+Files
+Latest Version
+urduspeech-b51b03bb.tar.gz
+71.87 GB
+Point of Contact
+Lei Xie
+[email protected]
+Datasheet
+Compliance
+Coming soon
+Description
+UrduSpeech is a large-scale, high-fidelity Urdu speech corpus comprising 156 hours of audio annotated with comprehensive 12-dimensional paralinguistic metadata. The corpus addresses the critical under-resourcing of Urdu in speech technology. To ensure standardized linguistic modeling, all dataset transcriptions are strictly normalized to the standard Right-to-Left (RTL) Urdu script, encompassing the complete standard alphabet:
+ا ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ں و ہ ھ ء ی ے
+Specifics
+Licensing
+Creative Commons Attribution Non Commercial 4.0 International (CC-BY-NC-4.0)
+https://spdx.org/licenses/CC-BY-NC-4.0.html
+Considerations
+Restrictions/Special Constraints
+By downloading or accessing the UrduSpeech dataset, users must agree to the following strict usage restrictions:
+Non-Commercial Research Only:
+ The dataset is released strictly for non-commercial research and academic purposes under the Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) license. Commercial deployment, monetization, or integration into paid products is strictly prohibited.
+Prohibition of Malicious Use:
+ The audio data and its derivatives must not be used for unauthorized voice cloning, deepfake generation, spoofing, harassment, deception, or any illegal activities.
+No Unauthorized Redistribution:
+ Users may not host, re-publish, or redistribute the raw dataset or its subsets to third parties without explicit prior acceptance and written permission from the dataset authors.
+Data Provenance, Privacy, and Takedown Policy:
+ All audio data is derived from openly available data and archival logs, and no personal identifiers or speaker identities are disclosed in the corpus. Users must not attempt to deanonymize or re-identify speakers. If a speaker requests it, their respective audio data will be promptly removed from the repository. Additionally, to prevent copyright infringement, no individual audio clip exceeds 35 seconds, and users must not attempt to stitch or reconstruct the original source broadcasts to bypass this limitation.
+Ethical Compliance:
+ Users must respect the data subjects and local cultural norms; the dataset is intentionally curated to be non-political and non-religious, and downstream models should not use this data to generate harmful or sensitive content.
+Forbidden Usage
+Speaker Deanonymization:
+ You agree not to attempt to determine, track, or expose the real-world identities of any individuals whose voices appear in this dataset, as all personal identifiers have been intentionally removed.
+Voice Cloning and Impersonation:
+ Any attempt to explicitly clone the voices, generate deepfakes, or train models designed to imitate the specific speakers present in this dataset is strictly forbidden.
+Commercial Exploitation:
+ It is forbidden to use this dataset, its paralinguistic metadata, or any derivative models trained directly upon it for commercial products, monetization, or paid services, in strict accordance with the CC BY-NC 4.0 license.
+Malicious and Deceptive Applications:
+ It is forbidden to use this dataset to train systems for malicious purposes, including but not limited to biometric spoofing, generating hate speech, deception, harassment, or unlawful activities.
+Source Reconstruction:
+ You agree not to stitch, concatenate, or reverse-engineer the audio segments to reconstruct the original continuous broadcasts, as the maximum clip duration of 35 seconds is specifically enforced to prevent copyright infringement.
+Processes
+Ethical Review
+The data collection and evaluation protocols for UrduSpeech adhere to established academic ethical standards and privacy frameworks:
+Informed Consent for Human Evaluators: For the human quality assessment and benchmark annotation experiments, all native-speaker evaluators participated in a controlled environment under written informed consent. Participants were fully briefed on the nature and scope of the research, the intended downstream applications, and how their evaluations would be reported. Work sessions adhered to ITU-T P.800 protocols, featuring isolated listening environments and mandatory rest breaks to prevent listener fatigue.
+Public Repository Provenance and Privacy Protection: Audio data was gathered exclusively from public repositories (YouTube and archival Pakistan Television logs). Processing is conducted under the legal basis of Legitimate Interest (Art. 6 GDPR) for non-commercial academic research to advance speech AI infrastructure for under-resourced languages. To enforce strict data minimization, all personal identifiers and metadata linked to real-world identities were stripped, residual noise and isolated-speaker clips were discarded, and speakers were assigned anonymized unique IDs across diarized clusters. Because individual notification of the 2,329 verified speakers requires a disproportionate effort, the dataset's public documentation serves as a transparency notice under the GDPR Article 14(5)(b) exception. Additionally, automated extraction methods respected domain-level technical opt-outs such as `robots.txt` where applicable.
+Content Filtering and Sensitive Data Safeguards: The dataset curation pipeline specifically filtered for non-political and non-religious content to prevent the capture or processing of sensitive personal beliefs, adhering strictly to local cultural norms.
+Copyright Compliance and Minimization: To prevent potential copyright infringement and avoid reconstructing long-form media, utterance extraction enforced an upper duration boundary of 35 seconds per clip.
+Right to Object and Takedown Framework: In line with data governance guidelines, a transparent takedown mechanism is maintained: any original speaker or copyright holder requesting the withdrawal of their voice data will have their respective audio segments promptly purged from the repository.
+Intended Use
+This dataset is intended for non-commercial research and development of Automatic Speech Recognition (ASR) and Text-to-Speech (TTS) systems for the Urdu language. It serves as a foundational resource for training and evaluating speech models on complex linguistic phenomena, specifically targeting Right-to-Left (RTL) Perso-Arabic script constraints and pervasive Urdu-English code-switching. Furthermore, the inclusion of comprehensive 12-dimensional paralinguistic metadata allows researchers to utilize the corpus for specialized downstream speech AI applications, including speech emotion recognition, deepfake detection, speaker verification, and fine-grained acoustic analysis across diverse regional dialects and accents.
+Metadata
+1. Licensing, Legal Basis & Usage Terms
+This dataset comprises two distinct legal components:
+1.1 Metadata & Annotations (CC BY-NC 4.0)
+All text transcriptions, paralinguistic labels, and accompanying metadata produced by the authors are released under the 
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+ license. You are permitted to share and adapt these materials for non-commercial purposes, provided appropriate attribution is given.
+1.2 Spoken Audio Files (Restricted Research Access)
+The underlying 
+.wav
+ speech files are sourced from publicly available, official Pakistani television channel broadcasts hosted on YouTube. The dataset creators claim no copyright or intellectual property over these original broadcasts. Audio distribution is conducted strictly under the 
+Fair Dealing exception of Pakistan's Copyright Ordinance, 1962 (Section 57(1)(a))
+, which permits the use of copyrighted material solely for non-commercial "research or private study."
+Statutory Basis for Fair Dealing:
+Pakistan Copyright Ordinance, 1962 (Act No. XXXIV of 1962), Chapter XII: Infringement of Copyright, Section 57(1)(a)(i)
+ explicitly states:
+"57. Certain acts not to be infringement of copyright. (1) The following acts shall not constitute an infringement of copyright, namely: (a) a fair dealing with a literary, dramatic, musical or artistic work for the purpose of— (i) research or private study;"
+Legal Basis for Short-Clip Extraction :
+"Substantial Part" Requirement:
+ Under Section 56(1) of the Pakistan Copyright Ordinance, infringement strictly requires the extraction of a "substantial part" of a work. By fragmenting the audio into sub-10 second isolated speech clips, the extracted quantum is proportionally insignificant and cannot serve as a commercial or entertainment substitute for the original broadcast.
+The De Minimis Doctrine:
+ This dataset relies on the foundational legal principle of 
+de minimis non curat lex
+ ("the law does not concern itself with trifles"). In shared South Asian legal frameworks, courts have established that short, fragmented acoustic extractions fall beneath the threshold of actionable infringement. (
+See persuasive case law: Saregama India Ltd. v. Viacom 18 Motion Pictures & Ors, High Court of Calcutta, 2013
+, which ruled that brief audio extractions such as a 7-second clip are protected under the 
+de minimis
+ doctrine).
+To further ensure strict compliance and eliminate any residual commercial value, all musical compositions, background scores, and non-speech broadcast elements which carry highly sensitive, multi-layered copyrights were explicitly filtered out of this corpus.
+1.3 Usage Constraints
+Scope:
+ Both the audio files and associated annotations are restricted exclusively to non-commercial academic research.
+Commercial Restrictions:
+ Under no circumstances may this corpus be used to train commercial foundation models, power for-profit software products, or support any system intended for commercial monetization.
+Redistribution:
+ Re-hosting or secondary distribution of the raw audio outside the authorized research platform is strictly prohibited.
+1.4 Notice and Takedown Policy
+We strictly respect the intellectual property and individual privacy rights of all parties:
+If you are an authorized copyright representative of a broadcast network or an individual speaker whose voice appears in this dataset and wish to request removal, please contact the dataset authors.
+Valid takedown or privacy opt-out requests will be honored promptly by permanently expunging the designated audio clips from the repository.
+1.5 Citation & Acknowledgement
+If you use the UrduSpeech corpus or its metadata in your academic research or non-commercial projects, you are required to acknowledge our work by citing the following paper:
+@misc{haq2026urduspeech156hoururduspeech,
+ title={UrduSpeech: A 156-Hour Urdu Speech Corpus with 12-Dimension Paralinguistic Annotations}, 
+ author={Attia Nafees ul Haq and Zeyu Zhu and Jingbin Hu and ChunJiang He and Lei Xie},
+ year={2026},
+ eprint={2605.17846},
+ archivePrefix={arXiv},
+ primaryClass={eess.AS},
+ url={[https://arxiv.org/abs/2605.17846](https://arxiv.org/abs/2605.17846)}, 
+}
+You might also like…
+Report dataset
+Dataset attributes
+Compliance
+Human reviewed
+No commercial use
+Fairly compensated
+Compensated · similar languages
+Compensated
+UK Sort Codes - ASR Evaluation
+(Commercial License)
+1,000 UK bank sort codes read out aloud by a single male speaker of UK English from the Midlands.
+Compensated
+Urdu Multi-Speaker TTS Corpus: 7 Voices, 150 Hours
+(Commercial License)
+About 150 hours of read Urdu speech from 7 native speakers in Pakistan (3 female, 4 male), about 21 h each: 44.1 kHz WAV with Urdu-script text, for TTS.

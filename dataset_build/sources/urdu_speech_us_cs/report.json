@@ -1,0 +1,5159 @@
+{
+  "meta": {
+    "title": "WP-CS UrduSpeech US-CS romanized manifest analysis",
+    "generated_utc": "2026-12-20T18:25:58Z",
+    "script": "analyze_us_cs.py",
+    "input": {
+      "path": "C:\\Users\\hp\\Desktop\\romanurdu_stts\\data_backup\\urduSpeech_roman.jsonl",
+      "bytes": 20132662,
+      "sha256": "1c90c9496e4570a7c9a2bccd6efc5a586f646650941a8b309edfc89b3d55d9a8",
+      "rows": 16021,
+      "hours": 67.5286,
+      "columns": [
+        "audio",
+        "source_text",
+        "duration_s",
+        "speaker",
+        "category",
+        "clip",
+        "source",
+        "split",
+        "text_roman",
+        "roman_raw"
+      ],
+      "source": [
+        "US-CS"
+      ]
+    },
+    "benchmark": {
+      "path": "C:\\Users\\hp\\Desktop\\romanurdu_stts\\data_backup\\benchmark_urduSpeech_test.jsonl",
+      "bytes": 815591,
+      "sha256": "fa567269044d42af12ab239e1d4b4f8c46a92d9b8831f8063478bf6ac5086f3b",
+      "rows": 1000,
+      "hours": 3.8755,
+      "columns": [
+        "audio",
+        "text",
+        "source_text",
+        "speaker",
+        "category",
+        "duration_s",
+        "source"
+      ]
+    },
+    "definitions": {
+      "hours": "sum(duration_s)/3600",
+      "quantiles": "linear interpolation between order statistics (numpy default)",
+      "words": "whitespace tokens of text_roman (ASCII [a-z0-9 ] form)",
+      "source_words": "whitespace tokens of source_text after removing [..]/(..)/{..} annotations, requiring a word character",
+      "length_ratio": "words(text_roman) / source_words(source_text)",
+      "word_run": "longest run of the identical consecutive token",
+      "ngram_run": "max count of consecutive NON-OVERLAPPING repeats of any n-gram",
+      "13gram": "13-token shingles over text_roman (raw) or text_eval (cleaned); texts shorter than 13 tokens give one whole-text shingle",
+      "text_roman_transform": "verified for all 16,021 rows: ' '.join(re.sub(r'[^a-z0-9]', ' ', roman_raw.lower()).split())"
+    }
+  },
+  "by_split": {
+    "train": {
+      "rows": 15021,
+      "hours": 63.6531,
+      "share_rows_pct": 93.76,
+      "share_hours_pct": 94.26,
+      "speakers": 1754,
+      "clips_per_speaker_max": 185,
+      "duration_min": 1.0,
+      "duration_median": 12.8,
+      "duration_p90": 34.4,
+      "duration_max": 49.6,
+      "gt_28s_rows": 2814,
+      "gt_28s_hours": 26.2498,
+      "gt_30s_rows": 2486,
+      "gt_30s_hours": 23.589
+    },
+    "test": {
+      "rows": 1000,
+      "hours": 3.8755,
+      "share_rows_pct": 6.24,
+      "share_hours_pct": 5.74,
+      "speakers": 364,
+      "clips_per_speaker_max": 35,
+      "duration_min": 1.0,
+      "duration_median": 10.18,
+      "duration_p90": 34.5,
+      "duration_max": 47.0,
+      "gt_28s_rows": 185,
+      "gt_28s_hours": 1.7501,
+      "gt_30s_rows": 175,
+      "gt_30s_hours": 1.6692
+    },
+    "total": {
+      "rows": 16021,
+      "hours": 67.5286,
+      "share_rows_pct": 100.0,
+      "share_hours_pct": 100.0,
+      "speakers": 2118,
+      "clips_per_speaker_max": 185,
+      "duration_min": 1.0,
+      "duration_median": 12.52,
+      "duration_p90": 34.4,
+      "duration_max": 49.6,
+      "gt_28s_rows": 2999,
+      "gt_28s_hours": 27.9999,
+      "gt_30s_rows": 2661,
+      "gt_30s_hours": 25.2582
+    }
+  },
+  "by_category": [
+    {
+      "category": "INTERVIEW",
+      "rows": 3212,
+      "hours": 18.4384,
+      "share_rows_pct": 20.05,
+      "share_hours_pct": 27.3,
+      "speakers": 153,
+      "duration_min": 10.02,
+      "duration_median": 18.2,
+      "duration_mean": 20.666,
+      "duration_p90": 34.46,
+      "duration_max": 49.6,
+      "gt_28s_rows": 756,
+      "gt_28s_hours": 6.9994,
+      "gt_30s_rows": 636,
+      "gt_30s_hours": 6.0275,
+      "le_28s_rows": 2456,
+      "le_28s_hours": 11.439
+    },
+    {
+      "category": "COMEDY_SHOW",
+      "rows": 4062,
+      "hours": 10.2756,
+      "share_rows_pct": 25.35,
+      "share_hours_pct": 15.22,
+      "speakers": 260,
+      "duration_min": 1.05,
+      "duration_median": 6.2,
+      "duration_mean": 9.107,
+      "duration_p90": 20.3,
+      "duration_max": 42.0,
+      "gt_28s_rows": 207,
+      "gt_28s_hours": 1.88,
+      "gt_30s_rows": 150,
+      "gt_30s_hours": 1.417,
+      "le_28s_rows": 3855,
+      "le_28s_hours": 8.3956
+    },
+    {
+      "category": "PODCAST",
+      "rows": 1564,
+      "hours": 9.8635,
+      "share_rows_pct": 9.76,
+      "share_hours_pct": 14.61,
+      "speakers": 38,
+      "duration_min": 10.02,
+      "duration_median": 21.065,
+      "duration_mean": 22.704,
+      "duration_p90": 34.68,
+      "duration_max": 47.0,
+      "gt_28s_rows": 538,
+      "gt_28s_hours": 5.0097,
+      "gt_30s_rows": 478,
+      "gt_30s_hours": 4.5257,
+      "le_28s_rows": 1026,
+      "le_28s_hours": 4.8538
+    },
+    {
+      "category": "NEWS",
+      "rows": 825,
+      "hours": 5.635,
+      "share_rows_pct": 5.15,
+      "share_hours_pct": 8.34,
+      "speakers": 184,
+      "duration_min": 10.02,
+      "duration_median": 25.0,
+      "duration_mean": 24.589,
+      "duration_p90": 34.69,
+      "duration_max": 47.0,
+      "gt_28s_rows": 362,
+      "gt_28s_hours": 3.3978,
+      "gt_30s_rows": 339,
+      "gt_30s_hours": 3.2106,
+      "le_28s_rows": 463,
+      "le_28s_hours": 2.2372
+    },
+    {
+      "category": "ROADSIDE_INTERVIEW",
+      "rows": 832,
+      "hours": 4.8304,
+      "share_rows_pct": 5.19,
+      "share_hours_pct": 7.15,
+      "speakers": 137,
+      "duration_min": 10.02,
+      "duration_median": 18.3,
+      "duration_mean": 20.901,
+      "duration_p90": 34.594,
+      "duration_max": 43.0,
+      "gt_28s_rows": 215,
+      "gt_28s_hours": 2.0044,
+      "gt_30s_rows": 195,
+      "gt_30s_hours": 1.8415,
+      "le_28s_rows": 617,
+      "le_28s_hours": 2.8261
+    },
+    {
+      "category": "FOOD",
+      "rows": 939,
+      "hours": 4.406,
+      "share_rows_pct": 5.86,
+      "share_hours_pct": 6.52,
+      "speakers": 90,
+      "duration_min": 1.2,
+      "duration_median": 12.02,
+      "duration_mean": 16.892,
+      "duration_p90": 34.6,
+      "duration_max": 41.0,
+      "gt_28s_rows": 286,
+      "gt_28s_hours": 2.7188,
+      "gt_30s_rows": 277,
+      "gt_30s_hours": 2.6449,
+      "le_28s_rows": 653,
+      "le_28s_hours": 1.6872
+    },
+    {
+      "category": "DRAMA",
+      "rows": 2186,
+      "hours": 4.1835,
+      "share_rows_pct": 13.64,
+      "share_hours_pct": 6.2,
+      "speakers": 725,
+      "duration_min": 1.0,
+      "duration_median": 4.8,
+      "duration_mean": 6.89,
+      "duration_p90": 14.0,
+      "duration_max": 47.0,
+      "gt_28s_rows": 69,
+      "gt_28s_hours": 0.641,
+      "gt_30s_rows": 51,
+      "gt_30s_hours": 0.4946,
+      "le_28s_rows": 2117,
+      "le_28s_hours": 3.5425
+    },
+    {
+      "category": "YOUTUBE_REVIEW",
+      "rows": 487,
+      "hours": 3.8391,
+      "share_rows_pct": 3.04,
+      "share_hours_pct": 5.69,
+      "speakers": 53,
+      "duration_min": 10.1,
+      "duration_median": 34.0,
+      "duration_mean": 28.379,
+      "duration_p90": 34.91,
+      "duration_max": 42.2,
+      "gt_28s_rows": 320,
+      "gt_28s_hours": 3.0459,
+      "gt_30s_rows": 311,
+      "gt_30s_hours": 2.9719,
+      "le_28s_rows": 167,
+      "le_28s_hours": 0.7932
+    },
+    {
+      "category": "VLOGS",
+      "rows": 536,
+      "hours": 3.1959,
+      "share_rows_pct": 3.35,
+      "share_hours_pct": 4.73,
+      "speakers": 92,
+      "duration_min": 10.1,
+      "duration_median": 18.755,
+      "duration_mean": 21.465,
+      "duration_p90": 34.62,
+      "duration_max": 43.0,
+      "gt_28s_rows": 168,
+      "gt_28s_hours": 1.5718,
+      "gt_30s_rows": 154,
+      "gt_30s_hours": 1.458,
+      "le_28s_rows": 368,
+      "le_28s_hours": 1.6241
+    },
+    {
+      "category": "FILM",
+      "rows": 1257,
+      "hours": 2.0104,
+      "share_rows_pct": 7.85,
+      "share_hours_pct": 2.98,
+      "speakers": 341,
+      "duration_min": 1.1,
+      "duration_median": 4.1,
+      "duration_mean": 5.758,
+      "duration_p90": 11.34,
+      "duration_max": 35.0,
+      "gt_28s_rows": 16,
+      "gt_28s_hours": 0.1465,
+      "gt_30s_rows": 13,
+      "gt_30s_hours": 0.1221,
+      "le_28s_rows": 1241,
+      "le_28s_hours": 1.8639
+    },
+    {
+      "category": "PROSES",
+      "rows": 49,
+      "hours": 0.4288,
+      "share_rows_pct": 0.31,
+      "share_hours_pct": 0.63,
+      "speakers": 17,
+      "duration_min": 10.61,
+      "duration_median": 34.5,
+      "duration_mean": 31.501,
+      "duration_p90": 35.0,
+      "duration_max": 35.1,
+      "gt_28s_rows": 41,
+      "gt_28s_hours": 0.3914,
+      "gt_30s_rows": 40,
+      "gt_30s_hours": 0.3835,
+      "le_28s_rows": 8,
+      "le_28s_hours": 0.0373
+    },
+    {
+      "category": "POETRY",
+      "rows": 72,
+      "hours": 0.422,
+      "share_rows_pct": 0.45,
+      "share_hours_pct": 0.62,
+      "speakers": 28,
+      "duration_min": 10.1,
+      "duration_median": 17.5,
+      "duration_mean": 21.101,
+      "duration_p90": 34.691,
+      "duration_max": 35.0,
+      "gt_28s_rows": 21,
+      "gt_28s_hours": 0.1932,
+      "gt_30s_rows": 17,
+      "gt_30s_hours": 0.1609,
+      "le_28s_rows": 51,
+      "le_28s_hours": 0.2288
+    }
+  ],
+  "by_split_category": [
+    {
+      "category": "INTERVIEW",
+      "train_rows": 3203,
+      "train_hours": 18.3645,
+      "test_rows": 9,
+      "test_hours": 0.0738,
+      "train_gt_28s_rows": 751,
+      "test_gt_28s_rows": 5
+    },
+    {
+      "category": "COMEDY_SHOW",
+      "train_rows": 4006,
+      "train_hours": 10.1211,
+      "test_rows": 56,
+      "test_hours": 0.1545,
+      "train_gt_28s_rows": 205,
+      "test_gt_28s_rows": 2
+    },
+    {
+      "category": "PODCAST",
+      "train_rows": 1564,
+      "train_hours": 9.8635,
+      "test_rows": 0,
+      "test_hours": 0.0,
+      "train_gt_28s_rows": 538,
+      "test_gt_28s_rows": 0
+    },
+    {
+      "category": "NEWS",
+      "train_rows": 531,
+      "train_hours": 3.7288,
+      "test_rows": 294,
+      "test_hours": 1.9062,
+      "train_gt_28s_rows": 254,
+      "test_gt_28s_rows": 108
+    },
+    {
+      "category": "ROADSIDE_INTERVIEW",
+      "train_rows": 824,
+      "train_hours": 4.7864,
+      "test_rows": 8,
+      "test_hours": 0.0441,
+      "train_gt_28s_rows": 214,
+      "test_gt_28s_rows": 1
+    },
+    {
+      "category": "FOOD",
+      "train_rows": 912,
+      "train_hours": 4.2072,
+      "test_rows": 27,
+      "test_hours": 0.1988,
+      "train_gt_28s_rows": 267,
+      "test_gt_28s_rows": 19
+    },
+    {
+      "category": "DRAMA",
+      "train_rows": 1796,
+      "train_hours": 3.4179,
+      "test_rows": 390,
+      "test_hours": 0.7656,
+      "train_gt_28s_rows": 59,
+      "test_gt_28s_rows": 10
+    },
+    {
+      "category": "YOUTUBE_REVIEW",
+      "train_rows": 487,
+      "train_hours": 3.8391,
+      "test_rows": 0,
+      "test_hours": 0.0,
+      "train_gt_28s_rows": 320,
+      "test_gt_28s_rows": 0
+    },
+    {
+      "category": "VLOGS",
+      "train_rows": 533,
+      "train_hours": 3.1816,
+      "test_rows": 3,
+      "test_hours": 0.0143,
+      "train_gt_28s_rows": 168,
+      "test_gt_28s_rows": 0
+    },
+    {
+      "category": "FILM",
+      "train_rows": 1100,
+      "train_hours": 1.6985,
+      "test_rows": 157,
+      "test_hours": 0.3119,
+      "train_gt_28s_rows": 8,
+      "test_gt_28s_rows": 8
+    },
+    {
+      "category": "PROSES",
+      "train_rows": 26,
+      "train_hours": 0.2249,
+      "test_rows": 23,
+      "test_hours": 0.2039,
+      "train_gt_28s_rows": 21,
+      "test_gt_28s_rows": 20
+    },
+    {
+      "category": "POETRY",
+      "train_rows": 39,
+      "train_hours": 0.2195,
+      "test_rows": 33,
+      "test_hours": 0.2025,
+      "train_gt_28s_rows": 9,
+      "test_gt_28s_rows": 12
+    }
+  ],
+  "duration": {
+    "overall": {
+      "n": 16021,
+      "min": 1.0,
+      "p1": 1.5,
+      "p5": 2.05,
+      "p10": 2.59,
+      "p25": 5.2,
+      "median": 12.52,
+      "mean": 15.174,
+      "p75": 23.0,
+      "p90": 34.4,
+      "p95": 34.62,
+      "p99": 35.0,
+      "max": 49.6
+    },
+    "hours": 67.5286,
+    "gt_28s": {
+      "rows": 2999,
+      "hours": 27.9999,
+      "share_rows_pct": 18.72,
+      "share_hours_pct": 41.46,
+      "by_split": {
+        "train": {
+          "rows": 2814,
+          "hours": 26.2498
+        },
+        "test": {
+          "rows": 185,
+          "hours": 1.7501
+        }
+      }
+    },
+    "gt_30s": {
+      "rows": 2661,
+      "hours": 25.2582,
+      "share_rows_pct": 16.61,
+      "share_hours_pct": 37.4,
+      "by_split": {
+        "train": {
+          "rows": 2486,
+          "hours": 23.589
+        },
+        "test": {
+          "rows": 175,
+          "hours": 1.6692
+        }
+      }
+    },
+    "exact_28_0_rows": 103,
+    "exact_30_0_rows": 75,
+    "le_28s": {
+      "rows": 13022,
+      "hours": 39.5287
+    },
+    "bins": [
+      {
+        "bin": "[0, 2)",
+        "rows": 612,
+        "hours": 0.2634
+      },
+      {
+        "bin": "[2, 5)",
+        "rows": 2991,
+        "hours": 2.646
+      },
+      {
+        "bin": "[5, 10)",
+        "rows": 2379,
+        "hours": 4.5252
+      },
+      {
+        "bin": "[10, 15)",
+        "rows": 3317,
+        "hours": 11.185
+      },
+      {
+        "bin": "[15, 20)",
+        "rows": 1897,
+        "hours": 8.9739
+      },
+      {
+        "bin": "[20, 25)",
+        "rows": 1215,
+        "hours": 7.4482
+      },
+      {
+        "bin": "[25, 28]",
+        "rows": 611,
+        "hours": 4.4869
+      },
+      {
+        "bin": "(28, 30]",
+        "rows": 338,
+        "hours": 2.7417
+      },
+      {
+        "bin": "(30, 35]",
+        "rows": 2562,
+        "hours": 24.2312
+      },
+      {
+        "bin": "(35, 40]",
+        "rows": 78,
+        "hours": 0.7711
+      },
+      {
+        "bin": "(40, inf)",
+        "rows": 21,
+        "hours": 0.2559
+      }
+    ],
+    "by_split": {
+      "train": {
+        "n": 15021,
+        "min": 1.0,
+        "p1": 1.5,
+        "p5": 2.08,
+        "p10": 2.6,
+        "p25": 5.4,
+        "median": 12.8,
+        "mean": 15.255,
+        "p75": 23.0,
+        "p90": 34.4,
+        "p95": 34.62,
+        "p99": 35.0,
+        "max": 49.6
+      },
+      "test": {
+        "n": 1000,
+        "min": 1.0,
+        "p1": 1.47,
+        "p5": 2.0,
+        "p10": 2.319,
+        "p25": 4.2,
+        "median": 10.18,
+        "mean": 13.952,
+        "p75": 21.525,
+        "p90": 34.5,
+        "p95": 34.61,
+        "p99": 35.0,
+        "max": 47.0
+      }
+    }
+  },
+  "mixed_script": {
+    "roman_raw": {
+      "rows_with_nonascii": 68,
+      "hours": 0.4491,
+      "share_rows_pct": 0.42,
+      "by_split": {
+        "train": {
+          "rows": 61,
+          "hours": 0.4053
+        },
+        "test": {
+          "rows": 7,
+          "hours": 0.0438
+        }
+      },
+      "distinct_nonascii_chars": 47,
+      "nonascii_char_total": 175,
+      "scripts": {
+        "Arabic": {
+          "distinct_chars": 26,
+          "char_count": 114,
+          "chars": {
+            "ن": 15,
+            "ی": 14,
+            "ر": 11,
+            "و": 10,
+            "ا": 8,
+            "د": 7,
+            "ب": 5,
+            "ش": 5,
+            "س": 5,
+            "ل": 5,
+            "گ": 4,
+            "ف": 3,
+            "ت": 3,
+            "م": 3,
+            "ز": 2,
+            "ص": 2,
+            "ک": 2,
+            "ط": 2,
+            "ه": 1,
+            "خ": 1,
+            "ظ": 1,
+            "پ": 1,
+            "ج": 1,
+            "ح": 1,
+            "ع": 1,
+            "ھ": 1
+          },
+          "rows": 35,
+          "hours": 0.2317,
+          "by_split": {
+            "train": {
+              "rows": 30,
+              "hours": 0.1986
+            },
+            "test": {
+              "rows": 5,
+              "hours": 0.0332
+            }
+          }
+        },
+        "Cyrillic": {
+          "distinct_chars": 12,
+          "char_count": 33,
+          "chars": {
+            "а": 9,
+            "т": 4,
+            "н": 4,
+            "е": 3,
+            "р": 3,
+            "и": 3,
+            "б": 2,
+            "п": 1,
+            "й": 1,
+            "я": 1,
+            "д": 1,
+            "о": 1
+          },
+          "rows": 9,
+          "hours": 0.0695,
+          "by_split": {
+            "train": {
+              "rows": 9,
+              "hours": 0.0695
+            },
+            "test": {
+              "rows": 0,
+              "hours": 0.0
+            }
+          }
+        },
+        "Latin (extended)": {
+          "distinct_chars": 5,
+          "char_count": 24,
+          "chars": {
+            "é": 19,
+            "ü": 2,
+            "í": 1,
+            "č": 1,
+            "è": 1
+          },
+          "rows": 22,
+          "hours": 0.135,
+          "by_split": {
+            "train": {
+              "rows": 20,
+              "hours": 0.1243
+            },
+            "test": {
+              "rows": 2,
+              "hours": 0.0106
+            }
+          }
+        },
+        "CJK": {
+          "distinct_chars": 2,
+          "char_count": 2,
+          "chars": {
+            "格": 1,
+            "里": 1
+          },
+          "rows": 1,
+          "hours": 0.0034,
+          "by_split": {
+            "train": {
+              "rows": 1,
+              "hours": 0.0034
+            },
+            "test": {
+              "rows": 0,
+              "hours": 0.0
+            }
+          }
+        },
+        "Bengali": {
+          "distinct_chars": 1,
+          "char_count": 1,
+          "chars": {
+            "ে": 1
+          },
+          "rows": 1,
+          "hours": 0.0094,
+          "by_split": {
+            "train": {
+              "rows": 1,
+              "hours": 0.0094
+            },
+            "test": {
+              "rows": 0,
+              "hours": 0.0
+            }
+          }
+        },
+        "Devanagari": {
+          "distinct_chars": 1,
+          "char_count": 1,
+          "chars": {
+            "े": 1
+          },
+          "rows": 1,
+          "hours": 0.0023,
+          "by_split": {
+            "train": {
+              "rows": 1,
+              "hours": 0.0023
+            },
+            "test": {
+              "rows": 0,
+              "hours": 0.0
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "clip": "SPEAKER_0020_NEWS_000226.wav",
+          "split": "train",
+          "category": "NEWS",
+          "duration_s": 32.7,
+          "scripts": [
+            "Arabic"
+          ],
+          "nonascii_chars": [
+            "د",
+            "ر",
+            "ک"
+          ],
+          "roman_raw_excerpt": "n ja sakte hain sobon ke darmiyan behtar kaarکردgi ka muqabla hona chahiye ke pi hukoomat pehle apni government the",
+          "text_roman_excerpt": "n ja sakte hain sobon ke darmiyan behtar kaar gi ka muqabla hona chahiye ke pi hukoomat pehle apni government theek"
+        },
+        {
+          "clip": "SPEAKER_0022_POETRY_000715.wav",
+          "split": "test",
+          "category": "POETRY",
+          "duration_s": 34.61,
+          "scripts": [
+            "Arabic"
+          ],
+          "nonascii_chars": [
+            "ا",
+            "س",
+            "ط",
+            "ل",
+            "ن"
+          ],
+          "roman_raw_excerpt": "arhein ye allied bank ka naara hai aa saadia سلطان wahla saal 2022 aap humari mehmaan hain the jannat washing machi",
+          "text_roman_excerpt": "arhein ye allied bank ka naara hai aa saadia wahla saal 2022 aap humari mehmaan hain the jannat washing machine ban"
+        },
+        {
+          "clip": "SPEAKER_0195_COMEDY_SHOW_005999.wav",
+          "split": "train",
+          "category": "COMEDY_SHOW",
+          "duration_s": 8.44,
+          "scripts": [
+            "Arabic",
+            "Devanagari"
+          ],
+          "nonascii_chars": [
+            "ت",
+            "ش",
+            "े"
+          ],
+          "roman_raw_excerpt": "a laiba imaan dono se sawaal karunga rishte oشتे to khair aate hi rehte honge aane bhi chahiye meri mere liye nahi ",
+          "text_roman_excerpt": "a laiba imaan dono se sawaal karunga rishte o to khair aate hi rehte honge aane bhi chahiye meri mere liye nahi aay"
+        },
+        {
+          "clip": "SPEAKER_0064_FOOD_001439.wav",
+          "split": "train",
+          "category": "FOOD",
+          "duration_s": 34.0,
+          "scripts": [
+            "Bengali"
+          ],
+          "nonascii_chars": [
+            "ে"
+          ],
+          "roman_raw_excerpt": " agon mainu pui car pohanchi tay bas ji ae agে bachiyan ne imtaam karta si beti ne mere waseete ae surprise gift le",
+          "text_roman_excerpt": " agon mainu pui car pohanchi tay bas ji ae ag bachiyan ne imtaam karta si beti ne mere waseete ae surprise gift le "
+        },
+        {
+          "clip": "SPEAKER_0041_PODCAST_003433.wav",
+          "split": "train",
+          "category": "PODCAST",
+          "duration_s": 12.35,
+          "scripts": [
+            "CJK"
+          ],
+          "nonascii_chars": [
+            "格",
+            "里"
+          ],
+          "roman_raw_excerpt": "grant grant is cati格里 mein aa jaayega to ye jo humara general business investment atmosph",
+          "text_roman_excerpt": "grant grant is cati mein aa jaayega to ye jo humara general business investment atmospher"
+        },
+        {
+          "clip": "SPEAKER_0018_ROADSIDE_INTERVIEW_000583.wav",
+          "split": "train",
+          "category": "ROADSIDE_INTERVIEW",
+          "duration_s": 22.18,
+          "scripts": [
+            "Cyrillic"
+          ],
+          "nonascii_chars": [
+            "е"
+          ],
+          "roman_raw_excerpt": "n se jo hai na main pata hai tumhe kya karaanе wala hoon kya bhai tumne jo hai na chicken karahi mutton karahi koyl",
+          "text_roman_excerpt": "n se jo hai na main pata hai tumhe kya karaan wala hoon kya bhai tumne jo hai na chicken karahi mutton karahi koyla"
+        },
+        {
+          "clip": "SPEAKER_0048_VLOGS_000955.wav",
+          "split": "train",
+          "category": "VLOGS",
+          "duration_s": 13.56,
+          "scripts": [
+            "Cyrillic"
+          ],
+          "nonascii_chars": [
+            "а",
+            "д",
+            "н"
+          ],
+          "roman_raw_excerpt": " theek hai ye hai ke hum log ek team hain 2 bандon ki team hai aur ek bande ne bataana hai ke bomb kaise dispose ho",
+          "text_roman_excerpt": " theek hai ye hai ke hum log ek team hain 2 b on ki team hai aur ek bande ne bataana hai ke bomb kaise dispose hota"
+        },
+        {
+          "clip": "SPEAKER_0002_PODCAST_000368.wav",
+          "split": "train",
+          "category": "PODCAST",
+          "duration_s": 34.92,
+          "scripts": [
+            "Latin (extended)"
+          ],
+          "nonascii_chars": [
+            "é"
+          ],
+          "roman_raw_excerpt": "o koi bhi nahi de sakta and this is not clichéd you know it's not this i genuinely mean",
+          "text_roman_excerpt": "o koi bhi nahi de sakta and this is not clich d you know it s not this i genuinely mean"
+        },
+        {
+          "clip": "SPEAKER_0032_FOOD_000729.wav",
+          "split": "train",
+          "category": "FOOD",
+          "duration_s": 1.52,
+          "scripts": [
+            "Latin (extended)"
+          ],
+          "nonascii_chars": [
+            "é"
+          ],
+          "roman_raw_excerpt": "thora sa sauté karenge",
+          "text_roman_excerpt": "thora sa saut karenge"
+        }
+      ]
+    },
+    "text_roman": {
+      "rows_with_nonascii": 0,
+      "hours": 0.0,
+      "share_rows_pct": 0.0,
+      "by_split": {
+        "train": {
+          "rows": 0,
+          "hours": 0.0
+        },
+        "test": {
+          "rows": 0,
+          "hours": 0.0
+        }
+      },
+      "distinct_nonascii_chars": 0,
+      "nonascii_char_total": 0,
+      "scripts": {},
+      "lossy_fold_rule": "' '.join(re.sub(r'[^a-z0-9]', ' ', roman_raw.lower()).split())",
+      "lossy_fold_mismatches": 0
+    },
+    "source_text_note": {
+      "description": "source_text is Urdu-script by design; non-Arabic scripts below are source-side noise, not romanizer output",
+      "rows_by_script": {
+        "Arabic": {
+          "rows": 16021,
+          "hours": 67.5286
+        },
+        "Devanagari": {
+          "rows": 113,
+          "hours": 0.5836
+        },
+        "Latin (extended)": {
+          "rows": 14,
+          "hours": 0.0811
+        },
+        "Extended": {
+          "rows": 6,
+          "hours": 0.0277
+        },
+        "Gurmukhi": {
+          "rows": 6,
+          "hours": 0.0435
+        },
+        "Bengali": {
+          "rows": 5,
+          "hours": 0.0313
+        },
+        "Gujarati": {
+          "rows": 3,
+          "hours": 0.0199
+        },
+        "Telugu": {
+          "rows": 1,
+          "hours": 0.0072
+        },
+        "Zero": {
+          "rows": 1,
+          "hours": 0.0019
+        },
+        "Hebrew": {
+          "rows": 1,
+          "hours": 0.0014
+        }
+      }
+    }
+  },
+  "degeneration": {
+    "short": {
+      "word_count_distribution": {
+        "n": 16021,
+        "min": 1.0,
+        "p1": 3.0,
+        "p5": 5.0,
+        "p10": 8.0,
+        "p25": 18.0,
+        "median": 45.0,
+        "mean": 54.698,
+        "p75": 82.0,
+        "p90": 119.0,
+        "p95": 135.0,
+        "p99": 159.0,
+        "max": 256.0
+      },
+      "one_word": {
+        "rows": 24,
+        "hours": 0.0144,
+        "share_rows_pct": 0.15,
+        "by_split": {
+          "train": {
+            "rows": 23,
+            "hours": 0.0136
+          },
+          "test": {
+            "rows": 1,
+            "hours": 0.0008
+          }
+        },
+        "examples": [
+          {
+            "clip": "SPEAKER_0048_COMEDY_SHOW_001461.wav",
+            "split": "train",
+            "duration_s": 2.0,
+            "text_roman": "that",
+            "source_text": "آہ that"
+          },
+          {
+            "clip": "SPEAKER_0179_COMEDY_SHOW_005304.wav",
+            "split": "train",
+            "duration_s": 1.65,
+            "text_roman": "karenge",
+            "source_text": "کریں گے Um"
+          },
+          {
+            "clip": "SPEAKER_0220_COMEDY_SHOW_006732.wav",
+            "split": "train",
+            "duration_s": 1.51,
+            "text_roman": "matlab",
+            "source_text": "um مطلب"
+          },
+          {
+            "clip": "SPEAKER_0255_COMEDY_SHOW_008062.wav",
+            "split": "train",
+            "duration_s": 2.16,
+            "text_roman": "khaamosh",
+            "source_text": "Oh! خاموش"
+          },
+          {
+            "clip": "SPEAKER_0278_COMEDY_SHOW_008941.wav",
+            "split": "train",
+            "duration_s": 1.57,
+            "text_roman": "acha",
+            "source_text": "اچھا Mmm"
+          },
+          {
+            "clip": "SPEAKER_0281_COMEDY_SHOW_009153.wav",
+            "split": "train",
+            "duration_s": 1.25,
+            "text_roman": "marilyn",
+            "source_text": "uh Marilyn میں"
+          },
+          {
+            "clip": "SPEAKER_0249_COMEDY_SHOW_007642.wav",
+            "split": "train",
+            "duration_s": 2.02,
+            "text_roman": "buri",
+            "source_text": "um بری"
+          },
+          {
+            "clip": "SPEAKER_0024_DRAMA_000199.wav",
+            "split": "train",
+            "duration_s": 1.63,
+            "text_roman": "ready",
+            "source_text": "Ready? ہمم"
+          },
+          {
+            "clip": "SPEAKER_0143_DRAMA_001113.wav",
+            "split": "train",
+            "duration_s": 1.81,
+            "text_roman": "50000",
+            "source_text": "um پچاس ہزار"
+          },
+          {
+            "clip": "SPEAKER_0195_DRAMA_001748.wav",
+            "split": "train",
+            "duration_s": 3.2,
+            "text_roman": "laughter",
+            "source_text": "آہ... [laughter]"
+          },
+          {
+            "clip": "SPEAKER_0311_DRAMA_003507.wav",
+            "split": "train",
+            "duration_s": 1.53,
+            "text_roman": "50000",
+            "source_text": "Um, پچاس ہزار"
+          },
+          {
+            "clip": "SPEAKER_0432_DRAMA_004900.wav",
+            "split": "train",
+            "duration_s": 1.5,
+            "text_roman": "ye",
+            "source_text": "یہ hmm"
+          }
+        ]
+      },
+      "le_2_words": {
+        "rows": 104,
+        "hours": 0.0546,
+        "share_rows_pct": 0.65
+      },
+      "le_3_words": {
+        "rows": 293,
+        "hours": 0.1588,
+        "share_rows_pct": 1.83,
+        "by_split": {
+          "train": {
+            "rows": 262,
+            "hours": 0.1396
+          },
+          "test": {
+            "rows": 31,
+            "hours": 0.0192
+          }
+        }
+      }
+    },
+    "long": {
+      "ge_150_words": {
+        "rows": 353,
+        "hours": 3.3021,
+        "share_rows_pct": 2.2
+      },
+      "ge_200_words": {
+        "rows": 11,
+        "hours": 0.0623,
+        "share_rows_pct": 0.07,
+        "by_split": {
+          "train": {
+            "rows": 11,
+            "hours": 0.0623
+          },
+          "test": {
+            "rows": 0,
+            "hours": 0.0
+          }
+        },
+        "examples": [
+          {
+            "clip": "SPEAKER_0208_FILM_002564.wav",
+            "split": "train",
+            "duration_s": 11.0,
+            "words": 256,
+            "max_word_run": 2,
+            "ratio": 3.46,
+            "text_excerpt": "sa sa ni sa sa ni sa ni sa sa ni sa sa ni sa sa ni sa sa ni sa sa ni sa sa ni sa sa ni sa sa ni sa s"
+          },
+          {
+            "clip": "SPEAKER_0033_FOOD_000768.wav",
+            "split": "train",
+            "duration_s": 28.0,
+            "words": 235,
+            "max_word_run": 1,
+            "ratio": 2.08,
+            "text_excerpt": "chalein ab hum tawa kabab ki sauce ready karte hain to is ke liye humne jo cheezein chahiye masalon "
+          },
+          {
+            "clip": "SPEAKER_0064_FOOD_001421.wav",
+            "split": "train",
+            "duration_s": 35.0,
+            "words": 256,
+            "max_word_run": 1,
+            "ratio": 2.53,
+            "text_excerpt": "aa when i do i j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j"
+          },
+          {
+            "clip": "SPEAKER_0055_INTERVIEW_003337.wav",
+            "split": "train",
+            "duration_s": 27.2,
+            "words": 251,
+            "max_word_run": 243,
+            "ratio": 2.56,
+            "text_excerpt": "khirdari khirdari si aur itne ache fruit base scrub scrub scrub scrub scrub scrub scrub scrub scrub "
+          },
+          {
+            "clip": "SPEAKER_0192_INTERVIEW_011920.wav",
+            "split": "train",
+            "duration_s": 14.0,
+            "words": 241,
+            "max_word_run": 203,
+            "ratio": 5.02,
+            "text_excerpt": "wo agar suddenly koi aap se kahe ke aap hans ke dikhaein to hansna ek art hota hai aur jis tarah hum"
+          },
+          {
+            "clip": "SPEAKER_0091_INTERVIEW_005501.wav",
+            "split": "train",
+            "duration_s": 34.6,
+            "words": 216,
+            "max_word_run": 2,
+            "ratio": 2.27,
+            "text_excerpt": "moisturizer awnighter mein logon ko aiki hota hai aur ye jo cream hai ye water base hai is se aap ji"
+          },
+          {
+            "clip": "SPEAKER_0001_PODCAST_000187.wav",
+            "split": "train",
+            "duration_s": 34.0,
+            "words": 220,
+            "max_word_run": 2,
+            "ratio": 1.77,
+            "text_excerpt": "phir aap kehte hain ke yaar theek hai main league build kar leta hoon aur main us ko ja ke pump karu"
+          },
+          {
+            "clip": "SPEAKER_0048_VLOGS_001034.wav",
+            "split": "train",
+            "duration_s": 22.3,
+            "words": 255,
+            "max_word_run": 239,
+            "ratio": 3.11,
+            "text_excerpt": "okay i did i did i did ab four aaya hai press the button labelled four okay okay okay okay okay okay"
+          },
+          {
+            "clip": "SPEAKER_0178_COMEDY_SHOW_005374.wav",
+            "split": "train",
+            "duration_s": 5.1,
+            "words": 255,
+            "max_word_run": 254,
+            "ratio": 13.42,
+            "text_excerpt": "bhai wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah"
+          },
+          {
+            "clip": "SPEAKER_0184_COMEDY_SHOW_005515.wav",
+            "split": "train",
+            "duration_s": 7.04,
+            "words": 252,
+            "max_word_run": 247,
+            "ratio": 12.6,
+            "text_excerpt": "okay awaaz aane lag gayi tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik"
+          },
+          {
+            "clip": "SPEAKER_0058_FILM_000607.wav",
+            "split": "train",
+            "duration_s": 5.9,
+            "words": 253,
+            "max_word_run": 241,
+            "ratio": 15.81,
+            "text_excerpt": "o s waaste ke teri film di heroine koi hr a h b b b b b b b b b b b b b b b b b b b b b b b b b b b "
+          }
+        ]
+      },
+      "ge_250_words": {
+        "rows": 7,
+        "hours": 0.0315,
+        "share_rows_pct": 0.04
+      },
+      "max_words": 256
+    },
+    "repetition": {
+      "word_run_ge_3": {
+        "rows": 619,
+        "hours": 3.1278
+      },
+      "word_run_ge_4": {
+        "rows": 200,
+        "hours": 0.9612
+      },
+      "word_run_ge_5": {
+        "rows": 71,
+        "hours": 0.3389
+      },
+      "bigram_run_ge_3": {
+        "rows": 125,
+        "hours": 0.6689
+      },
+      "bigram_run_ge_4": {
+        "rows": 28,
+        "hours": 0.1481
+      },
+      "trigram_run_ge_3": {
+        "rows": 44,
+        "hours": 0.2181
+      },
+      "trigram_run_ge_4": {
+        "rows": 12,
+        "hours": 0.0523
+      },
+      "hard_union": {
+        "rows": 321,
+        "hours": 1.6156,
+        "share_rows_pct": 2.0,
+        "by_split": {
+          "train": {
+            "rows": 303,
+            "hours": 1.5269
+          },
+          "test": {
+            "rows": 18,
+            "hours": 0.0888
+          }
+        }
+      },
+      "soft_word_run_eq_3_only": {
+        "rows": 411,
+        "hours": 2.1256
+      },
+      "max_word_run": 254,
+      "any_ngram_repeated_ge3_context": {
+        "2gram_anywhere_ge3": {
+          "rows": 3520,
+          "hours": 24.7971
+        },
+        "3gram_anywhere_ge3": {
+          "rows": 857,
+          "hours": 6.1091
+        },
+        "4gram_anywhere_ge3": {
+          "rows": 233,
+          "hours": 1.6511
+        }
+      },
+      "examples": [
+        {
+          "clip": "SPEAKER_0178_COMEDY_SHOW_005374.wav",
+          "split": "train",
+          "duration_s": 5.1,
+          "words": 255,
+          "max_word_run": 254,
+          "max_word_run_token": "wah",
+          "max_bigram_run": 127,
+          "max_bigram": "wah wah",
+          "max_trigram_run": 84,
+          "max_trigram": "wah wah wah",
+          "text_excerpt": "bhai wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wa…"
+        },
+        {
+          "clip": "SPEAKER_0184_COMEDY_SHOW_005515.wav",
+          "split": "train",
+          "duration_s": 7.04,
+          "words": 252,
+          "max_word_run": 247,
+          "max_word_run_token": "tik",
+          "max_bigram_run": 123,
+          "max_bigram": "tik tik",
+          "max_trigram_run": 82,
+          "max_trigram": "tik tik tik",
+          "text_excerpt": "okay awaaz aane lag gayi tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik ti…"
+        },
+        {
+          "clip": "SPEAKER_0055_INTERVIEW_003337.wav",
+          "split": "train",
+          "duration_s": 27.2,
+          "words": 251,
+          "max_word_run": 243,
+          "max_word_run_token": "scrub",
+          "max_bigram_run": 121,
+          "max_bigram": "scrub scrub",
+          "max_trigram_run": 81,
+          "max_trigram": "scrub scrub scrub",
+          "text_excerpt": "khirdari khirdari si aur itne ache fruit base scrub scrub scrub scrub scrub scrub scrub scrub scrub scrub scrub scrub s…"
+        },
+        {
+          "clip": "SPEAKER_0058_FILM_000607.wav",
+          "split": "train",
+          "duration_s": 5.9,
+          "words": 253,
+          "max_word_run": 241,
+          "max_word_run_token": "b",
+          "max_bigram_run": 120,
+          "max_bigram": "b b",
+          "max_trigram_run": 80,
+          "max_trigram": "b b b",
+          "text_excerpt": "o s waaste ke teri film di heroine koi hr a h b b b b b b b b b b b b b b b b b b b b b b b b b b b b b b b b b b b b b…"
+        },
+        {
+          "clip": "SPEAKER_0048_VLOGS_001034.wav",
+          "split": "train",
+          "duration_s": 22.3,
+          "words": 255,
+          "max_word_run": 239,
+          "max_word_run_token": "okay",
+          "max_bigram_run": 119,
+          "max_bigram": "okay okay",
+          "max_trigram_run": 79,
+          "max_trigram": "okay okay okay",
+          "text_excerpt": "okay i did i did i did ab four aaya hai press the button labelled four okay okay okay okay okay okay okay okay okay oka…"
+        },
+        {
+          "clip": "SPEAKER_0192_INTERVIEW_011920.wav",
+          "split": "train",
+          "duration_s": 14.0,
+          "words": 241,
+          "max_word_run": 203,
+          "max_word_run_token": "ha",
+          "max_bigram_run": 101,
+          "max_bigram": "ha ha",
+          "max_trigram_run": 67,
+          "max_trigram": "ha ha ha",
+          "text_excerpt": "wo agar suddenly koi aap se kahe ke aap hans ke dikhaein to hansna ek art hota hai aur jis tarah hum raag pe sa rega ma…"
+        },
+        {
+          "clip": "SPEAKER_0019_ROADSIDE_INTERVIEW_000562.wav",
+          "split": "train",
+          "duration_s": 11.2,
+          "words": 128,
+          "max_word_run": 127,
+          "max_word_run_token": "lobo",
+          "max_bigram_run": 63,
+          "max_bigram": "lobo lobo",
+          "max_trigram_run": 42,
+          "max_trigram": "lobo lobo lobo",
+          "text_excerpt": "kya lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo …"
+        },
+        {
+          "clip": "SPEAKER_0019_INTERVIEW_000826.wav",
+          "split": "train",
+          "duration_s": 10.15,
+          "words": 138,
+          "max_word_run": 102,
+          "max_word_run_token": "9",
+          "max_bigram_run": 51,
+          "max_bigram": "9 9",
+          "max_trigram_run": 34,
+          "max_trigram": "9 9 9",
+          "text_excerpt": "so good achi baat ye aur ek aur bohat important cheez jo maine observe ki ke ye gen z s jo hain na un ko branded wo jo …"
+        },
+        {
+          "clip": "SPEAKER_0001_ROADSIDE_INTERVIEW_000163.wav",
+          "split": "train",
+          "duration_s": 35.0,
+          "words": 141,
+          "max_word_run": 65,
+          "max_word_run_token": "nahi",
+          "max_bigram_run": 32,
+          "max_bigram": "nahi nahi",
+          "max_trigram_run": 21,
+          "max_trigram": "nahi nahi nahi",
+          "text_excerpt": "chai is good chai is very very good paani matlab patti bohat tez hai patti ke hisaab se bohat fit hai lekin doodh bohat…"
+        },
+        {
+          "clip": "SPEAKER_0041_PODCAST_003351.wav",
+          "split": "train",
+          "duration_s": 14.5,
+          "words": 36,
+          "max_word_run": 14,
+          "max_word_run_token": "tun",
+          "max_bigram_run": 7,
+          "max_bigram": "tun tun",
+          "max_trigram_run": 4,
+          "max_trigram": "tun tun tun",
+          "text_excerpt": "tun tun tun tun tun tun tun tun tun tun tun tun tun tun hello shark mera naam shehzad ghayas hai bachpan se hi mujhe ka…"
+        },
+        {
+          "clip": "SPEAKER_0474_FILM_005536.wav",
+          "split": "test",
+          "duration_s": 8.1,
+          "words": 14,
+          "max_word_run": 8,
+          "max_word_run_token": "bhaag",
+          "max_bigram_run": 4,
+          "max_bigram": "bhaag bhaag",
+          "max_trigram_run": 2,
+          "max_trigram": "bhaag bhaag bhaag",
+          "text_excerpt": "abe bhaag cut cut cut cut bhaag bhaag bhaag bhaag bhaag bhaag bhaag bhaag"
+        },
+        {
+          "clip": "SPEAKER_0178_COMEDY_SHOW_005390.wav",
+          "split": "train",
+          "duration_s": 11.1,
+          "words": 48,
+          "max_word_run": 7,
+          "max_word_run_token": "pit",
+          "max_bigram_run": 3,
+          "max_bigram": "pit pit",
+          "max_trigram_run": 2,
+          "max_trigram": "pit pit pit",
+          "text_excerpt": "neeche wali cheez ko tight kar lo aap to aap teerte rehte ho pit pit pit pit pit pit pit patti ye wo to kuch aur hi sce…"
+        },
+        {
+          "clip": "SPEAKER_0201_FILM_002606.wav",
+          "split": "test",
+          "duration_s": 9.2,
+          "words": 23,
+          "max_word_run": 7,
+          "max_word_run_token": "chhotto",
+          "max_bigram_run": 3,
+          "max_bigram": "chhotto chhotto",
+          "max_trigram_run": 2,
+          "max_trigram": "chhotto chhotto chhotto",
+          "text_excerpt": "chhotto chhotto chhotto chhotto chhotto chhotto chhotto kisne kya chhotto kisne kya ye nishuwaran gaari nikaalo is ko h…"
+        },
+        {
+          "clip": "SPEAKER_0206_INTERVIEW_013312.wav",
+          "split": "train",
+          "duration_s": 16.0,
+          "words": 56,
+          "max_word_run": 7,
+          "max_word_run_token": "no",
+          "max_bigram_run": 3,
+          "max_bigram": "no no",
+          "max_trigram_run": 2,
+          "max_trigram": "no no no",
+          "text_excerpt": "nahi aap aapne no body nahi kehna aapne select karna hai if you were to date will it be your co star or will it be can …"
+        },
+        {
+          "clip": "SPEAKER_0256_COMEDY_SHOW_007935.wav",
+          "split": "train",
+          "duration_s": 4.1,
+          "words": 11,
+          "max_word_run": 7,
+          "max_word_run_token": "no",
+          "max_bigram_run": 3,
+          "max_bigram": "no no",
+          "max_trigram_run": 2,
+          "max_trigram": "no no no",
+          "text_excerpt": "mother hote no no no no no no no not possible"
+        }
+      ]
+    },
+    "numeric_loop": {
+      "giant_digit_token_ge20": {
+        "rows": 3,
+        "hours": 0.019
+      },
+      "same_num_run_ge4": {
+        "rows": 3,
+        "hours": 0.0171
+      },
+      "arith_run_ge12": {
+        "rows": 2,
+        "hours": 0.0013
+      },
+      "digit_share_ge50pct_ge8_tokens": {
+        "rows": 4,
+        "hours": 0.0138
+      },
+      "hard_union": {
+        "rows": 9,
+        "hours": 0.0471,
+        "share_rows_pct": 0.06,
+        "by_split": {
+          "train": {
+            "rows": 8,
+            "hours": 0.0464
+          },
+          "test": {
+            "rows": 1,
+            "hours": 0.0007
+          }
+        }
+      },
+      "soft_long_digit_8_19": {
+        "rows": 2,
+        "hours": 0.0165
+      },
+      "soft_same_num_run_3": {
+        "rows": 3,
+        "hours": 0.0139
+      },
+      "soft_arith_run_5_11": {
+        "rows": 3,
+        "hours": 0.022
+      },
+      "rows": [
+        {
+          "clip": "SPEAKER_0010_FOOD_000232.wav",
+          "split": "train",
+          "duration_s": 2.1,
+          "giant_digit": false,
+          "max_digit_len": 4,
+          "same_num_run": 1,
+          "same_num_token": "1500",
+          "arith_run": 50,
+          "arith_step": 100,
+          "arith_first": "1500",
+          "digit_tokens": 50,
+          "digit_share": 0.926,
+          "words": 54,
+          "text_excerpt": "ye price aap ko 1500 1600 1700 1800 1900 2000 2100 2200 2300 2400 2500 2600 2700 2800 2900 3000 3100 3200 3300 3400 3500 3600 370…"
+        },
+        {
+          "clip": "SPEAKER_0019_INTERVIEW_000826.wav",
+          "split": "train",
+          "duration_s": 10.15,
+          "giant_digit": false,
+          "max_digit_len": 1,
+          "same_num_run": 102,
+          "same_num_token": "9",
+          "arith_run": 2,
+          "arith_step": 1,
+          "arith_first": "6",
+          "digit_tokens": 108,
+          "digit_share": 0.783,
+          "words": 138,
+          "text_excerpt": "so good achi baat ye aur ek aur bohat important cheez jo maine observe ki ke ye gen z s jo hain na un ko branded wo jo mehnge meh…"
+        },
+        {
+          "clip": "SPEAKER_0020_COMEDY_SHOW_000546.wav",
+          "split": "train",
+          "duration_s": 31.0,
+          "giant_digit": true,
+          "max_digit_len": 96,
+          "same_num_run": 1,
+          "same_num_token": "5",
+          "arith_run": 2,
+          "arith_step": 95,
+          "arith_first": "5",
+          "digit_tokens": 3,
+          "digit_share": 0.032,
+          "words": 93,
+          "text_excerpt": "abhi aap zikr bhi kar rahe thy ke wo nayi naare baazi waghaira ye wo kashmir mein main mushaira parh raha tha aise hi jese aap ta…"
+        },
+        {
+          "clip": "SPEAKER_0040_INTERVIEW_001783.wav",
+          "split": "train",
+          "duration_s": 35.0,
+          "giant_digit": false,
+          "max_digit_len": 2,
+          "same_num_run": 1,
+          "same_num_token": "20",
+          "arith_run": 2,
+          "arith_step": 10,
+          "arith_first": "20",
+          "digit_tokens": 83,
+          "digit_share": 0.954,
+          "words": 87,
+          "text_excerpt": "ans bas iks iks 20 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30 25 30…"
+        },
+        {
+          "clip": "SPEAKER_0056_FOOD_001224.wav",
+          "split": "train",
+          "duration_s": 17.2,
+          "giant_digit": true,
+          "max_digit_len": 203,
+          "same_num_run": 2,
+          "same_num_token": "15",
+          "arith_run": 1,
+          "arith_step": null,
+          "arith_first": null,
+          "digit_tokens": 6,
+          "digit_share": 0.176,
+          "words": 34,
+          "text_excerpt": "okay ho gaya ji okay ye aap ke saamne hai youtube premium se aaye hain 15 dollar 15 15 dollar aur watch page adds se aaye hain ji…"
+        },
+        {
+          "clip": "SPEAKER_0098_ROADSIDE_INTERVIEW_001992.wav",
+          "split": "train",
+          "duration_s": 29.93,
+          "giant_digit": false,
+          "max_digit_len": 5,
+          "same_num_run": 4,
+          "same_num_token": "12",
+          "arith_run": 2,
+          "arith_step": -9900,
+          "arith_first": "10000",
+          "digit_tokens": 14,
+          "digit_share": 0.102,
+          "words": 137,
+          "text_excerpt": "haan i think masla wohi hai na ke jab wo ek aap jaisa superstar instagram artist aata hai aur aa ke kahahta hai main ek series ba…"
+        },
+        {
+          "clip": "SPEAKER_0135_VLOGS_002870.wav",
+          "split": "train",
+          "duration_s": 21.32,
+          "giant_digit": false,
+          "max_digit_len": 2,
+          "same_num_run": 5,
+          "same_num_token": "24",
+          "arith_run": 1,
+          "arith_step": null,
+          "arith_first": null,
+          "digit_tokens": 5,
+          "digit_share": 0.064,
+          "words": 78,
+          "text_excerpt": "aa makeup artist hona bhi na asaan nahi hai theek hai but amma keh rahi hain to definitely i would love to do that theek hai ab h…"
+        },
+        {
+          "clip": "SPEAKER_0191_VLOGS_003597.wav",
+          "split": "train",
+          "duration_s": 20.18,
+          "giant_digit": true,
+          "max_digit_len": 195,
+          "same_num_run": 1,
+          "same_num_token": "500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "arith_run": 1,
+          "arith_step": null,
+          "arith_first": null,
+          "digit_tokens": 1,
+          "digit_share": 0.025,
+          "words": 40,
+          "text_excerpt": "basically ek myth ye hai ke agar aap gaari ke upar bohat zyada tape lagaate hain aur is tape se aap crane se gaari ko uthaane ki …"
+        },
+        {
+          "clip": "SPEAKER_0692_DRAMA_007270.wav",
+          "split": "test",
+          "duration_s": 2.56,
+          "giant_digit": false,
+          "max_digit_len": 4,
+          "same_num_run": 1,
+          "same_num_token": "1300",
+          "arith_run": 50,
+          "arith_step": 1,
+          "arith_first": "1300",
+          "digit_tokens": 51,
+          "digit_share": 0.981,
+          "words": 52,
+          "text_excerpt": "thirteen 1300 1301 1302 1303 1304 1305 1306 1307 1308 1309 1310 1311 1312 1313 1314 1315 1316 1317 1318 1319 1320 1321 1322 1323 …"
+        }
+      ]
+    },
+    "length_ratio": {
+      "distribution": {
+        "n": 16021,
+        "min": 0.227,
+        "p1": 0.818,
+        "p5": 0.909,
+        "p10": 0.936,
+        "p25": 0.966,
+        "median": 1.0,
+        "mean": 0.99,
+        "p75": 1.0,
+        "p90": 1.0,
+        "p95": 1.029,
+        "p99": 1.125,
+        "max": 51.5
+      },
+      "lt_0.4": {
+        "rows": 7,
+        "hours": 0.0141
+      },
+      "lt_0.5": {
+        "rows": 11,
+        "hours": 0.0363
+      },
+      "[0.5,0.6)": {
+        "rows": 18,
+        "hours": 0.0374
+      },
+      "gt_1.5": {
+        "rows": 30,
+        "hours": 0.132
+      },
+      "gt_2.0": {
+        "rows": 18,
+        "hours": 0.0712
+      },
+      "gt_2.5": {
+        "rows": 16,
+        "hours": 0.0538
+      },
+      "gt_3.0": {
+        "rows": 13,
+        "hours": 0.0354
+      },
+      "hard_union_lt0.5_or_gt2.0": {
+        "rows": 29,
+        "hours": 0.1075,
+        "share_rows_pct": 0.18,
+        "low_lt_0.5": {
+          "rows": 11,
+          "hours": 0.0363
+        },
+        "high_gt_2.0": {
+          "rows": 18,
+          "hours": 0.0712
+        },
+        "by_split": {
+          "train": {
+            "rows": 24,
+            "hours": 0.0914
+          },
+          "test": {
+            "rows": 5,
+            "hours": 0.016
+          }
+        }
+      },
+      "rows": [
+        {
+          "clip": "SPEAKER_0098_ROADSIDE_INTERVIEW_002127.wav",
+          "split": "train",
+          "duration_s": 25.0,
+          "words": 25,
+          "source_words": 110,
+          "ratio": 0.227,
+          "other_hard_flags": [],
+          "text_excerpt": "ion is pe hume jo hai wo an important thing in the world we re very grateful for that we re very grateful for…",
+          "source_excerpt": "ایون اس پہ ہمیں جو ہے وہ ایکوپمنٹ میں انہوں نے سپورٹ کیا تو…"
+        },
+        {
+          "clip": "SPEAKER_0001_ROADSIDE_INTERVIEW_000118.wav",
+          "split": "train",
+          "duration_s": 16.5,
+          "words": 16,
+          "source_words": 63,
+          "ratio": 0.254,
+          "other_hard_flags": [],
+          "text_excerpt": "150 chalein gaye 350 left thank you ji thank you allah hafiz allah hafiz allah allah",
+          "source_excerpt": "150 چلیں گئے 350 left. Thank you جی. Thank you. اللہ حافظ۔ …"
+        },
+        {
+          "clip": "SPEAKER_0179_COMEDY_SHOW_005304.wav",
+          "split": "train",
+          "duration_s": 1.65,
+          "words": 1,
+          "source_words": 3,
+          "ratio": 0.333,
+          "other_hard_flags": [
+            "short_lt_min_words"
+          ],
+          "text_excerpt": "karenge",
+          "source_excerpt": "کریں گے Um"
+        },
+        {
+          "clip": "SPEAKER_0281_COMEDY_SHOW_009153.wav",
+          "split": "train",
+          "duration_s": 1.25,
+          "words": 1,
+          "source_words": 3,
+          "ratio": 0.333,
+          "other_hard_flags": [
+            "short_lt_min_words"
+          ],
+          "text_excerpt": "marilyn",
+          "source_excerpt": "uh Marilyn میں"
+        },
+        {
+          "clip": "SPEAKER_0143_DRAMA_001113.wav",
+          "split": "train",
+          "duration_s": 1.81,
+          "words": 1,
+          "source_words": 3,
+          "ratio": 0.333,
+          "other_hard_flags": [
+            "short_lt_min_words"
+          ],
+          "text_excerpt": "50000",
+          "source_excerpt": "um پچاس ہزار"
+        },
+        {
+          "clip": "SPEAKER_0311_DRAMA_003507.wav",
+          "split": "train",
+          "duration_s": 1.53,
+          "words": 1,
+          "source_words": 3,
+          "ratio": 0.333,
+          "other_hard_flags": [
+            "short_lt_min_words"
+          ],
+          "text_excerpt": "50000",
+          "source_excerpt": "Um, پچاس ہزار"
+        },
+        {
+          "clip": "SPEAKER_0197_FILM_002093.wav",
+          "split": "test",
+          "duration_s": 3.04,
+          "words": 1,
+          "source_words": 3,
+          "ratio": 0.333,
+          "other_hard_flags": [
+            "short_lt_min_words"
+          ],
+          "text_excerpt": "chalein",
+          "source_excerpt": "چلیں؟ Hmm hmm"
+        },
+        {
+          "clip": "SPEAKER_0064_VLOGS_001522.wav",
+          "split": "train",
+          "duration_s": 34.6,
+          "words": 58,
+          "source_words": 142,
+          "ratio": 0.408,
+          "other_hard_flags": [],
+          "text_excerpt": "luminous lageingi yahan pe aap dekh sakte ho ke maine lashes ko curl kar liya is ke baad yahan pe main settin…",
+          "source_excerpt": "luminous لگیں گی۔ یہاں پہ آپ دیکھ سکتے ہو کہ میں نے لیشیز ک…"
+        },
+        {
+          "clip": "SPEAKER_0275_COMEDY_SHOW_008537.wav",
+          "split": "train",
+          "duration_s": 7.1,
+          "words": 5,
+          "source_words": 12,
+          "ratio": 0.417,
+          "other_hard_flags": [],
+          "text_excerpt": "is ka matlab samajhe diya",
+          "source_excerpt": "Oh oh oh oh oh oh oh. اس کا مطلب سمجھے دیا؟"
+        },
+        {
+          "clip": "SPEAKER_0191_VLOGS_003597.wav",
+          "split": "train",
+          "duration_s": 20.18,
+          "words": 40,
+          "source_words": 85,
+          "ratio": 0.471,
+          "other_hard_flags": [
+            "numeric_loop"
+          ],
+          "text_excerpt": "basically ek myth ye hai ke agar aap gaari ke upar bohat zyada tape lagaate hain aur is tape se aap crane se …",
+          "source_excerpt": "Basically, ایک myth یہ ہے کہ اگر آپ گاڑی کے اوپر بہت زیادہ …"
+        },
+        {
+          "clip": "SPEAKER_0165_NEWS_001202.wav",
+          "split": "test",
+          "duration_s": 18.0,
+          "words": 33,
+          "source_words": 69,
+          "ratio": 0.478,
+          "other_hard_flags": [],
+          "text_excerpt": "aur t20 world cup mein shirkat ke liye english team ko sri lanka mein white baal series khelni hai dono chara…",
+          "source_excerpt": "اور T20 ورلڈ کپ میں شرکت کے لیے انگلینڈ کے پاکستانی نژاد کھ…"
+        },
+        {
+          "clip": "SPEAKER_0033_FOOD_000768.wav",
+          "split": "train",
+          "duration_s": 28.0,
+          "words": 235,
+          "source_words": 113,
+          "ratio": 2.08,
+          "other_hard_flags": [
+            "long_ge_max_words",
+            "repetition_loop"
+          ],
+          "text_excerpt": "chalein ab hum tawa kabab ki sauce ready karte hain to is ke liye humne jo cheezein chahiye masalon mein humn…",
+          "source_excerpt": "چلیں اب ہم توا کباب کی سوس ریڈی کرتے ہیں۔ تو اس کے لیے ہم ن…"
+        },
+        {
+          "clip": "SPEAKER_0091_INTERVIEW_005501.wav",
+          "split": "train",
+          "duration_s": 34.6,
+          "words": 216,
+          "source_words": 95,
+          "ratio": 2.274,
+          "other_hard_flags": [
+            "long_ge_max_words"
+          ],
+          "text_excerpt": "moisturizer awnighter mein logon ko aiki hota hai aur ye jo cream hai ye water base hai is se aap jitna bhi l…",
+          "source_excerpt": "موئسچرائزر ایون ونٹر میں لوگوں کو ایکنی ہوتا ہے اور یہ جو ک…"
+        },
+        {
+          "clip": "SPEAKER_0064_FOOD_001421.wav",
+          "split": "train",
+          "duration_s": 35.0,
+          "words": 256,
+          "source_words": 101,
+          "ratio": 2.535,
+          "other_hard_flags": [
+            "long_ge_max_words",
+            "repetition_loop"
+          ],
+          "text_excerpt": "aa when i do i j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j h j …",
+          "source_excerpt": "آ ویکھو جی جیہڑے گولڈ دے شوقین نیں او گولڈ ویکھ کے خوش ہون …"
+        },
+        {
+          "clip": "SPEAKER_0055_INTERVIEW_003337.wav",
+          "split": "train",
+          "duration_s": 27.2,
+          "words": 251,
+          "source_words": 98,
+          "ratio": 2.561,
+          "other_hard_flags": [
+            "long_ge_max_words",
+            "repetition_loop"
+          ],
+          "text_excerpt": "khirdari khirdari si aur itne ache fruit base scrub scrub scrub scrub scrub scrub scrub scrub scrub scrub scr…",
+          "source_excerpt": "کھردری کھردری سی اور اتنے اچھے فروٹ بیسڈ scrubs آ گئے ہیں l…"
+        },
+        {
+          "clip": "SPEAKER_0462_FILM_005465.wav",
+          "split": "train",
+          "duration_s": 4.0,
+          "words": 3,
+          "source_words": 1,
+          "ratio": 3.0,
+          "other_hard_flags": [],
+          "text_excerpt": "hanging action hanging",
+          "source_excerpt": "(ہمنگ) Action (ہمنگ)"
+        },
+        {
+          "clip": "SPEAKER_0048_VLOGS_001034.wav",
+          "split": "train",
+          "duration_s": 22.3,
+          "words": 255,
+          "source_words": 82,
+          "ratio": 3.11,
+          "other_hard_flags": [
+            "long_ge_max_words",
+            "repetition_loop"
+          ],
+          "text_excerpt": "okay i did i did i did ab four aaya hai press the button labelled four okay okay okay okay okay okay okay oka…",
+          "source_excerpt": "Okay, I did, I did, I did. اب فور آیا ہے. press the button …"
+        },
+        {
+          "clip": "SPEAKER_0019_INTERVIEW_000826.wav",
+          "split": "train",
+          "duration_s": 10.15,
+          "words": 138,
+          "source_words": 41,
+          "ratio": 3.366,
+          "other_hard_flags": [
+            "repetition_loop",
+            "numeric_loop"
+          ],
+          "text_excerpt": "so good achi baat ye aur ek aur bohat important cheez jo maine observe ki ke ye gen z s jo hain na un ko bran…",
+          "source_excerpt": "so good اچھی بات یہ اور ایک اور بہت important چیز جو میں نے…"
+        },
+        {
+          "clip": "SPEAKER_0003_FILM_000018.wav",
+          "split": "test",
+          "duration_s": 19.1,
+          "words": 132,
+          "source_words": 39,
+          "ratio": 3.385,
+          "other_hard_flags": [
+            "repetition_loop"
+          ],
+          "text_excerpt": "ho dil mein zara space barha voice mein thora base barha phir ishq lara ishq lara ishq lara phir ishq lara is…",
+          "source_excerpt": "ہو دل میں ذرا space بڑھا، voice میں تھوڑا base بڑھا۔ پھر عش…"
+        },
+        {
+          "clip": "SPEAKER_0208_FILM_002564.wav",
+          "split": "train",
+          "duration_s": 11.0,
+          "words": 256,
+          "source_words": 74,
+          "ratio": 3.459,
+          "other_hard_flags": [
+            "long_ge_max_words",
+            "repetition_loop"
+          ],
+          "text_excerpt": "sa sa ni sa sa ni sa ni sa sa ni sa sa ni sa sa ni sa sa ni sa sa ni sa sa ni sa sa ni sa sa ni sa sa ni sa s…",
+          "source_excerpt": "سا سا نی سا سا نی سا نی سا سا نی سا سا نی سا سا نی سا سا نی…"
+        },
+        {
+          "clip": "SPEAKER_0003_FILM_000012.wav",
+          "split": "test",
+          "duration_s": 15.0,
+          "words": 131,
+          "source_words": 37,
+          "ratio": 3.541,
+          "other_hard_flags": [
+            "repetition_loop"
+          ],
+          "text_excerpt": "ye hota hai larka rapper banda kitni attitude dikha phir ishq lara ishq lara ishq lara phir ishq lara ishq la…",
+          "source_excerpt": "یہ ہوتا ہے لڑکا، ریپر بندہ، کتنی attitude دکھا۔ پھر عشق لڑا…"
+        },
+        {
+          "clip": "SPEAKER_0192_INTERVIEW_011920.wav",
+          "split": "train",
+          "duration_s": 14.0,
+          "words": 241,
+          "source_words": 48,
+          "ratio": 5.021,
+          "other_hard_flags": [
+            "long_ge_max_words",
+            "repetition_loop"
+          ],
+          "text_excerpt": "wo agar suddenly koi aap se kahe ke aap hans ke dikhaein to hansna ek art hota hai aur jis tarah hum raag pe …",
+          "source_excerpt": "وہ اگر suddenly کوئی آپ سے کہے کہ آپ ہنس کے دکھائیں، تو ہنس…"
+        },
+        {
+          "clip": "SPEAKER_0019_ROADSIDE_INTERVIEW_000562.wav",
+          "split": "train",
+          "duration_s": 11.2,
+          "words": 128,
+          "source_words": 18,
+          "ratio": 7.111,
+          "other_hard_flags": [
+            "repetition_loop"
+          ],
+          "text_excerpt": "kya lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo lobo …",
+          "source_excerpt": "کیا؟ Lobo L.O.B.O جو بو ہیلو بیو Lobo Lobo L.O.B.O Lobo hel…"
+        },
+        {
+          "clip": "SPEAKER_0010_FOOD_000232.wav",
+          "split": "train",
+          "duration_s": 2.1,
+          "words": 54,
+          "source_words": 6,
+          "ratio": 9.0,
+          "other_hard_flags": [
+            "numeric_loop"
+          ],
+          "text_excerpt": "ye price aap ko 1500 1600 1700 1800 1900 2000 2100 2200 2300 2400 2500 2600 2700 2800 2900 3000 3100 3200 330…",
+          "source_excerpt": "یہ price آپ کو پندرہ سو"
+        },
+        {
+          "clip": "SPEAKER_0692_DRAMA_007270.wav",
+          "split": "test",
+          "duration_s": 2.56,
+          "words": 52,
+          "source_words": 5,
+          "ratio": 10.4,
+          "other_hard_flags": [
+            "numeric_loop"
+          ],
+          "text_excerpt": "thirteen 1300 1301 1302 1303 1304 1305 1306 1307 1308 1309 1310 1311 1312 1313 1314 1315 1316 1317 1318 1319 …",
+          "source_excerpt": "thirteen سو انہتر، ہے نا؟"
+        },
+        {
+          "clip": "SPEAKER_0184_COMEDY_SHOW_005515.wav",
+          "split": "train",
+          "duration_s": 7.04,
+          "words": 252,
+          "source_words": 20,
+          "ratio": 12.6,
+          "other_hard_flags": [
+            "long_ge_max_words",
+            "repetition_loop"
+          ],
+          "text_excerpt": "okay awaaz aane lag gayi tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik tik …",
+          "source_excerpt": "Okay. آواز آنے لگ گئی۔ ٹک ٹک ٹک ٹک ٹک ٹک ٹک ٹک۔ ابے ابے بھا…"
+        },
+        {
+          "clip": "SPEAKER_0178_COMEDY_SHOW_005374.wav",
+          "split": "train",
+          "duration_s": 5.1,
+          "words": 255,
+          "source_words": 19,
+          "ratio": 13.421,
+          "other_hard_flags": [
+            "long_ge_max_words",
+            "repetition_loop"
+          ],
+          "text_excerpt": "bhai wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah wah …",
+          "source_excerpt": "بھائی واہ واہ واہ واہ واہ واہ واہ واہ۔ TV پہ یہ دکھانا بہت …"
+        },
+        {
+          "clip": "SPEAKER_0058_FILM_000607.wav",
+          "split": "train",
+          "duration_s": 5.9,
+          "words": 253,
+          "source_words": 16,
+          "ratio": 15.812,
+          "other_hard_flags": [
+            "long_ge_max_words",
+            "repetition_loop"
+          ],
+          "text_excerpt": "o s waaste ke teri film di heroine koi hr a h b b b b b b b b b b b b b b b b b b b b b b b b b b b b b b b b…",
+          "source_excerpt": "او ایس واسطے کہ تیری فلم دی ہیروئن کوئی ہور اے۔ I believe h…"
+        },
+        {
+          "clip": "SPEAKER_1455_DRAMA_013801.wav",
+          "split": "train",
+          "duration_s": 2.0,
+          "words": 103,
+          "source_words": 2,
+          "ratio": 51.5,
+          "other_hard_flags": [
+            "repetition_loop"
+          ],
+          "text_excerpt": "waalaikum assalam waalaikum assalam waalaikum assalam waalaikum assalam waalaikum assalam waalaikum assalam w…",
+          "source_excerpt": "وعلیکم Congratulations"
+        }
+      ]
+    },
+    "union": {
+      "non_duration_rules_union": {
+        "rows": 424,
+        "hours": 2.1329,
+        "share_rows_pct": 2.65,
+        "by_split": {
+          "train": {
+            "rows": 396,
+            "hours": 1.9938
+          },
+          "test": {
+            "rows": 28,
+            "hours": 0.1391
+          }
+        }
+      },
+      "degeneration_only_union": {
+        "rows": 358,
+        "hours": 1.6986,
+        "share_rows_pct": 2.23,
+        "by_split": {
+          "train": {
+            "rows": 337,
+            "hours": 1.6033
+          },
+          "test": {
+            "rows": 21,
+            "hours": 0.0953
+          }
+        }
+      },
+      "all_hard_rules_union_incl_duration": {
+        "rows": 3308,
+        "hours": 29.0603,
+        "share_rows_pct": 20.65
+      },
+      "pairwise_overlap_rows": {
+        "duration_over_cap": {
+          "duration_over_cap": 2999,
+          "non_ascii_script": 36,
+          "short_lt_min_words": 0,
+          "long_ge_max_words": 3,
+          "repetition_loop": 76,
+          "numeric_loop": 3,
+          "length_ratio_outlier": 3
+        },
+        "non_ascii_script": {
+          "duration_over_cap": 36,
+          "non_ascii_script": 68,
+          "short_lt_min_words": 0,
+          "long_ge_max_words": 0,
+          "repetition_loop": 2,
+          "numeric_loop": 0,
+          "length_ratio_outlier": 0
+        },
+        "short_lt_min_words": {
+          "duration_over_cap": 0,
+          "non_ascii_script": 0,
+          "short_lt_min_words": 24,
+          "long_ge_max_words": 0,
+          "repetition_loop": 0,
+          "numeric_loop": 0,
+          "length_ratio_outlier": 5
+        },
+        "long_ge_max_words": {
+          "duration_over_cap": 3,
+          "non_ascii_script": 0,
+          "short_lt_min_words": 0,
+          "long_ge_max_words": 11,
+          "repetition_loop": 9,
+          "numeric_loop": 0,
+          "length_ratio_outlier": 10
+        },
+        "repetition_loop": {
+          "duration_over_cap": 76,
+          "non_ascii_script": 2,
+          "short_lt_min_words": 0,
+          "long_ge_max_words": 9,
+          "repetition_loop": 321,
+          "numeric_loop": 4,
+          "length_ratio_outlier": 14
+        },
+        "numeric_loop": {
+          "duration_over_cap": 3,
+          "non_ascii_script": 0,
+          "short_lt_min_words": 0,
+          "long_ge_max_words": 0,
+          "repetition_loop": 4,
+          "numeric_loop": 9,
+          "length_ratio_outlier": 4
+        },
+        "length_ratio_outlier": {
+          "duration_over_cap": 3,
+          "non_ascii_script": 0,
+          "short_lt_min_words": 5,
+          "long_ge_max_words": 10,
+          "repetition_loop": 14,
+          "numeric_loop": 4,
+          "length_ratio_outlier": 29
+        }
+      },
+      "multi_flag_rows": {
+        "text_rules": 28,
+        "all_rules": 138
+      }
+    }
+  },
+  "duplicates": {
+    "exact_text_roman": {
+      "unique": 15685,
+      "dup_groups": 256,
+      "rows_in_dup_groups": 592,
+      "redundant_rows": 336,
+      "redundant_hours": 0.6391,
+      "max_group_size": 9,
+      "by_split": {
+        "train": {
+          "unique": 14774,
+          "dup_groups": 200,
+          "rows_in_dup_groups": 447,
+          "redundant_rows": 247
+        },
+        "test": {
+          "unique": 984,
+          "dup_groups": 16,
+          "rows_in_dup_groups": 32,
+          "redundant_rows": 16
+        }
+      },
+      "cross_split": {
+        "shared_distinct_texts": 73,
+        "test_rows": 75,
+        "test_hours": 0.1613,
+        "train_rows": 118,
+        "train_hours": 0.22
+      },
+      "top_groups": [
+        {
+          "count": 9,
+          "text": "bye allah hafiz",
+          "splits": {
+            "test": 1,
+            "train": 8
+          },
+          "categories": [
+            "DRAMA",
+            "FOOD"
+          ],
+          "speakers": 9,
+          "clips": [
+            "SPEAKER_1237_DRAMA_011751.wav",
+            "SPEAKER_0003_FOOD_000137.wav",
+            "SPEAKER_0017_FOOD_000425.wav",
+            "SPEAKER_0029_FOOD_000677.wav",
+            "SPEAKER_0031_FOOD_000712.wav",
+            "SPEAKER_0032_FOOD_000761.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "aap ki wajah se bohat hurt hue hain",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0731_DRAMA_007590.wav",
+            "SPEAKER_0756_DRAMA_007880.wav",
+            "SPEAKER_0785_DRAMA_008117.wav",
+            "SPEAKER_1156_DRAMA_011200.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "ary hello aap kaise",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0446_DRAMA_004999.wav",
+            "SPEAKER_0455_DRAMA_005265.wav",
+            "SPEAKER_0474_DRAMA_005502.wav",
+            "SPEAKER_1456_DRAMA_013840.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "aur waise bhi abhi engagement ki rasm start nahi hui hai to tumhe abhi se ghar jaane ki par gayi hai",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0446_DRAMA_005026.wav",
+            "SPEAKER_0455_DRAMA_005291.wav",
+            "SPEAKER_1197_DRAMA_011406.wav",
+            "SPEAKER_1201_DRAMA_011433.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "haan haan theek hai tum pareshan nahi ho main tumhe khud call kar lungi aur apna bohat khayal rakho na dekho kitne weak lag rahe ho",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_1121_DRAMA_010986.wav",
+            "SPEAKER_0770_DRAMA_008050.wav",
+            "SPEAKER_0799_DRAMA_008285.wav",
+            "SPEAKER_0728_DRAMA_007801.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "hello viewers drama serial ke aaghaaz ek kahaani jo gaon ke saada magar hunrimand larki zarish se shuru hoti hai jo apne khowaboon ko poora karne ke liye ek bare shehar ke rukh karti hai viewers zarish ka taalluq ek ghareeb khaandaan se hai lekin us ke khowab bare hain wo apni maan ke ilaaj ke liye paise kamaana chahti hai aur apne bhai ko taleem dillwaana chahti hai kyunke wo ek ghareeb khaandaan se taalluq rakhti hai",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 1,
+          "clips": [
+            "SPEAKER_0898_DRAMA_009095.wav",
+            "SPEAKER_0898_DRAMA_009125.wav",
+            "SPEAKER_0898_DRAMA_009155.wav",
+            "SPEAKER_0898_DRAMA_009165.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "ice cream mein khaoungi ya tum khaoge",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0737_DRAMA_007661.wav",
+            "SPEAKER_0790_DRAMA_008182.wav",
+            "SPEAKER_1026_DRAMA_010327.wav",
+            "SPEAKER_0761_DRAMA_007947.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "just relax theek ho jaayega",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0447_DRAMA_005165.wav",
+            "SPEAKER_0462_DRAMA_005422.wav",
+            "SPEAKER_0482_DRAMA_005657.wav",
+            "SPEAKER_1402_DRAMA_013441.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "lekin please abhi abhi mat socho un cheezon ke baare mein",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0010_DRAMA_000126.wav",
+            "SPEAKER_0293_DRAMA_003160.wav",
+            "SPEAKER_1174_DRAMA_011283.wav",
+            "SPEAKER_1172_DRAMA_011272.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "mama wo main medicines lene ja rahi thi",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0728_DRAMA_007777.wav",
+            "SPEAKER_0799_DRAMA_008261.wav",
+            "SPEAKER_0770_DRAMA_008026.wav",
+            "SPEAKER_1121_DRAMA_010961.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "mera job interview hai dua karna ke meri selection ho jaaye",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0113_DRAMA_000859.wav",
+            "SPEAKER_0451_DRAMA_005236.wav",
+            "SPEAKER_0472_DRAMA_005474.wav",
+            "SPEAKER_0491_DRAMA_005708.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "mujhe aap ki ye baat bohat achi lagti hai ke aap doosron ko respect deti hain",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0322_DRAMA_003706.wav",
+            "SPEAKER_0447_DRAMA_005248.wav",
+            "SPEAKER_0471_DRAMA_005486.wav",
+            "SPEAKER_0490_DRAMA_005720.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "nahi aap khaana khaayein main aaungi to shayad aap comfortable na hoon",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0119_DRAMA_000878.wav",
+            "SPEAKER_1000_DRAMA_009849.wav",
+            "SPEAKER_1392_DRAMA_013334.wav",
+            "SPEAKER_0591_DRAMA_006609.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "sonia agar tumhara dil chah raha hai abbu se milne ka to tum chali jaao main pick kar lunga shaam ko",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0293_DRAMA_003299.wav",
+            "SPEAKER_0336_DRAMA_003801.wav",
+            "SPEAKER_0917_DRAMA_009307.wav",
+            "SPEAKER_1032_DRAMA_010352.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "tumne lagaayi thi maine nahi tumne mere bag mein kyun rakha tha ye lighter batao jawab do maryam kyun rakha tha haan ye tum kya keh rahi ho tum aise nahi maanogi i knew it aise nahi bataungi tum kya keh rahi ho",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0005_DRAMA_000055.wav",
+            "SPEAKER_0446_DRAMA_005099.wav",
+            "SPEAKER_0460_DRAMA_005358.wav",
+            "SPEAKER_0480_DRAMA_005593.wav"
+          ]
+        }
+      ]
+    },
+    "exact_roman_raw": {
+      "unique": 15686,
+      "dup_groups": 255,
+      "rows_in_dup_groups": 590,
+      "redundant_rows": 335,
+      "redundant_hours": 0.6321,
+      "max_group_size": 9,
+      "by_split": {
+        "train": {
+          "unique": 14775,
+          "dup_groups": 199,
+          "rows_in_dup_groups": 445,
+          "redundant_rows": 246
+        },
+        "test": {
+          "unique": 984,
+          "dup_groups": 16,
+          "rows_in_dup_groups": 32,
+          "redundant_rows": 16
+        }
+      },
+      "cross_split": {
+        "shared_distinct_texts": 73,
+        "test_rows": 75,
+        "test_hours": 0.1613,
+        "train_rows": 118,
+        "train_hours": 0.22
+      },
+      "top_groups": [
+        {
+          "count": 9,
+          "text": "bye allah hafiz",
+          "splits": {
+            "test": 1,
+            "train": 8
+          },
+          "categories": [
+            "DRAMA",
+            "FOOD"
+          ],
+          "speakers": 9,
+          "clips": [
+            "SPEAKER_1237_DRAMA_011751.wav",
+            "SPEAKER_0003_FOOD_000137.wav",
+            "SPEAKER_0017_FOOD_000425.wav",
+            "SPEAKER_0029_FOOD_000677.wav",
+            "SPEAKER_0031_FOOD_000712.wav",
+            "SPEAKER_0032_FOOD_000761.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "aap ki wajah se bohat hurt hue hain",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0731_DRAMA_007590.wav",
+            "SPEAKER_0756_DRAMA_007880.wav",
+            "SPEAKER_0785_DRAMA_008117.wav",
+            "SPEAKER_1156_DRAMA_011200.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "ary hello aap kaise",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0446_DRAMA_004999.wav",
+            "SPEAKER_0455_DRAMA_005265.wav",
+            "SPEAKER_0474_DRAMA_005502.wav",
+            "SPEAKER_1456_DRAMA_013840.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "aur waise bhi abhi engagement ki rasm start nahi hui hai to tumhe abhi se ghar jaane ki par gayi hai",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0446_DRAMA_005026.wav",
+            "SPEAKER_0455_DRAMA_005291.wav",
+            "SPEAKER_1197_DRAMA_011406.wav",
+            "SPEAKER_1201_DRAMA_011433.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "haan haan theek hai tum pareshan nahi ho main tumhe khud call kar lungi aur apna bohat khayal rakho na dekho kitne weak lag rahe ho",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_1121_DRAMA_010986.wav",
+            "SPEAKER_0770_DRAMA_008050.wav",
+            "SPEAKER_0799_DRAMA_008285.wav",
+            "SPEAKER_0728_DRAMA_007801.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "hello viewers drama serial ke aaghaaz ek kahaani jo gaon ke saada magar hunrimand larki zarish se shuru hoti hai jo apne khowaboon ko poora karne ke liye ek bare shehar ke rukh karti hai viewers zarish ka taalluq ek ghareeb khaandaan se hai lekin us ke khowab bare hain wo apni maan ke ilaaj ke liye paise kamaana chahti hai aur apne bhai ko taleem dillwaana chahti hai kyunke wo ek ghareeb khaandaan se taalluq rakhti hai",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 1,
+          "clips": [
+            "SPEAKER_0898_DRAMA_009095.wav",
+            "SPEAKER_0898_DRAMA_009125.wav",
+            "SPEAKER_0898_DRAMA_009155.wav",
+            "SPEAKER_0898_DRAMA_009165.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "ice cream mein khaoungi ya tum khaoge",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0737_DRAMA_007661.wav",
+            "SPEAKER_0790_DRAMA_008182.wav",
+            "SPEAKER_1026_DRAMA_010327.wav",
+            "SPEAKER_0761_DRAMA_007947.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "just relax theek ho jaayega",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0447_DRAMA_005165.wav",
+            "SPEAKER_0462_DRAMA_005422.wav",
+            "SPEAKER_0482_DRAMA_005657.wav",
+            "SPEAKER_1402_DRAMA_013441.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "lekin please abhi abhi mat socho un cheezon ke baare mein",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0010_DRAMA_000126.wav",
+            "SPEAKER_0293_DRAMA_003160.wav",
+            "SPEAKER_1174_DRAMA_011283.wav",
+            "SPEAKER_1172_DRAMA_011272.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "mama wo main medicines lene ja rahi thi",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0728_DRAMA_007777.wav",
+            "SPEAKER_0799_DRAMA_008261.wav",
+            "SPEAKER_0770_DRAMA_008026.wav",
+            "SPEAKER_1121_DRAMA_010961.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "mera job interview hai dua karna ke meri selection ho jaaye",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0113_DRAMA_000859.wav",
+            "SPEAKER_0451_DRAMA_005236.wav",
+            "SPEAKER_0472_DRAMA_005474.wav",
+            "SPEAKER_0491_DRAMA_005708.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "mujhe aap ki ye baat bohat achi lagti hai ke aap doosron ko respect deti hain",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0322_DRAMA_003706.wav",
+            "SPEAKER_0447_DRAMA_005248.wav",
+            "SPEAKER_0471_DRAMA_005486.wav",
+            "SPEAKER_0490_DRAMA_005720.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "nahi aap khaana khaayein main aaungi to shayad aap comfortable na hoon",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0119_DRAMA_000878.wav",
+            "SPEAKER_1000_DRAMA_009849.wav",
+            "SPEAKER_1392_DRAMA_013334.wav",
+            "SPEAKER_0591_DRAMA_006609.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "sonia agar tumhara dil chah raha hai abbu se milne ka to tum chali jaao main pick kar lunga shaam ko",
+          "splits": {
+            "train": 4
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0293_DRAMA_003299.wav",
+            "SPEAKER_0336_DRAMA_003801.wav",
+            "SPEAKER_0917_DRAMA_009307.wav",
+            "SPEAKER_1032_DRAMA_010352.wav"
+          ]
+        },
+        {
+          "count": 4,
+          "text": "tumne lagaayi thi maine nahi tumne mere bag mein kyun rakha tha ye lighter batao jawab do maryam kyun rakha tha haan ye tum kya keh rahi ho tum aise nahi maanogi i knew it aise nahi bataungi tum kya keh rahi ho",
+          "splits": {
+            "train": 3,
+            "test": 1
+          },
+          "categories": [
+            "DRAMA"
+          ],
+          "speakers": 4,
+          "clips": [
+            "SPEAKER_0005_DRAMA_000055.wav",
+            "SPEAKER_0446_DRAMA_005099.wav",
+            "SPEAKER_0460_DRAMA_005358.wav",
+            "SPEAKER_0480_DRAMA_005593.wav"
+          ]
+        }
+      ]
+    },
+    "exact_normalized_eval_text": {
+      "unique": 15685,
+      "dup_groups": 256,
+      "rows_in_dup_groups": 592,
+      "redundant_rows": 336,
+      "identical_to_text_roman_grouping": false
+    },
+    "ngram_13_raw_manifest": {
+      "n": 13,
+      "test_rows_sharing_with_train": {
+        "rows": 237,
+        "hours": 1.112,
+        "share_rows_pct": 23.7
+      },
+      "train_rows_sharing_with_test": {
+        "rows": 310,
+        "hours": 1.3112,
+        "share_rows_pct": 2.06
+      },
+      "train_rows_sharing_with_another_train_row": {
+        "rows": 1252,
+        "hours": 5.2775,
+        "share_rows_pct": 8.33
+      },
+      "test_rows_sharing_with_another_test_row": {
+        "rows": 118,
+        "hours": 0.6118,
+        "share_rows_pct": 11.8
+      },
+      "after_le28s_filter": {
+        "train_rows": 12207,
+        "test_rows": 815,
+        "test_rows_sharing_with_train": {
+          "rows": 176,
+          "hours": 0.5692
+        },
+        "train_rows_sharing_with_test": {
+          "rows": 242,
+          "hours": 0.6936
+        }
+      }
+    }
+  },
+  "apostrophes": {
+    "roman_raw": {
+      "rows_with_any_apostrophe": 2048,
+      "hours_with_any_apostrophe": 11.5396,
+      "share_rows_with_any_apostrophe_pct": 12.78,
+      "rows_with_apostrophe": 2040,
+      "hours": 11.4813,
+      "share_rows_pct": 12.73,
+      "by_split": {
+        "train": {
+          "rows": 1987,
+          "hours": 11.2799
+        },
+        "test": {
+          "rows": 53,
+          "hours": 0.2015
+        }
+      },
+      "apostrophe_tokens": 3482,
+      "distinct_forms": 140,
+      "contraction_tokens": 3333,
+      "possessive_or_other_tokens": 149,
+      "curly_apostrophe_rows": 0,
+      "top_forms": [
+        [
+          "it's",
+          794
+        ],
+        [
+          "i'm",
+          434
+        ],
+        [
+          "don't",
+          355
+        ],
+        [
+          "let's",
+          285
+        ],
+        [
+          "that's",
+          278
+        ],
+        [
+          "you're",
+          154
+        ],
+        [
+          "we're",
+          92
+        ],
+        [
+          "there's",
+          88
+        ],
+        [
+          "he's",
+          88
+        ],
+        [
+          "i've",
+          78
+        ],
+        [
+          "can't",
+          72
+        ],
+        [
+          "they're",
+          67
+        ],
+        [
+          "what's",
+          67
+        ],
+        [
+          "i'll",
+          66
+        ],
+        [
+          "you've",
+          41
+        ],
+        [
+          "she's",
+          38
+        ],
+        [
+          "we'll",
+          37
+        ],
+        [
+          "we've",
+          26
+        ],
+        [
+          "you'll",
+          24
+        ],
+        [
+          "doesn't",
+          24
+        ],
+        [
+          "who's",
+          22
+        ],
+        [
+          "won't",
+          19
+        ],
+        [
+          "haven't",
+          19
+        ],
+        [
+          "didn't",
+          18
+        ],
+        [
+          "i'd",
+          15
+        ]
+      ]
+    },
+    "text_roman": {
+      "rows_with_apostrophe": 0,
+      "rows_with_split_contraction": 1969,
+      "hours_with_split_contraction": 11.0736,
+      "share_rows_pct": 12.29,
+      "by_split": {
+        "train": 1922,
+        "test": 47
+      },
+      "split_pairs_total": 3333,
+      "patterns": {
+        "it s": {
+          "replacement": "it's",
+          "rows": 584,
+          "occurrences": 794,
+          "hours": 3.5085,
+          "by_split": {
+            "train": 574,
+            "test": 10
+          }
+        },
+        "it ll": {
+          "replacement": "it'll",
+          "rows": 1,
+          "occurrences": 1,
+          "hours": 0.0089,
+          "by_split": {
+            "train": 1,
+            "test": 0
+          }
+        },
+        "i m": {
+          "replacement": "i'm",
+          "rows": 345,
+          "occurrences": 434,
+          "hours": 1.7995,
+          "by_split": {
+            "train": 338,
+            "test": 7
+          }
+        },
+        "i ve": {
+          "replacement": "i've",
+          "rows": 65,
+          "occurrences": 78,
+          "hours": 0.4005,
+          "by_split": {
+            "train": 64,
+            "test": 1
+          }
+        },
+        "i ll": {
+          "replacement": "i'll",
+          "rows": 58,
+          "occurrences": 66,
+          "hours": 0.3089,
+          "by_split": {
+            "train": 58,
+            "test": 0
+          }
+        },
+        "i d": {
+          "replacement": "i'd",
+          "rows": 14,
+          "occurrences": 15,
+          "hours": 0.0717,
+          "by_split": {
+            "train": 14,
+            "test": 0
+          }
+        },
+        "you re": {
+          "replacement": "you're",
+          "rows": 125,
+          "occurrences": 154,
+          "hours": 0.6932,
+          "by_split": {
+            "train": 124,
+            "test": 1
+          }
+        },
+        "you ve": {
+          "replacement": "you've",
+          "rows": 33,
+          "occurrences": 41,
+          "hours": 0.1938,
+          "by_split": {
+            "train": 33,
+            "test": 0
+          }
+        },
+        "you ll": {
+          "replacement": "you'll",
+          "rows": 20,
+          "occurrences": 24,
+          "hours": 0.1164,
+          "by_split": {
+            "train": 19,
+            "test": 1
+          }
+        },
+        "you d": {
+          "replacement": "you'd",
+          "rows": 1,
+          "occurrences": 1,
+          "hours": 0.0047,
+          "by_split": {
+            "train": 1,
+            "test": 0
+          }
+        },
+        "we re": {
+          "replacement": "we're",
+          "rows": 73,
+          "occurrences": 92,
+          "hours": 0.4588,
+          "by_split": {
+            "train": 73,
+            "test": 0
+          }
+        },
+        "we ve": {
+          "replacement": "we've",
+          "rows": 20,
+          "occurrences": 26,
+          "hours": 0.1609,
+          "by_split": {
+            "train": 19,
+            "test": 1
+          }
+        },
+        "we ll": {
+          "replacement": "we'll",
+          "rows": 32,
+          "occurrences": 37,
+          "hours": 0.1892,
+          "by_split": {
+            "train": 32,
+            "test": 0
+          }
+        },
+        "we d": {
+          "replacement": "we'd",
+          "rows": 3,
+          "occurrences": 3,
+          "hours": 0.0197,
+          "by_split": {
+            "train": 3,
+            "test": 0
+          }
+        },
+        "they re": {
+          "replacement": "they're",
+          "rows": 53,
+          "occurrences": 67,
+          "hours": 0.3338,
+          "by_split": {
+            "train": 53,
+            "test": 0
+          }
+        },
+        "they ve": {
+          "replacement": "they've",
+          "rows": 13,
+          "occurrences": 15,
+          "hours": 0.0876,
+          "by_split": {
+            "train": 13,
+            "test": 0
+          }
+        },
+        "they ll": {
+          "replacement": "they'll",
+          "rows": 9,
+          "occurrences": 11,
+          "hours": 0.0486,
+          "by_split": {
+            "train": 9,
+            "test": 0
+          }
+        },
+        "he s": {
+          "replacement": "he's",
+          "rows": 65,
+          "occurrences": 88,
+          "hours": 0.41,
+          "by_split": {
+            "train": 64,
+            "test": 1
+          }
+        },
+        "he ll": {
+          "replacement": "he'll",
+          "rows": 2,
+          "occurrences": 2,
+          "hours": 0.0171,
+          "by_split": {
+            "train": 2,
+            "test": 0
+          }
+        },
+        "she s": {
+          "replacement": "she's",
+          "rows": 29,
+          "occurrences": 38,
+          "hours": 0.1507,
+          "by_split": {
+            "train": 28,
+            "test": 1
+          }
+        },
+        "she ll": {
+          "replacement": "she'll",
+          "rows": 2,
+          "occurrences": 2,
+          "hours": 0.0059,
+          "by_split": {
+            "train": 2,
+            "test": 0
+          }
+        },
+        "who s": {
+          "replacement": "who's",
+          "rows": 20,
+          "occurrences": 22,
+          "hours": 0.1236,
+          "by_split": {
+            "train": 20,
+            "test": 0
+          }
+        },
+        "who ve": {
+          "replacement": "who've",
+          "rows": 1,
+          "occurrences": 1,
+          "hours": 0.0094,
+          "by_split": {
+            "train": 1,
+            "test": 0
+          }
+        },
+        "that s": {
+          "replacement": "that's",
+          "rows": 238,
+          "occurrences": 278,
+          "hours": 1.3442,
+          "by_split": {
+            "train": 234,
+            "test": 4
+          }
+        },
+        "that ll": {
+          "replacement": "that'll",
+          "rows": 1,
+          "occurrences": 1,
+          "hours": 0.0045,
+          "by_split": {
+            "train": 1,
+            "test": 0
+          }
+        },
+        "there s": {
+          "replacement": "there's",
+          "rows": 72,
+          "occurrences": 88,
+          "hours": 0.4912,
+          "by_split": {
+            "train": 72,
+            "test": 0
+          }
+        },
+        "there ll": {
+          "replacement": "there'll",
+          "rows": 1,
+          "occurrences": 1,
+          "hours": 0.0082,
+          "by_split": {
+            "train": 1,
+            "test": 0
+          }
+        },
+        "here s": {
+          "replacement": "here's",
+          "rows": 10,
+          "occurrences": 11,
+          "hours": 0.0688,
+          "by_split": {
+            "train": 10,
+            "test": 0
+          }
+        },
+        "what s": {
+          "replacement": "what's",
+          "rows": 61,
+          "occurrences": 67,
+          "hours": 0.301,
+          "by_split": {
+            "train": 58,
+            "test": 3
+          }
+        },
+        "how s": {
+          "replacement": "how's",
+          "rows": 1,
+          "occurrences": 1,
+          "hours": 0.0035,
+          "by_split": {
+            "train": 1,
+            "test": 0
+          }
+        },
+        "let s": {
+          "replacement": "let's",
+          "rows": 257,
+          "occurrences": 285,
+          "hours": 1.8282,
+          "by_split": {
+            "train": 250,
+            "test": 7
+          }
+        },
+        "ain t": {
+          "replacement": "ain't",
+          "rows": 2,
+          "occurrences": 2,
+          "hours": 0.0049,
+          "by_split": {
+            "train": 1,
+            "test": 1
+          }
+        },
+        "aren t": {
+          "replacement": "aren't",
+          "rows": 5,
+          "occurrences": 5,
+          "hours": 0.0249,
+          "by_split": {
+            "train": 5,
+            "test": 0
+          }
+        },
+        "can t": {
+          "replacement": "can't",
+          "rows": 57,
+          "occurrences": 72,
+          "hours": 0.3154,
+          "by_split": {
+            "train": 55,
+            "test": 2
+          }
+        },
+        "couldn t": {
+          "replacement": "couldn't",
+          "rows": 11,
+          "occurrences": 11,
+          "hours": 0.0691,
+          "by_split": {
+            "train": 11,
+            "test": 0
+          }
+        },
+        "didn t": {
+          "replacement": "didn't",
+          "rows": 16,
+          "occurrences": 18,
+          "hours": 0.0807,
+          "by_split": {
+            "train": 16,
+            "test": 0
+          }
+        },
+        "doesn t": {
+          "replacement": "doesn't",
+          "rows": 23,
+          "occurrences": 24,
+          "hours": 0.1329,
+          "by_split": {
+            "train": 22,
+            "test": 1
+          }
+        },
+        "don t": {
+          "replacement": "don't",
+          "rows": 319,
+          "occurrences": 355,
+          "hours": 1.7373,
+          "by_split": {
+            "train": 306,
+            "test": 13
+          }
+        },
+        "haven t": {
+          "replacement": "haven't",
+          "rows": 17,
+          "occurrences": 19,
+          "hours": 0.1324,
+          "by_split": {
+            "train": 16,
+            "test": 1
+          }
+        },
+        "isn t": {
+          "replacement": "isn't",
+          "rows": 6,
+          "occurrences": 8,
+          "hours": 0.0355,
+          "by_split": {
+            "train": 6,
+            "test": 0
+          }
+        },
+        "shouldn t": {
+          "replacement": "shouldn't",
+          "rows": 3,
+          "occurrences": 3,
+          "hours": 0.0099,
+          "by_split": {
+            "train": 3,
+            "test": 0
+          }
+        },
+        "wasn t": {
+          "replacement": "wasn't",
+          "rows": 10,
+          "occurrences": 11,
+          "hours": 0.0614,
+          "by_split": {
+            "train": 10,
+            "test": 0
+          }
+        },
+        "weren t": {
+          "replacement": "weren't",
+          "rows": 4,
+          "occurrences": 4,
+          "hours": 0.0325,
+          "by_split": {
+            "train": 4,
+            "test": 0
+          }
+        },
+        "won t": {
+          "replacement": "won't",
+          "rows": 18,
+          "occurrences": 19,
+          "hours": 0.1028,
+          "by_split": {
+            "train": 18,
+            "test": 0
+          }
+        },
+        "wouldn t": {
+          "replacement": "wouldn't",
+          "rows": 6,
+          "occurrences": 7,
+          "hours": 0.0403,
+          "by_split": {
+            "train": 6,
+            "test": 0
+          }
+        },
+        "would ve": {
+          "replacement": "would've",
+          "rows": 1,
+          "occurrences": 1,
+          "hours": 0.0031,
+          "by_split": {
+            "train": 1,
+            "test": 0
+          }
+        },
+        "everyone s": {
+          "replacement": "everyone's",
+          "rows": 4,
+          "occurrences": 4,
+          "hours": 0.0202,
+          "by_split": {
+            "train": 4,
+            "test": 0
+          }
+        },
+        "everybody s": {
+          "replacement": "everybody's",
+          "rows": 4,
+          "occurrences": 4,
+          "hours": 0.0375,
+          "by_split": {
+            "train": 4,
+            "test": 0
+          }
+        },
+        "someone s": {
+          "replacement": "someone's",
+          "rows": 4,
+          "occurrences": 4,
+          "hours": 0.0304,
+          "by_split": {
+            "train": 4,
+            "test": 0
+          }
+        },
+        "anybody s": {
+          "replacement": "anybody's",
+          "rows": 2,
+          "occurrences": 2,
+          "hours": 0.005,
+          "by_split": {
+            "train": 2,
+            "test": 0
+          }
+        },
+        "ma am": {
+          "replacement": "ma'am",
+          "rows": 10,
+          "occurrences": 11,
+          "hours": 0.0115,
+          "by_split": {
+            "train": 9,
+            "test": 1
+          }
+        },
+        "o clock": {
+          "replacement": "o'clock",
+          "rows": 1,
+          "occurrences": 1,
+          "hours": 0.0096,
+          "by_split": {
+            "train": 1,
+            "test": 0
+          }
+        },
+        "y all": {
+          "replacement": "y'all",
+          "rows": 1,
+          "occurrences": 4,
+          "hours": 0.0047,
+          "by_split": {
+            "train": 1,
+            "test": 0
+          }
+        }
+      },
+      "top_patterns": [
+        {
+          "pattern": "it s",
+          "replacement": "it's",
+          "rows": 584,
+          "occurrences": 794,
+          "hours": 3.5085,
+          "by_split": {
+            "train": 574,
+            "test": 10
+          }
+        },
+        {
+          "pattern": "i m",
+          "replacement": "i'm",
+          "rows": 345,
+          "occurrences": 434,
+          "hours": 1.7995,
+          "by_split": {
+            "train": 338,
+            "test": 7
+          }
+        },
+        {
+          "pattern": "don t",
+          "replacement": "don't",
+          "rows": 319,
+          "occurrences": 355,
+          "hours": 1.7373,
+          "by_split": {
+            "train": 306,
+            "test": 13
+          }
+        },
+        {
+          "pattern": "let s",
+          "replacement": "let's",
+          "rows": 257,
+          "occurrences": 285,
+          "hours": 1.8282,
+          "by_split": {
+            "train": 250,
+            "test": 7
+          }
+        },
+        {
+          "pattern": "that s",
+          "replacement": "that's",
+          "rows": 238,
+          "occurrences": 278,
+          "hours": 1.3442,
+          "by_split": {
+            "train": 234,
+            "test": 4
+          }
+        },
+        {
+          "pattern": "you re",
+          "replacement": "you're",
+          "rows": 125,
+          "occurrences": 154,
+          "hours": 0.6932,
+          "by_split": {
+            "train": 124,
+            "test": 1
+          }
+        },
+        {
+          "pattern": "we re",
+          "replacement": "we're",
+          "rows": 73,
+          "occurrences": 92,
+          "hours": 0.4588,
+          "by_split": {
+            "train": 73,
+            "test": 0
+          }
+        },
+        {
+          "pattern": "there s",
+          "replacement": "there's",
+          "rows": 72,
+          "occurrences": 88,
+          "hours": 0.4912,
+          "by_split": {
+            "train": 72,
+            "test": 0
+          }
+        },
+        {
+          "pattern": "i ve",
+          "replacement": "i've",
+          "rows": 65,
+          "occurrences": 78,
+          "hours": 0.4005,
+          "by_split": {
+            "train": 64,
+            "test": 1
+          }
+        },
+        {
+          "pattern": "he s",
+          "replacement": "he's",
+          "rows": 65,
+          "occurrences": 88,
+          "hours": 0.41,
+          "by_split": {
+            "train": 64,
+            "test": 1
+          }
+        },
+        {
+          "pattern": "what s",
+          "replacement": "what's",
+          "rows": 61,
+          "occurrences": 67,
+          "hours": 0.301,
+          "by_split": {
+            "train": 58,
+            "test": 3
+          }
+        },
+        {
+          "pattern": "i ll",
+          "replacement": "i'll",
+          "rows": 58,
+          "occurrences": 66,
+          "hours": 0.3089,
+          "by_split": {
+            "train": 58,
+            "test": 0
+          }
+        },
+        {
+          "pattern": "can t",
+          "replacement": "can't",
+          "rows": 57,
+          "occurrences": 72,
+          "hours": 0.3154,
+          "by_split": {
+            "train": 55,
+            "test": 2
+          }
+        },
+        {
+          "pattern": "they re",
+          "replacement": "they're",
+          "rows": 53,
+          "occurrences": 67,
+          "hours": 0.3338,
+          "by_split": {
+            "train": 53,
+            "test": 0
+          }
+        },
+        {
+          "pattern": "you ve",
+          "replacement": "you've",
+          "rows": 33,
+          "occurrences": 41,
+          "hours": 0.1938,
+          "by_split": {
+            "train": 33,
+            "test": 0
+          }
+        },
+        {
+          "pattern": "we ll",
+          "replacement": "we'll",
+          "rows": 32,
+          "occurrences": 37,
+          "hours": 0.1892,
+          "by_split": {
+            "train": 32,
+            "test": 0
+          }
+        },
+        {
+          "pattern": "she s",
+          "replacement": "she's",
+          "rows": 29,
+          "occurrences": 38,
+          "hours": 0.1507,
+          "by_split": {
+            "train": 28,
+            "test": 1
+          }
+        },
+        {
+          "pattern": "doesn t",
+          "replacement": "doesn't",
+          "rows": 23,
+          "occurrences": 24,
+          "hours": 0.1329,
+          "by_split": {
+            "train": 22,
+            "test": 1
+          }
+        },
+        {
+          "pattern": "you ll",
+          "replacement": "you'll",
+          "rows": 20,
+          "occurrences": 24,
+          "hours": 0.1164,
+          "by_split": {
+            "train": 19,
+            "test": 1
+          }
+        },
+        {
+          "pattern": "we ve",
+          "replacement": "we've",
+          "rows": 20,
+          "occurrences": 26,
+          "hours": 0.1609,
+          "by_split": {
+            "train": 19,
+            "test": 1
+          }
+        }
+      ],
+      "fragment_token_counts": {
+        "s": 1893,
+        "t": 662,
+        "m": 458,
+        "re": 349,
+        "ve": 166,
+        "ll": 145,
+        "d": 123
+      },
+      "rows_split_recovered_from_roman_raw": 1969,
+      "rows_text_roman_ne_roman_raw_lower": 2141,
+      "rows_roman_raw_has_uppercase": 89,
+      "rows_roman_raw_has_uppercase_hours": 0.5744
+    }
+  },
+  "numbers": {
+    "digits": {
+      "rows": 3028,
+      "hours": 19.0795,
+      "share_rows_pct": 18.9,
+      "by_split": {
+        "train": {
+          "rows": 2865,
+          "hours": 18.02
+        },
+        "test": {
+          "rows": 163,
+          "hours": 1.0595
+        }
+      },
+      "tokens": 6418,
+      "distinct_tokens": 356,
+      "top_tokens": [
+        [
+          "2",
+          1011
+        ],
+        [
+          "3",
+          651
+        ],
+        [
+          "4",
+          429
+        ],
+        [
+          "5",
+          411
+        ],
+        [
+          "10",
+          354
+        ],
+        [
+          "9",
+          213
+        ],
+        [
+          "8",
+          213
+        ],
+        [
+          "6",
+          203
+        ],
+        [
+          "20",
+          199
+        ],
+        [
+          "25",
+          181
+        ],
+        [
+          "12",
+          159
+        ],
+        [
+          "30",
+          155
+        ],
+        [
+          "7",
+          153
+        ],
+        [
+          "15",
+          153
+        ],
+        [
+          "50",
+          111
+        ],
+        [
+          "2000",
+          87
+        ],
+        [
+          "100",
+          73
+        ],
+        [
+          "90",
+          68
+        ],
+        [
+          "24",
+          53
+        ],
+        [
+          "14",
+          53
+        ]
+      ],
+      "token_length_distribution": {
+        "1": 3333,
+        "2": 2098,
+        "3": 324,
+        "4": 534,
+        "5": 107,
+        "6": 12,
+        "7": 4,
+        "8": 1,
+        "9": 1,
+        "11": 1,
+        "96": 1,
+        "195": 1,
+        "203": 1
+      },
+      "rows_ge_5_digit_tokens": 201,
+      "rows_ge_10_digit_tokens": 24,
+      "rows_ge_20_digit_tokens": 4,
+      "max_digit_tokens_in_row": 108
+    },
+    "english_number_words": {
+      "rows": 1196,
+      "hours": 7.6583,
+      "share_rows_pct": 7.47,
+      "tokens": 2312,
+      "distinct": 36,
+      "top": [
+        [
+          "one",
+          716
+        ],
+        [
+          "two",
+          238
+        ],
+        [
+          "three",
+          191
+        ],
+        [
+          "lakh",
+          182
+        ],
+        [
+          "four",
+          110
+        ],
+        [
+          "five",
+          108
+        ],
+        [
+          "million",
+          106
+        ],
+        [
+          "half",
+          95
+        ],
+        [
+          "six",
+          72
+        ],
+        [
+          "seven",
+          63
+        ],
+        [
+          "crore",
+          49
+        ],
+        [
+          "ten",
+          43
+        ],
+        [
+          "zero",
+          41
+        ],
+        [
+          "billion",
+          41
+        ],
+        [
+          "nine",
+          38
+        ],
+        [
+          "eight",
+          32
+        ],
+        [
+          "thirty",
+          27
+        ],
+        [
+          "hundred",
+          25
+        ],
+        [
+          "thousand",
+          18
+        ],
+        [
+          "quarter",
+          14
+        ]
+      ]
+    },
+    "urdu_number_words": {
+      "rows": 5221,
+      "hours": 31.7164,
+      "share_rows_pct": 32.59,
+      "tokens": 8807,
+      "distinct": 18,
+      "top": [
+        [
+          "ek",
+          7479
+        ],
+        [
+          "do",
+          945
+        ],
+        [
+          "lakh",
+          182
+        ],
+        [
+          "crore",
+          49
+        ],
+        [
+          "teen",
+          34
+        ],
+        [
+          "sau",
+          21
+        ],
+        [
+          "terah",
+          19
+        ],
+        [
+          "chaar",
+          17
+        ],
+        [
+          "sattar",
+          12
+        ],
+        [
+          "hazaar",
+          11
+        ],
+        [
+          "che",
+          9
+        ],
+        [
+          "paanch",
+          8
+        ],
+        [
+          "chhe",
+          5
+        ],
+        [
+          "char",
+          5
+        ],
+        [
+          "solah",
+          5
+        ],
+        [
+          "panch",
+          3
+        ],
+        [
+          "aath",
+          2
+        ],
+        [
+          "nau",
+          1
+        ]
+      ],
+      "ambiguous_note": "ek (7,479) and do (945) dominate; they are also an indefinite article and the English verb 'do'",
+      "excluding_ambiguous_ek_do_char_sau_lakh_crore": {
+        "rows": 108,
+        "hours": 0.7653,
+        "tokens": 126,
+        "top": [
+          [
+            "teen",
+            34
+          ],
+          [
+            "terah",
+            19
+          ],
+          [
+            "chaar",
+            17
+          ],
+          [
+            "sattar",
+            12
+          ],
+          [
+            "hazaar",
+            11
+          ],
+          [
+            "che",
+            9
+          ],
+          [
+            "paanch",
+            8
+          ],
+          [
+            "chhe",
+            5
+          ],
+          [
+            "solah",
+            5
+          ],
+          [
+            "panch",
+            3
+          ],
+          [
+            "aath",
+            2
+          ],
+          [
+            "nau",
+            1
+          ]
+        ]
+      }
+    },
+    "any_number_signal": {
+      "rows": 7119,
+      "hours": 41.751,
+      "share_rows_pct": 44.44
+    },
+    "combos": {
+      "digit_only": {
+        "rows": 1308,
+        "hours": 6.7843
+      },
+      "english_number_word_only": {
+        "rows": 399,
+        "hours": 2.0201
+      },
+      "urdu_number_word_only": {
+        "rows": 3422,
+        "hours": 18.8179
+      },
+      "digit_and_english_word": {
+        "rows": 191,
+        "hours": 1.2303
+      },
+      "digit_and_urdu_word": {
+        "rows": 1193,
+        "hours": 8.4906
+      },
+      "english_and_urdu_word": {
+        "rows": 270,
+        "hours": 1.8335
+      },
+      "all_three": {
+        "rows": 336,
+        "hours": 2.5744
+      }
+    },
+    "source_text_digits": {
+      "rows_ascii_digits": 855,
+      "hours": 5.9072,
+      "rows_urdu_extended_digits": 6,
+      "roman_digit_rows_without_source_ascii_digit": 2173,
+      "roman_digit_rows_without_source_ascii_digit_hours": 13.1724
+    },
+    "alnum_tokens": {
+      "rows": 98,
+      "hours": 0.6557,
+      "examples": [
+        "006789642x",
+        "100k",
+        "100x",
+        "10th",
+        "12wein",
+        "13th",
+        "13wen",
+        "146th",
+        "14th",
+        "15th",
+        "18th",
+        "1930s",
+        "1950s",
+        "1960s",
+        "1980s",
+        "1990s",
+        "19s",
+        "19th",
+        "1st",
+        "2000s",
+        "200x",
+        "20th",
+        "21st",
+        "22nd",
+        "23rd"
+      ]
+    }
+  },
+  "speakers": {
+    "total_distinct": 2118,
+    "train_distinct": 1754,
+    "test_distinct": 364,
+    "train_test_overlap": 0,
+    "overall_clips_per_speaker": {
+      "min": 1,
+      "median": 2.0,
+      "mean": 7.56,
+      "p90": 19.0,
+      "max": 185,
+      "buckets": {
+        "1": 750,
+        "2-4": 709,
+        "5-9": 243,
+        "10-19": 206,
+        "20-49": 162,
+        "50-99": 39,
+        "100+": 9
+      }
+    },
+    "overall_top_speakers": [
+      {
+        "speaker": "PODCAST/SPEAKER_0040",
+        "rows": 185,
+        "hours": 1.1693,
+        "categories": [
+          "PODCAST"
+        ]
+      },
+      {
+        "speaker": "PODCAST/SPEAKER_0038",
+        "rows": 175,
+        "hours": 0.9047,
+        "categories": [
+          "PODCAST"
+        ]
+      },
+      {
+        "speaker": "COMEDY_SHOW/SPEAKER_0172",
+        "rows": 151,
+        "hours": 0.3686,
+        "categories": [
+          "COMEDY_SHOW"
+        ]
+      },
+      {
+        "speaker": "COMEDY_SHOW/SPEAKER_0281",
+        "rows": 147,
+        "hours": 0.2266,
+        "categories": [
+          "COMEDY_SHOW"
+        ]
+      },
+      {
+        "speaker": "COMEDY_SHOW/SPEAKER_0279",
+        "rows": 141,
+        "hours": 0.2203,
+        "categories": [
+          "COMEDY_SHOW"
+        ]
+      },
+      {
+        "speaker": "INTERVIEW/SPEAKER_0184",
+        "rows": 124,
+        "hours": 0.7189,
+        "categories": [
+          "INTERVIEW"
+        ]
+      },
+      {
+        "speaker": "ROADSIDE_INTERVIEW/SPEAKER_0098",
+        "rows": 124,
+        "hours": 0.7339,
+        "categories": [
+          "ROADSIDE_INTERVIEW"
+        ]
+      },
+      {
+        "speaker": "PODCAST/SPEAKER_0029",
+        "rows": 116,
+        "hours": 0.871,
+        "categories": [
+          "PODCAST"
+        ]
+      },
+      {
+        "speaker": "COMEDY_SHOW/SPEAKER_0031",
+        "rows": 105,
+        "hours": 0.207,
+        "categories": [
+          "COMEDY_SHOW"
+        ]
+      },
+      {
+        "speaker": "COMEDY_SHOW/SPEAKER_0056",
+        "rows": 98,
+        "hours": 0.1885,
+        "categories": [
+          "COMEDY_SHOW"
+        ]
+      }
+    ],
+    "train": {
+      "rows": 15021,
+      "hours": 63.6531,
+      "speakers": 1754,
+      "clips_per_speaker": {
+        "min": 1,
+        "median": 3.0,
+        "mean": 8.56,
+        "p90": 22.0,
+        "p99": 78.47,
+        "max": 185,
+        "buckets": {
+          "1": 556,
+          "2-4": 587,
+          "5-9": 215,
+          "10-19": 190,
+          "20-49": 158,
+          "50-99": 39,
+          "100+": 9
+        }
+      },
+      "speakers_gt_5_clips": {
+        "speakers": 545,
+        "rows": 12587,
+        "hours": 56.4047,
+        "share_rows_pct": 83.8,
+        "share_hours_pct": 88.61
+      },
+      "max_speaker_hours_share_pct": 1.837,
+      "top_speakers": [
+        {
+          "speaker": "PODCAST/SPEAKER_0040",
+          "rows": 185,
+          "hours": 1.1693,
+          "share_hours_pct": 1.84,
+          "categories": [
+            "PODCAST"
+          ]
+        },
+        {
+          "speaker": "PODCAST/SPEAKER_0038",
+          "rows": 175,
+          "hours": 0.9047,
+          "share_hours_pct": 1.42,
+          "categories": [
+            "PODCAST"
+          ]
+        },
+        {
+          "speaker": "COMEDY_SHOW/SPEAKER_0172",
+          "rows": 151,
+          "hours": 0.3686,
+          "share_hours_pct": 0.58,
+          "categories": [
+            "COMEDY_SHOW"
+          ]
+        },
+        {
+          "speaker": "COMEDY_SHOW/SPEAKER_0281",
+          "rows": 147,
+          "hours": 0.2266,
+          "share_hours_pct": 0.36,
+          "categories": [
+            "COMEDY_SHOW"
+          ]
+        },
+        {
+          "speaker": "COMEDY_SHOW/SPEAKER_0279",
+          "rows": 141,
+          "hours": 0.2203,
+          "share_hours_pct": 0.35,
+          "categories": [
+            "COMEDY_SHOW"
+          ]
+        },
+        {
+          "speaker": "ROADSIDE_INTERVIEW/SPEAKER_0098",
+          "rows": 124,
+          "hours": 0.7339,
+          "share_hours_pct": 1.15,
+          "categories": [
+            "ROADSIDE_INTERVIEW"
+          ]
+        },
+        {
+          "speaker": "INTERVIEW/SPEAKER_0184",
+          "rows": 124,
+          "hours": 0.7189,
+          "share_hours_pct": 1.13,
+          "categories": [
+            "INTERVIEW"
+          ]
+        },
+        {
+          "speaker": "PODCAST/SPEAKER_0029",
+          "rows": 116,
+          "hours": 0.871,
+          "share_hours_pct": 1.37,
+          "categories": [
+            "PODCAST"
+          ]
+        },
+        {
+          "speaker": "COMEDY_SHOW/SPEAKER_0031",
+          "rows": 105,
+          "hours": 0.207,
+          "share_hours_pct": 0.33,
+          "categories": [
+            "COMEDY_SHOW"
+          ]
+        },
+        {
+          "speaker": "COMEDY_SHOW/SPEAKER_0056",
+          "rows": 98,
+          "hours": 0.1885,
+          "share_hours_pct": 0.3,
+          "categories": [
+            "COMEDY_SHOW"
+          ]
+        }
+      ]
+    },
+    "test": {
+      "rows": 1000,
+      "hours": 3.8755,
+      "speakers": 364,
+      "clips_per_speaker": {
+        "min": 1,
+        "median": 1.0,
+        "mean": 2.75,
+        "p90": 5.0,
+        "p99": 19.74,
+        "max": 35,
+        "buckets": {
+          "1": 194,
+          "2-4": 122,
+          "5-9": 28,
+          "10-19": 16,
+          "20-49": 4
+        }
+      },
+      "speakers_gt_5_clips": {
+        "speakers": 32,
+        "rows": 417,
+        "hours": 1.8065,
+        "share_rows_pct": 41.7,
+        "share_hours_pct": 46.61
+      },
+      "max_speaker_hours_share_pct": 5.935,
+      "top_speakers": [
+        {
+          "speaker": "NEWS/SPEAKER_0104",
+          "rows": 35,
+          "hours": 0.23,
+          "share_hours_pct": 5.94,
+          "categories": [
+            "NEWS"
+          ]
+        },
+        {
+          "speaker": "COMEDY_SHOW/SPEAKER_0215",
+          "rows": 33,
+          "hours": 0.079,
+          "share_hours_pct": 2.04,
+          "categories": [
+            "COMEDY_SHOW"
+          ]
+        },
+        {
+          "speaker": "NEWS/SPEAKER_0004",
+          "rows": 28,
+          "hours": 0.1962,
+          "share_hours_pct": 5.06,
+          "categories": [
+            "NEWS"
+          ]
+        },
+        {
+          "speaker": "FILM/SPEAKER_0210",
+          "rows": 21,
+          "hours": 0.0336,
+          "share_hours_pct": 0.87,
+          "categories": [
+            "FILM"
+          ]
+        },
+        {
+          "speaker": "NEWS/SPEAKER_0280",
+          "rows": 19,
+          "hours": 0.0993,
+          "share_hours_pct": 2.56,
+          "categories": [
+            "NEWS"
+          ]
+        },
+        {
+          "speaker": "NEWS/SPEAKER_0008",
+          "rows": 18,
+          "hours": 0.0934,
+          "share_hours_pct": 2.41,
+          "categories": [
+            "NEWS"
+          ]
+        },
+        {
+          "speaker": "DRAMA/SPEAKER_1007",
+          "rows": 18,
+          "hours": 0.0272,
+          "share_hours_pct": 0.7,
+          "categories": [
+            "DRAMA"
+          ]
+        },
+        {
+          "speaker": "FOOD/SPEAKER_0099",
+          "rows": 17,
+          "hours": 0.147,
+          "share_hours_pct": 3.79,
+          "categories": [
+            "FOOD"
+          ]
+        },
+        {
+          "speaker": "NEWS/SPEAKER_0150",
+          "rows": 16,
+          "hours": 0.0819,
+          "share_hours_pct": 2.11,
+          "categories": [
+            "NEWS"
+          ]
+        },
+        {
+          "speaker": "DRAMA/SPEAKER_0382",
+          "rows": 15,
+          "hours": 0.0313,
+          "share_hours_pct": 0.81,
+          "categories": [
+            "DRAMA"
+          ]
+        }
+      ]
+    },
+    "test_constraints": {
+      "min_120_speakers": true,
+      "test_speakers": 364,
+      "speakers_gt_5_clips": 32,
+      "max_speaker_hours_share_pct": 5.935
+    }
+  },
+  "benchmark_overlap": {
+    "benchmark_rows": 1000,
+    "benchmark_hours": 3.8755,
+    "benchmark_columns": [
+      "audio",
+      "text",
+      "source_text",
+      "speaker",
+      "category",
+      "duration_s",
+      "source"
+    ],
+    "benchmark_sources": {
+      "us-cs-test": 1000
+    },
+    "benchmark_speakers": 364,
+    "benchmark_categories": {
+      "COMEDY_SHOW": 56,
+      "DRAMA": 390,
+      "FILM": 157,
+      "FOOD": 27,
+      "INTERVIEW": 9,
+      "NEWS": 294,
+      "POETRY": 33,
+      "PROSES": 23,
+      "ROADSIDE_INTERVIEW": 8,
+      "VLOGS": 3
+    },
+    "benchmark_duration": {
+      "n": 1000,
+      "min": 1.0,
+      "p1": 1.47,
+      "p5": 2.0,
+      "p10": 2.319,
+      "p25": 4.2,
+      "median": 10.18,
+      "mean": 13.952,
+      "p75": 21.525,
+      "p90": 34.5,
+      "p95": 34.61,
+      "p99": 35.0,
+      "max": 47.0
+    },
+    "benchmark_gt_28s": {
+      "rows": 185,
+      "hours": 1.7501
+    },
+    "benchmark_gt_30s": {
+      "rows": 175,
+      "hours": 1.6692
+    },
+    "matching": {
+      "bench_audio_found_in_manifest": 1000,
+      "bench_clip_basename_found_in_manifest": 1000,
+      "bench_rows_in_manifest_test_split": 1000,
+      "manifest_test_rows_present_in_benchmark": 1000,
+      "field_equal_counts": {
+        "found": 1000,
+        "split_test": 1000,
+        "speaker_eq": 1000,
+        "category_eq": 1000,
+        "duration_eq": 1000,
+        "source_text_eq": 1000
+      },
+      "bench_text_equals_manifest_text_roman": 1000,
+      "bench_text_equals_manifest_roman_raw": 923,
+      "bench_text_equals_manifest_text_roman_pct": 100.0
+    },
+    "leakage_raw_manifest": {
+      "train_rows_with_exact_bench_text": {
+        "rows": 118,
+        "hours": 0.22,
+        "share_rows_pct": 0.79
+      },
+      "bench_rows_with_exact_text_in_train": {
+        "rows": 75,
+        "hours": 0.1613,
+        "share_rows_pct": 7.5
+      },
+      "shared_distinct_texts": 73,
+      "train_rows_sharing_13gram_with_bench": {
+        "rows": 310,
+        "hours": 1.3112,
+        "share_rows_pct": 2.06
+      },
+      "bench_rows_sharing_13gram_with_train": {
+        "rows": 237,
+        "hours": 1.112,
+        "share_rows_pct": 23.7
+      }
+    },
+    "note": "benchmark_urduSpeech_test.jsonl is exactly the manifest's test split (1,000 rows): text == text_roman, source == 'us-cs-test', no clip/roman_raw/split columns. It is NOT a held-out external test set relative to the manifest train split (see leakage)."
+  },
+  "clean_simulation": {
+    "summary": {
+      "script": "clean_us_cs.py",
+      "version": "1.0.0",
+      "options": {
+        "max_duration": 28.0,
+        "min_words": 2,
+        "max_words": 200,
+        "min_ratio": 0.5,
+        "max_ratio": 2.0,
+        "exact_dedup": true,
+        "ngram_dedup": "cross",
+        "ngram": 13
+      },
+      "input": {
+        "rows": 16021,
+        "hours": 67.5286,
+        "by_split": {
+          "train": {
+            "rows": 15021,
+            "hours": 63.6531
+          },
+          "test": {
+            "rows": 1000,
+            "hours": 3.8755
+          }
+        }
+      },
+      "hard_filter": {
+        "flags_independent": {
+          "duration_over_cap": {
+            "rows": 2999,
+            "hours": 27.9999
+          },
+          "numeric_loop": {
+            "rows": 9,
+            "hours": 0.0471
+          },
+          "non_ascii_script": {
+            "rows": 68,
+            "hours": 0.4491
+          },
+          "repetition_loop": {
+            "rows": 321,
+            "hours": 1.6156
+          },
+          "length_ratio_outlier": {
+            "rows": 29,
+            "hours": 0.1075
+          },
+          "long_ge_max_words": {
+            "rows": 11,
+            "hours": 0.0623
+          },
+          "short_lt_min_words": {
+            "rows": 24,
+            "hours": 0.0144
+          }
+        },
+        "drops_primary": {
+          "duration_over_cap": {
+            "rows": 2999,
+            "hours": 27.9999
+          },
+          "non_ascii_script": {
+            "rows": 32,
+            "hours": 0.1068
+          },
+          "repetition_loop": {
+            "rows": 236,
+            "hours": 0.8744
+          },
+          "long_ge_max_words": {
+            "rows": 8,
+            "hours": 0.0335
+          },
+          "numeric_loop": {
+            "rows": 4,
+            "hours": 0.0117
+          },
+          "length_ratio_outlier": {
+            "rows": 5,
+            "hours": 0.0196
+          },
+          "short_lt_min_words": {
+            "rows": 24,
+            "hours": 0.0144
+          }
+        },
+        "dropped_total": {
+          "rows": 3308,
+          "hours": 29.0603
+        },
+        "passed": {
+          "train": {
+            "rows": 11916,
+            "hours": 36.3881
+          },
+          "test": {
+            "rows": 797,
+            "hours": 2.0802
+          },
+          "total": {
+            "rows": 12713,
+            "hours": 38.4683
+          }
+        }
+      },
+      "exact_dedup": {
+        "enabled": true,
+        "within_train": {
+          "rows": 235,
+          "hours": 0.3751
+        },
+        "within_test": {
+          "rows": 16,
+          "hours": 0.0349
+        },
+        "cross_split_train": {
+          "rows": 71,
+          "hours": 0.1375
+        },
+        "train_rows_with_text_in_raw_test": 116,
+        "test_rows_with_text_in_raw_train": 73
+      },
+      "ngram_dedup": {
+        "enabled": true,
+        "mode": "cross",
+        "n": 13,
+        "test_rows_sharing_ngram_with_train_before": 106,
+        "train_rows_sharing_ngram_with_test_before": 117,
+        "train_rows_sharing_ngram_with_test_before_hours": 0.4703,
+        "cross_split_train_removed": {
+          "rows": 117,
+          "hours": 0.4703
+        },
+        "within_train_removed": {
+          "rows": 0,
+          "hours": 0.0
+        },
+        "train_rows_sharing_ngram_with_test_after": 0,
+        "test_rows_sharing_ngram_with_train_after": 0,
+        "test_rows_sharing_ngram_with_another_test_row": 48
+      },
+      "final": {
+        "train": {
+          "rows": 11493,
+          "hours": 35.4052,
+          "speakers": 1579,
+          "by_category": {
+            "COMEDY_SHOW": {
+              "rows": 3680,
+              "hours": 7.9665
+            },
+            "DRAMA": {
+              "rows": 1420,
+              "hours": 2.34
+            },
+            "FILM": {
+              "rows": 1050,
+              "hours": 1.5484
+            },
+            "FOOD": {
+              "rows": 625,
+              "hours": 1.623
+            },
+            "INTERVIEW": {
+              "rows": 2411,
+              "hours": 11.2125
+            },
+            "NEWS": {
+              "rows": 195,
+              "hours": 0.9487
+            },
+            "PODCAST": {
+              "rows": 1002,
+              "hours": 4.7341
+            },
+            "POETRY": {
+              "rows": 30,
+              "hours": 0.1391
+            },
+            "PROSES": {
+              "rows": 5,
+              "hours": 0.0233
+            },
+            "ROADSIDE_INTERVIEW": {
+              "rows": 579,
+              "hours": 2.642
+            },
+            "VLOGS": {
+              "rows": 329,
+              "hours": 1.4344
+            },
+            "YOUTUBE_REVIEW": {
+              "rows": 167,
+              "hours": 0.7932
+            }
+          }
+        },
+        "test": {
+          "rows": 781,
+          "hours": 2.0453,
+          "speakers": 323,
+          "by_category": {
+            "COMEDY_SHOW": {
+              "rows": 52,
+              "hours": 0.1321
+            },
+            "DRAMA": {
+              "rows": 363,
+              "hours": 0.6408
+            },
+            "FILM": {
+              "rows": 142,
+              "hours": 0.2213
+            },
+            "FOOD": {
+              "rows": 7,
+              "hours": 0.0156
+            },
+            "INTERVIEW": {
+              "rows": 3,
+              "hours": 0.02
+            },
+            "NEWS": {
+              "rows": 180,
+              "hours": 0.8624
+            },
+            "POETRY": {
+              "rows": 21,
+              "hours": 0.0897
+            },
+            "PROSES": {
+              "rows": 3,
+              "hours": 0.0141
+            },
+            "ROADSIDE_INTERVIEW": {
+              "rows": 7,
+              "hours": 0.0351
+            },
+            "VLOGS": {
+              "rows": 3,
+              "hours": 0.0143
+            }
+          }
+        },
+        "total": {
+          "rows": 12274,
+          "hours": 37.4505,
+          "speakers": 1902
+        },
+        "speaker_overlap_train_test": 0,
+        "qc_flags_retained": {
+          "long_ge_150_words": 5,
+          "numeric_run_soft": 4,
+          "ratio_borderline_high": 6,
+          "ratio_borderline_low": 1,
+          "short_le_3_words": 247,
+          "word_run_3": 305
+        }
+      }
+    },
+    "hard_filter_by_split": {
+      "train": {
+        "input": {
+          "rows": 15021,
+          "hours": 63.6531
+        },
+        "flags_independent": {
+          "duration_over_cap": {
+            "rows": 2814,
+            "hours": 26.2498
+          },
+          "numeric_loop": {
+            "rows": 8,
+            "hours": 0.0464
+          },
+          "non_ascii_script": {
+            "rows": 61,
+            "hours": 0.4053
+          },
+          "repetition_loop": {
+            "rows": 303,
+            "hours": 1.5269
+          },
+          "long_ge_max_words": {
+            "rows": 11,
+            "hours": 0.0623
+          },
+          "length_ratio_outlier": {
+            "rows": 24,
+            "hours": 0.0914
+          },
+          "short_lt_min_words": {
+            "rows": 23,
+            "hours": 0.0136
+          }
+        },
+        "drops_primary": {
+          "duration_over_cap": {
+            "rows": 2814,
+            "hours": 26.2498
+          },
+          "non_ascii_script": {
+            "rows": 29,
+            "hours": 0.1013
+          },
+          "repetition_loop": {
+            "rows": 224,
+            "hours": 0.8413
+          },
+          "long_ge_max_words": {
+            "rows": 8,
+            "hours": 0.0335
+          },
+          "numeric_loop": {
+            "rows": 3,
+            "hours": 0.011
+          },
+          "length_ratio_outlier": {
+            "rows": 4,
+            "hours": 0.0146
+          },
+          "short_lt_min_words": {
+            "rows": 23,
+            "hours": 0.0136
+          }
+        },
+        "dropped_total": {
+          "rows": 3105,
+          "hours": 27.265
+        },
+        "passed": {
+          "rows": 11916,
+          "hours": 36.3881
+        }
+      },
+      "test": {
+        "input": {
+          "rows": 1000,
+          "hours": 3.8755
+        },
+        "flags_independent": {
+          "duration_over_cap": {
+            "rows": 185,
+            "hours": 1.7501
+          },
+          "repetition_loop": {
+            "rows": 18,
+            "hours": 0.0888
+          },
+          "length_ratio_outlier": {
+            "rows": 5,
+            "hours": 0.016
+          },
+          "non_ascii_script": {
+            "rows": 7,
+            "hours": 0.0438
+          },
+          "numeric_loop": {
+            "rows": 1,
+            "hours": 0.0007
+          },
+          "short_lt_min_words": {
+            "rows": 1,
+            "hours": 0.0008
+          }
+        },
+        "drops_primary": {
+          "duration_over_cap": {
+            "rows": 185,
+            "hours": 1.7501
+          },
+          "repetition_loop": {
+            "rows": 12,
+            "hours": 0.0331
+          },
+          "length_ratio_outlier": {
+            "rows": 1,
+            "hours": 0.005
+          },
+          "non_ascii_script": {
+            "rows": 3,
+            "hours": 0.0055
+          },
+          "numeric_loop": {
+            "rows": 1,
+            "hours": 0.0007
+          },
+          "short_lt_min_words": {
+            "rows": 1,
+            "hours": 0.0008
+          }
+        },
+        "dropped_total": {
+          "rows": 203,
+          "hours": 1.7953
+        },
+        "passed": {
+          "rows": 797,
+          "hours": 2.0802
+        }
+      }
+    },
+    "scenarios": {
+      "ngram_off": {
+        "train_rows": 11610,
+        "train_hours": 35.8755,
+        "test_rows": 781,
+        "test_hours": 2.0453,
+        "total_rows": 12391,
+        "total_hours": 37.9208,
+        "within_train_removed_rows": 0,
+        "within_train_removed_hours": 0.0,
+        "residual_train_test_ngram_pairs_rows": {
+          "train": 117,
+          "test": 106
+        }
+      },
+      "ngram_cross": {
+        "train_rows": 11493,
+        "train_hours": 35.4052,
+        "test_rows": 781,
+        "test_hours": 2.0453,
+        "total_rows": 12274,
+        "total_hours": 37.4505,
+        "within_train_removed_rows": 0,
+        "within_train_removed_hours": 0.0,
+        "residual_train_test_ngram_pairs_rows": {
+          "train": 0,
+          "test": 0
+        }
+      },
+      "ngram_within": {
+        "train_rows": 11336,
+        "train_hours": 34.8497,
+        "test_rows": 781,
+        "test_hours": 2.0453,
+        "total_rows": 12117,
+        "total_hours": 36.895,
+        "within_train_removed_rows": 274,
+        "within_train_removed_hours": 1.0258,
+        "residual_train_test_ngram_pairs_rows": {
+          "train": 100,
+          "test": 106
+        }
+      },
+      "ngram_all": {
+        "train_rows": 11237,
+        "train_hours": 34.4456,
+        "test_rows": 781,
+        "test_hours": 2.0453,
+        "total_rows": 12018,
+        "total_hours": 36.4909,
+        "within_train_removed_rows": 256,
+        "within_train_removed_hours": 0.9596,
+        "residual_train_test_ngram_pairs_rows": {
+          "train": 0,
+          "test": 0
+        }
+      },
+      "exact_off_ngram_cross": {
+        "train_rows": 11677,
+        "train_hours": 35.7073,
+        "test_rows": 797,
+        "test_hours": 2.0802,
+        "total_rows": 12474,
+        "total_hours": 37.7875
+      }
+    },
+    "cleaned_apostrophes": {
+      "train": 1308,
+      "test": 41,
+      "train_text_ne_text_roman": 1308,
+      "test_text_ne_text_roman": 41
+    }
+  },
+  "headline": {
+    "rows": 16021,
+    "hours": 67.5286,
+    "train_rows": 15021,
+    "train_hours": 63.6531,
+    "test_rows": 1000,
+    "test_hours": 3.8755,
+    "duration_min": 1.0,
+    "duration_median": 12.52,
+    "duration_p90": 34.4,
+    "duration_max": 49.6,
+    "gt_28s_rows": 2999,
+    "gt_28s_hours": 27.9999,
+    "gt_30s_rows": 2661,
+    "gt_30s_hours": 25.2582,
+    "le_28s_rows": 13022,
+    "le_28s_hours": 39.5287,
+    "speakers": 2118,
+    "train_speakers": 1754,
+    "test_speakers": 364,
+    "nonascii_roman_raw_rows": 68,
+    "nonascii_text_roman_rows": 0,
+    "exact_dup_groups": 256,
+    "exact_dup_redundant_rows": 336,
+    "cross_split_exact_shared_texts": 73,
+    "clean_train_rows": 11493,
+    "clean_train_hours": 35.4052,
+    "clean_test_rows": 781,
+    "clean_test_hours": 2.0453
+  }
+}

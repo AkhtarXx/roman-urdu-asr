@@ -126,7 +126,12 @@ Only clips flagged as degenerate by the output-only detector are re-decoded with
 | oriserve_hinglish | 50.04% | 46.87% | [44.51%, 49.77%] | 4 | 23.74% |
 | cheetos_small | 54.44% | 52.31% | [48.10%, 56.93%] | 19 | 33.85% |
 | farhan_turbo | 71.64% | 59.21% | [55.88%, 62.93%] | 24 | 32.19% |
+| zaltahir_06b | 52.54% | 52.54% | [50.40%, 54.90%] | 0 (1 flagged, unchanged) | 26.99% |
+| whisper_large_v3 | 99.28% | 99.28% | [98.33%, 99.90%] | 8 | 99.20% |
 | base_turbo_prompt | 156.07% | 78.65% | [72.18%, 87.74%] | 58 | 55.41% |
+
+Full repaired metrics for every model are in `aggregate_official.json` and the per-model
+`*_repaired_summary_official.json` files on the Colab runtime.
 
 Dev repaired: `ours_whisper_clean` 13.24% → **9.25%** [7.71%, 20.38%] (CER 5.19%, 1 clip changed);
 `ours_whisper_full_step664` 19.42% → 11.55% [9.74%, 28.08%].

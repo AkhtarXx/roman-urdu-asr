@@ -47,7 +47,7 @@ Both repos are **gated (`manual`)** with `USE_POLICY.md`, `LICENSE`, `NOTICE`, a
 ## Results — clean benchmark
 
 Official normalizer `norm-v1.0`; 95% CIs are **speaker-cluster bootstrap** (10,000 resamples);
-paired permutation tests use 10,000 resamples with Holm correction. Full tables (21 models,
+paired permutation tests use 10,000 resamples with Holm correction. Full tables (22 systems,
 breakdowns, significance) are in [`docs/CLEAN_BENCHMARK.md`](docs/CLEAN_BENCHMARK.md).
 
 ### Test set: clean UrduSpeech US-CS — 587 clips / 269 speakers / 1.41 h / 16,705 words
@@ -97,9 +97,11 @@ romanizer (35.77%).
   6.33 pp (Holm p = 0.0005).
 - **Secondary (uniform reference-free repair):** Whisper LoRA reaches **20.12%** (Δ −6.35 pp vs
   Qwen, 95% CI [−8.35, −4.28] pp, p < 0.001), the best score among independent systems.
-- **Loop guard ablation:** applying `no_repeat_ngram_size=4` to every Whisper output fixes the loops
-  (20.91% test) but changes 137/587 hypotheses and worsens 128 non-loop clips by 0.74 pp; it has
-  zero effect on Qwen. That is why unguarded is primary and repair is secondary.
+- **Loop guard ablation:** applying `no_repeat_ngram_size=4` to every Whisper output fixes the 14
+  degenerate loops (20.91% test) but changes 140/587 hypotheses: 126 non-degenerate clips also
+  change and worsen from 20.05% to 22.09% (+0.81 pp across all 573 non-degenerate clips:
+  18.90% → 19.71%). It has zero effect on Qwen. That is why unguarded is primary and repair is
+  secondary.
 - **Dev set (Azizkhan clean, 124 clips / 5 speakers, development only):** Qwen 12.37%
   [8.77–32.20%], Whisper LoRA 13.24% [7.71–20.38%] unguarded → 9.25% repaired; full FT step 664
   19.42% → 11.55% repaired. Dev is 80.6% one speaker and is **not** used for generalization claims.

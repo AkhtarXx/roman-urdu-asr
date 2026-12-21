@@ -29,8 +29,9 @@ Full benchmark tables, breakdowns, and significance tests: [`CLEAN_BENCHMARK.md`
 | Full guard `no_repeat_ngram_size=4` (reference) | 20.91% | — | — | 99.83% | loops fixed | 9.72% |
 
 - The **repair** re-decodes only outputs flagged as degenerate by an output-only detector
-  (`no_repeat_ngram_size=4`); all other hypotheses are unchanged. The full guard changes 137/587
-  hypotheses and worsens 128 non-loop clips by 0.74 pp.
+  (`no_repeat_ngram_size=4`); all other hypotheses are unchanged. The full guard changes 140/587
+  hypotheses: it fixes the 14 degenerate loops but also changes 126 non-degenerate clips, whose
+  WER worsens from 20.05% to 22.09% (+0.81 pp across all 573 non-degenerate clips: 18.90% → 19.71%).
 - **Full fine-tune comparison** (same data, effective batch 32, lr 1e-5): best checkpoint step 664
   dev 11.55% repaired, test 25.41% repaired — LoRA is better on dev and test (recipe comparison).
 - **vs Qwen clean:** unguarded Qwen is better (26.46% vs 32.13%); repaired Whisper is better

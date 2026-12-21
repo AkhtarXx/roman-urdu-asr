@@ -2,8 +2,9 @@
 
 Official evaluation of the cleaned-data models and 18 baselines on a speaker- and
 content-disjoint benchmark. All numbers below come from `/content/benchmark_clean/*_summary_official.json`
-(scorer: `colab/final_metrics.py`, normalizer `norm-v1.0`, speaker-cluster bootstrap with 10,000
-resamples, seed 42; paired permutation test with 10,000 resamples, seed 42, Holm-corrected).
+(scorer: `scripts/clean_eval/final_metrics.py`, normalizer `norm-v1.0`, speaker-cluster bootstrap
+with 10,000 resamples, seed 42; paired permutation test with 10,000 resamples, seed 42,
+Holm-corrected).
 
 > **Status: research preview.** The test references are **silver** (single 0.8B romanizer output),
 > not human-verified. There is no human-verified test set or inter-annotator agreement yet.
@@ -92,7 +93,8 @@ resamples, seed 42; paired permutation test with 10,000 resamples, seed 42, Holm
 fine-tuned romanizer that generated the test references**; it is a reference-coupled **upper bound**,
 not an independent system. The independent two-stage baseline uses the base `zaltahir` romanizer
 (35.77%). Base Qwen models with a "Roman urdu" language tag mostly output Urdu script (pure Latin
-1.7–20%), as do `whisper_large_v3` (0% Latin) and the prompted Whisper baseline.
+1.7–9.4% on test, up to 20.2% on dev), as do `whisper_large_v3` (0% Latin) and the prompted
+Whisper baseline.
 
 ### Dev (Azizkhan clean, 124 clips / 5 speakers — development only)
 
@@ -141,7 +143,7 @@ the best score among all independent systems, and 9.25% on dev.
 |---|---:|---:|---|
 | Unguarded greedy (primary) | 13.24% | 32.13% | 1 / 14 degenerate clips on dev/test |
 | Reference-free repair (secondary) | 9.25% | 20.12% | only flagged clips re-decoded |
-| Full guard `no_repeat_ngram_size=4` (reference) | 9.72% | 20.91% | changes 137/587 test hypotheses: fixes loops but changes 128 non-loop clips and worsens non-loop WER by 0.74 pp (20.57% → 22.43% on those clips) |
+| Full guard `no_repeat_ngram_size=4` (reference) | 9.72% | 20.91% | changes 140/587 test hypotheses: fixes the 14 degenerate loops but also changes 126 non-degenerate clips (WER 20.05% → 22.09% on those 126; +0.81 pp across all 573 non-degenerate clips: 18.90% → 19.71%) |
 | Qwen clean, unguarded vs guarded | 12.37% | 26.46% | 0/587 test and 0/124 dev hypotheses change; guard has no effect |
 
 The n-gram guard is not a neutral fix for Whisper; the reference-free repair achieves the same loop
@@ -259,16 +261,27 @@ punctuation normalization; the source transcripts are themselves LLM-generated/v
 
 ## 10. Reproducibility
 
-- Scripts: `colab/final_metrics.py` (official scorer), `colab/paired_significance.py`,
-  `colab/repair_predictions.py`, `colab/benchmark_qwen.py`, `colab/benchmark_whisper.py`,
-  `colab/benchmark_faster_whisper.py`, `colab/two_stage_umair.py`, `colab/romanize_two_stage.py`,
-  `colab/urdu_script_score.py`, `colab/aggregate_official.py`, `colab/eval_whisper_ckpts.py`,
-  `colab/run_clean_benchmark_all.py`, `colab/run_bench_part.py`.
-- Seeds: bootstrap 42 (10,000 resamples); paired permutation 42 (10,000 resamples); test selection
-  seed 42; data split seed 20261220.
-- Raw prediction JSONL files and per-model official summaries are stored on the Colab runtime at
-  `/content/benchmark_clean/` (not committed to GitHub because they contain benchmark audio paths;
-  aggregate tables are reproduced in this document).
+- **Committed scripts** (public repo, `scripts/clean_eval/`; see its `README.md`):
+  `final_metrics.py` (official scorer, summary schema `official-v1.1`), `paired_significance.py`,
+  `repair_predictions.py`, `benchmark_qwen.py`, `benchmark_whisper.py`,
+  `benchmark_faster_whisper.py`, `two_stage_umair.py`, `romanize_two_stage.py`,
+  `urdu_script_score.py`, `aggregate_official.py`, `eval_whisper_ckpts.py`,
+  `run_clean_benchmark_all.py`, `run_bench_part.py`, `build_clean_dataset.py`,
+  `build_combined_manifest.py`, `build_fleurs_manifest.py`, `prep_splits_inputs.py`,
+  `benchmark_utils.py`, and the canonical normalizer `norm_v1_0.py`.
+- **Smoke test:** `python scripts/clean_eval/smoke_test.py` (stdlib + jiwer) checks the normalizer
+  test vectors, reference-free degeneration detector, repair-only-flagged logic on synthetic rows,
+  and the paired permutation/bootstrap output schema.
+- **Seeds:** bootstrap 42 (10,000 resamples); paired permutation 42 (10,000 resamples); test
+  selection seed 42; data split seed 20261220.
+- **Data availability:** frozen manifests (SHA-256 in §1), raw prediction JSONL files, and per-model
+  official summaries are kept on the Colab runtime (`/content/clean/`, `/content/benchmark_clean/`),
+  not committed to GitHub, to respect the user's no-local-download constraint and the unresolved
+  UrduSpeech license; they are available on request under the license terms. Aggregate tables are
+  reproduced in this document.
+- **Significance comparator:** the “best independent baseline” is the strongest external baseline
+  by test WER (Vishal faster-whisper); this is a descriptive comparison, not a pre-registered
+  hypothesis. Holm correction is applied across the five listed comparisons per test set.
 
 ## 11. Qualitative check on the user's own voice recordings (not a benchmark)
 

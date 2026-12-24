@@ -5,10 +5,10 @@ code-switched speech into Roman Urdu (Latin script).**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AkhtarXx/roman-urdu-asr/blob/main/notebooks/Roman_Urdu_ASR_Finetune.ipynb)
 [![License: Apache 2.0](https://img.shields.io/badge/Code-Apache%202.0-blue.svg)](LICENSE)
-[![Models: gated, non-commercial research](https://img.shields.io/badge/Models-gated%20%C2%B7%20non--commercial%20research-orange)](docs/CLEAN_BENCHMARK.md#9-limitations-and-open-blockers)
+[![Models: public, non-commercial research](https://img.shields.io/badge/Models-public%20%C2%B7%20non--commercial%20research-orange)](docs/CLEAN_BENCHMARK.md#9-limitations-and-open-blockers)
 
-> **Status: v0.2.0 research preview.** Cleaned-data models are on Hugging Face (gated, with a
-> non-commercial research-only condition on our fine-tuned delta due to an unresolved UrduSpeech
+> **Status: v0.2.0 research preview.** Cleaned-data models are on Hugging Face (publicly
+> downloadable, with a non-commercial research-only condition on our fine-tuned delta due to an unresolved UrduSpeech
 > license conflict). Evaluation is on a clean speaker/content-disjoint **silver-reference** test
 > set; there is no human-verified test set yet. No state-of-the-art claim is made.
 
@@ -38,7 +38,7 @@ produce exactly that — including **Urdu–English code-switching**, the way pe
 | [`akhtargharsheen/roman-urdu-asr-whisper-turbo`](https://huggingface.co/akhtargharsheen/roman-urdu-asr-whisper-turbo) | Whisper large-v3-turbo (MIT) | Cleaned-data **all-linear LoRA** (step 1200): merged HF weights (1.6 GB), `lora-adapter/`, transcribe.cpp/Hex GGUFs (F16 1.6 GB, Q8_0 846 MB, Q6_K 661 MB, Q5_K_M 591 MB, Q4_K_M 512 MB), CTranslate2 fp16/int8 |
 | [`akhtargharsheen/roman-urdu-asr-qwen3-1.7b`](https://huggingface.co/akhtargharsheen/roman-urdu-asr-qwen3-1.7b) | Qwen3-ASR-1.7B (Apache-2.0) | Cleaned-data **full fine-tune** (step 200): HF weights (3.8 GB), llama.cpp GGUFs (F16 3.3 GB, Q8_0 1.8 GB, Q4_K_M 1.1 GB) + audio projector `mmproj-qwen-clean-f16.gguf` |
 
-Both repos are **gated (`manual`)** with `USE_POLICY.md`, `LICENSE`, `NOTICE`, and
+Both repos are **public** (no access request needed) with `USE_POLICY.md`, `LICENSE`, `NOTICE`, and
 `DATA_PROVENANCE.md`. All GGUFs were smoke-tested; Whisper GGUFs load directly in
 [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) / Hex.
 
@@ -193,7 +193,7 @@ verifier, test/review-kit spec, dataset card, QA gates, release plan.
 - **Models:** base licenses preserved (Qwen3-ASR-1.7B Apache-2.0; Whisper large-v3-turbo MIT), plus a
   **non-commercial research-only condition** on our fine-tuned delta because the UrduSpeech Hugging
   Face card states CC-BY-4.0 while the same authors' newer Mozilla Data Collective listing states
-  CC-BY-NC-4.0 with a no-redistribution clause (unresolved). Models are gated; see `USE_POLICY.md`
+  CC-BY-NC-4.0 with a no-redistribution clause (unresolved). Models are publicly downloadable; see `USE_POLICY.md`
   in each model repo. Not legal advice.
 - **Dataset v1.0 audio:** on **HOLD** pending written clarification; only FLEURS `ur_pk` is
   currently clean for CC-BY-4.0 audio release. Clarification email drafts are in

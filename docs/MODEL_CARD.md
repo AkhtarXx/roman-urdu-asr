@@ -3,7 +3,7 @@
 This card covers the two cleaned-data models released under `akhtargharsheen` on Hugging Face.
 Full benchmark tables, breakdowns, and significance tests: [`CLEAN_BENCHMARK.md`](CLEAN_BENCHMARK.md).
 
-> **Status: research preview (gated).** Test references are silver (single-romanizer output), not
+> **Status: research preview.** Test references are silver (single-romanizer output), not
 > human-verified; there is no human-verified test set or inter-annotator agreement. Models carry a
 > non-commercial research-only condition on our fine-tuned delta due to an unresolved UrduSpeech
 > license conflict (see Licensing).
@@ -12,7 +12,7 @@ Full benchmark tables, breakdowns, and significance tests: [`CLEAN_BENCHMARK.md`
 
 | Field | Value |
 |---|---|
-| HF repo | `akhtargharsheen/roman-urdu-asr-whisper-turbo` (gated manual) |
+| HF repo | `akhtargharsheen/roman-urdu-asr-whisper-turbo` (public) |
 | Base model | `openai/whisper-large-v3-turbo` (MIT), revision `41f01f3f` |
 | Adapter | All-linear LoRA r=32, alpha=64, dropout=0.1 (27.85M trainable, 3.33%) |
 | Selected checkpoint | Step 1200 (by dev WER under the deployment protocol) |
@@ -44,7 +44,7 @@ Full benchmark tables, breakdowns, and significance tests: [`CLEAN_BENCHMARK.md`
 
 | Field | Value |
 |---|---|
-| HF repo | `akhtargharsheen/roman-urdu-asr-qwen3-1.7b` (gated manual) |
+| HF repo | `akhtargharsheen/roman-urdu-asr-qwen3-1.7b` (public) |
 | Base model | `Qwen/Qwen3-ASR-1.7B` (Apache-2.0), revision `7278e1e70fe206f11671096ffdd38061171dd6e5` |
 | Fine-tuning | Full FT, 1 epoch, 332 steps (effective batch 64), lr 2e-5 linear, warmup 2%, bf16, gradient checkpointing, max 28 s |
 | Selected checkpoint | Step 200 (best dev WER legacy 12.65% / norm-v1.0 12.45%; also best on 121 overlap-clean, 12.17%) |
@@ -93,7 +93,7 @@ Full benchmark tables, breakdowns, and significance tests: [`CLEAN_BENCHMARK.md`
 
 - Base licenses preserved: Qwen3-ASR-1.7B Apache-2.0; Whisper large-v3-turbo MIT.
 - **Additional condition:** our fine-tuned delta is released for non-commercial research/evaluation
-  only (gated repos, `USE_POLICY.md`), because the UrduSpeech HF card says CC-BY-4.0 while the same
+  only (public repos, `USE_POLICY.md`), because the UrduSpeech HF card says CC-BY-4.0 while the same
   authors' newer Mozilla Data Collective listing says CC-BY-NC-4.0 with no-redistribution
   (unresolved). Not legal advice.
 - Data provenance: Azizkhan22/roman-urdu-cs-asr (HF rev `bf56492c...`, CC-BY-4.0 per card; audio

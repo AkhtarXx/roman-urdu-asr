@@ -258,7 +258,7 @@ punctuation normalization; the source transcripts are themselves LLM-generated/v
 - **Two-stage tuned upper bound** uses the same romanizer that generated the references; only the
   zaltahir variant is an independent two-stage baseline.
 - **License blocker:** UrduSpeech HF CC-BY-4.0 vs newer MDC CC-BY-NC-4.0/no-redistribution (unresolved);
-  models are gated with a non-commercial research-only addendum (`USE_POLICY.md`), base licenses
+  models are public with a non-commercial research-only addendum (`USE_POLICY.md`), base licenses
   preserved. Dataset v1.0 audio release is on hold.
 - **Dataset v1.0** is separate: 52,296 clips / 100.4 h measured core (short of the 135–150 h target);
   WP-SPLIT dry-run on the 51.7 h romanized subset passed 66/66 checks; consensus romanization of
